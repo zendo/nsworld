@@ -242,6 +242,7 @@ in
         # https://github.com/Limine-Bootloader/Limine/blob/v12.x/CONFIG.md
         limine = {
           enable = true;
+          enableNg = true;
           maxGenerations = 8;
           # secureBoot.enable = true;
           style = {
