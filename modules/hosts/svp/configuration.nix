@@ -83,7 +83,7 @@ in
       # services.miniflux.enable = true; # wall
       services.memos.enable = true;
       services.aria2.enable = true;
-      # services.rqbit.enable = true;
+      services.rqbit.enable = true;
       # services.suwayomi-server.enable = true;
       systemd.services.sub-store.enable = true;
       systemd.services.comigo.enable = true;
