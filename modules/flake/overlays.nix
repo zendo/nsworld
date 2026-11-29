@@ -28,6 +28,7 @@
     # nur = inputs.omniflake.flakes.nur.overlays;
     bun2nix = inputs.omniflake.flakes.bun2nix.overlays.default;
     llm-agents = inputs.omniflake.flakes.llm-agents-nix.overlays.shared-nixpkgs;
+    # emacs-overlay = inputs.omniflake.flakes.emacs-overlay.overlays.default;
 
     # borrow deploy-rs' lib only, keep nixpkgs' deploy-rs package (no extra build)
     # nix eval .#nixosConfigurations.svp.pkgs.deploy-rs.deploy-rs.drvPath
