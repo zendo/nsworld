@@ -21,8 +21,8 @@
         # neiro
         bearwave
         # mygo-music
-        rustle
-        yesplaymusic
+        # rustle
+        # yesplaymusic
         # fusion
         # agent-one
         bowel
