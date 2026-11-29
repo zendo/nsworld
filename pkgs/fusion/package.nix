@@ -6,11 +6,14 @@
   fetchPnpmDeps,
   pnpmConfigHook,
   pnpmBuildHook,
-  pnpm_10,
+  pnpm_12,
   nodejs,
+  git,
   nix-update-script,
 }:
-
+let
+  pnpm = pnpm_12;
+in
 buildGoModule (finalAttrs: {
   pname = "fusion";
   version = "1.3.2";
@@ -38,9 +41,9 @@ buildGoModule (finalAttrs: {
       pname = "fusion-frontend";
       version = finalAttrs.version;
       sourceRoot = "${finalAttrs.src.name}/frontend";
-      pnpm = pnpm_10;
-      fetcherVersion = 4;
-      hash = "sha256-dBokDkDJd31fyi9MGQa9QXU6gwypgB4az+JnMJD0j24=";
+      inherit pnpm;
+      fetcherVersion = 5;
+      hash = "sha256-TUfSneV8q2cjjRLCFDueTRAWck2JW+ftvvAHa4l7ZdY=";
     };
     pnpmRoot = "frontend";
 
@@ -48,8 +51,18 @@ buildGoModule (finalAttrs: {
       nodejs
       pnpmConfigHook
       pnpmBuildHook
-      pnpm_10
+      pnpm
+      git
     ];
+
+    # vite.config.ts bakes `__APP_VERSION__` in from `git describe`, which the
+    # source tarball has no history for; without a tag the settings dialog
+    # shows "unknown", so hand the build a throwaway repo tagged like upstream.
+    preBuild = ''
+      git -c init.defaultBranch=main init -q .
+      git -c user.name=nix -c user.email=nix@localhost commit -qm "nix build" --allow-empty
+      git tag "v${finalAttrs.version}"
+    '';
 
     installPhase = ''
       runHook preInstall
@@ -60,7 +73,6 @@ buildGoModule (finalAttrs: {
   };
 
   preBuild = ''
-    rm -rf internal/web/dist
     mkdir -p internal/web/dist
     cp -r ${finalAttrs.frontend}/dist/. internal/web/dist/
   '';
@@ -76,7 +88,7 @@ buildGoModule (finalAttrs: {
     description = "A lightweight, self-hosted friendly RSS reader";
     homepage = "https://github.com/0x2E/fusion";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ ];
+    maintainers = with lib.maintainers; [ zendo ];
     mainProgram = "fusion";
     platforms = lib.platforms.linux;
   };
