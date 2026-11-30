@@ -37,8 +37,8 @@ in
 
         # [ desktop ]
         graphical
-        # gnome
-        kde
+        gnome
+        # kde
         # cosmic
         # niri
         # sway
@@ -163,7 +163,6 @@ in
       # sudo modprobe -r hid-multitouch && sudo modprobe hid-multitouch
       boot = {
         supportedFilesystems = [ "ntfs" ];
-
         kernel.sysctl."vm.swappiness" = 100;
 
         # zswap + swapfile
