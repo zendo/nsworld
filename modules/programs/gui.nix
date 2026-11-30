@@ -10,6 +10,7 @@
         geetree
         # image-combine
         # slimdeer
+        piclite
         portop
         # spor
         # zfiletimemachine
