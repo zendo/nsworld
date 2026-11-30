@@ -62,12 +62,47 @@
 
         users.groups.kiri.members = cfg.users;
 
+        # Kiri makes its bridges (kiri0, ...) and their veths itself, with
+        # addresses from its own pool; a NetworkManager that adopts them
+        # DHCPs them and drops their address. Kiri's own NetworkManager
+        # drop-in (packaging/linux/kiri-nm.conf) matches the same names.
+        networking.networkmanager.unmanaged = lib.mkIf (config.networking.networkmanager.enable or false) [
+          "interface-name:kiri*"
+          # kv + 9-char machine id + 4 hex: a container's first network
+          "interface-name:kv?????????????"
+          # kx + 9-char machine id + the network's index
+          "interface-name:kx??????????*"
+        ];
+
+        # The engine answers DNS on each bridge's gateway (172.17.0.1:53 on
+        # kiri0), and that address is the host, so the queries cross the
+        # firewall's input chain, which drops them: containers then time out
+        # on every lookup. Trusting the bridges also lets containers reach a
+        # service listening on the host (host.docker.internal), as the incus
+        # and libvirt modules trust theirs — whoever may run containers here
+        # is root-equivalent anyway (see the `users` option).
+        networking.firewall.extraInputRules = ''
+          iifname "kiri*" accept
+        '';
+
         systemd.services.kiri = {
           description = "Kiri container engine";
           documentation = [ "https://runkiri.com" ];
-          after = [ "network-online.target" ];
+          after = [
+            "network-online.target"
+            # Ordering only (Kiri starts without Docker): at boot Docker's
+            # docker0 and its networks come up first, and Kiri picks its
+            # subnets around them instead of both taking 172.17.0.0/16.
+            "docker.service"
+          ];
           wants = [ "network-online.target" ];
           wantedBy = [ "multi-user.target" ];
+
+          # The engine loads its kiri-default profile with apparmor_parser
+          # when the host has AppArmor on (daemon/apparmor.rs), looking on
+          # PATH first; without it containers that would get the profile are
+          # refused.
+          path = lib.optional (config.security.apparmor.enable or false) pkgs.apparmor-parser;
 
           # The daemon keeps its state (its CA, proxy settings) in $HOME/.kiri.
           environment = {
@@ -96,6 +131,12 @@
             ExecStart = "${lib.getExe cfg.package} daemon";
             # The daemon creates the cgroups its containers run in.
             Delegate = true;
+            # What containers inherit, as docker.service sets it: no process
+            # or core-size limit, and no task limit on the unit, whose cgroup
+            # holds every container.
+            LimitNPROC = "infinity";
+            LimitCORE = "infinity";
+            TasksMax = "infinity";
             KillMode = "mixed";
             Restart = "on-failure";
             RuntimeDirectory = "kiri";
