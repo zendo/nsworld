@@ -115,6 +115,7 @@ buildFHSEnv {
       # webkitgtk_6_0
       glib-networking
       # cacert
+      # keybinder3
       libayatana-appindicator
 
       # --- KDE -------------------------------------------------------------
@@ -192,7 +193,7 @@ buildFHSEnv {
       # libxv
       # libvdpau
       # ffmpeg-headless
-      # mpv-unwrapped # optional: libmpv, heavy; only media apps
+      mpv-unwrapped # optional: libmpv, heavy; only media apps
       gst_all_1.gstreamer # webkit/Electron media backend
       gst_all_1.gst-plugins-base
       gst_all_1.gst-plugins-good
