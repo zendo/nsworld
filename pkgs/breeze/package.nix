@@ -13,9 +13,6 @@
   fetchurl,
   rustPlatform,
   pkg-config,
-  sqlite,
-  zstd,
-  patchelf,
   webkitgtk_4_1,
   libayatana-appindicator,
   gtk3,
@@ -28,16 +25,17 @@ let
   src = fetchFromGitHub {
     owner = "breeze-project-org";
     repo = "Breeze";
-    tag = "v3.1.0";
-    hash = "sha256-2dC7HdNfpnTxojamMfsoVZN/WcE7t0pl54lkf5NWfu0=";
+    tag = "v3.1.1";
+    hash = "sha256-0+3uWcfcTvAeT5niz0hF5k69zMB9zX9xldHlfz7IHEw=";
   };
 
-  # build.rs downloads these bundles from jsDelivr while compiling the crate.
+  # build.rs downloads these bundles from jsDelivr while compiling the crate and
+  # falls back to the files already in assets/ when it cannot reach the network.
   pluginBundles = {
     jm-comic = fetchurl {
       name = "jm-comic.bundle.cjs";
       url = "https://cdn.jsdelivr.net/npm/breeze-plugin-jm-comic@latest/dist/breeze-plugin-jm-comic.bundle.cjs";
-      hash = "sha256-g5vYfx5uXeDH6joV2i8cv5mD/1ElIRigtJZbY4w0v48=";
+      hash = "sha256-KF1qV0uUYpRB5X3u8dvjgme0cu336SN2HvApRb7b0IM=";
     };
     bika-comic = fetchurl {
       name = "bika-comic.bundle.cjs";
@@ -55,7 +53,7 @@ let
     inherit src;
     sourceRoot = "${src.name}/rust";
 
-    cargoHash = "sha256-bpE3pZj0ib/aN1sJI+CmNJaG4plyi+piW576ytMDtU0=";
+    cargoHash = "sha256-oMT3CPRsv2xkNXD+zqgJaVlScUWu70oR25+omkEKtgE=";
     # Same feature set as hook/build.dart.
     cargoBuildFlags = [
       "--features"
@@ -67,31 +65,25 @@ let
       rustPlatform.bindgenHook
     ];
 
-    buildInputs = [
-      sqlite
-      zstd
-    ];
-
     doCheck = false;
 
-    # build.rs falls back to the files already present in assets/ when the
-    # download fails, which is always the case offline.
+    # nixpkgs' cargo hook points zstd-sys and libsqlite3-sys at the system
+    # libraries; build the vendored sources instead so libwindcore.so needs no
+    # rpath of its own.
+    preBuild = ''
+      unset ZSTD_SYS_USE_PKG_CONFIG LIBSQLITE3_SYS_USE_PKG_CONFIG
+    '';
+
     postPatch = ''
       mkdir -p assets
       cp ${pluginBundles.jm-comic} assets/jm-comic.bundle.cjs
       cp ${pluginBundles.bika-comic} assets/bika-comic.bundle.cjs
     '';
-
-    meta = {
-      description = "Native Rust library for Breeze";
-      homepage = "https://github.com/breeze-project-org/Breeze";
-      license = lib.licenses.mpl20;
-    };
   };
 in
 flutter350.buildFlutterApplication (finalAttrs: {
   pname = "breeze";
-  version = "3.1.0";
+  version = "3.1.1";
 
   inherit src;
 
@@ -102,16 +94,10 @@ flutter350.buildFlutterApplication (finalAttrs: {
     tray_manager = "sha256-jxMgVOarzMDg4yuluD2utZ9u659KJr1bY5vuW3VivT4=";
   };
 
-  targetFlutterPlatform = "linux";
-
   postPatch = ''
-    # The hook only produces libwindcore.so; ship the one built by `windcore`.
+    # The hook only compiles libwindcore.so, so ship the one built by `windcore`.
     rm -rf hook
   '';
-
-  nativeBuildInputs = [
-    patchelf
-  ];
 
   preBuild = ''
     # Native asset hooks run with a sanitized environment: PATH survives but
@@ -134,19 +120,14 @@ flutter350.buildFlutterApplication (finalAttrs: {
   ];
 
   postInstall = ''
-    # The app looks libwindcore.so up through its `$ORIGIN/lib` rpath.
+    # Found at runtime through the app's `$ORIGIN/lib` rpath.
     install -Dm755 ${windcore}/lib/libwindcore.so $out/app/breeze/lib/libwindcore.so
-    patchelf --set-rpath ${
-      lib.makeLibraryPath [
-        sqlite
-        zstd
-      ]
-    } \
-      $out/app/breeze/lib/libwindcore.so
 
     install -Dm644 asset/image/app-icon.png \
       $out/share/icons/hicolor/512x512/apps/io.github.windy.breeze.png
 
+    # Upstream's flatpak desktop entry; its Icon= and Exec= match what is
+    # installed here.
     install -Dm644 flatpak/io.github.windy.breeze.desktop \
       $out/share/applications/io.github.windy.breeze.desktop
   '';
@@ -156,7 +137,6 @@ flutter350.buildFlutterApplication (finalAttrs: {
     homepage = "https://github.com/breeze-project-org/Breeze";
     changelog = "https://github.com/breeze-project-org/Breeze/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.mpl20;
-    maintainers = with lib.maintainers; [ ];
     mainProgram = "breeze";
     platforms = lib.platforms.linux;
   };
