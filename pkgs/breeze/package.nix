@@ -17,8 +17,8 @@ let
   src = fetchFromGitHub {
     owner = "breeze-project-org";
     repo = "Breeze";
-    tag = "v3.1.1";
-    hash = "sha256-ZiQuQCqJTKIX/KK2IvYsJfgFX7Arb0xpEwVvUkpxeP4=";
+    tag = "v3.1.2";
+    hash = "sha256-bn6DYGDXWRIJJaZkSCSEyNL1b13Nl66yrRmvHGn8AFQ=";
   };
 
   # build.rs downloads these bundles from jsDelivr (@latest) while compiling the
@@ -78,7 +78,7 @@ let
 in
 flutter350.buildFlutterApplication (finalAttrs: {
   pname = "breeze";
-  version = "3.1.1";
+  version = "3.1.2";
 
   inherit src;
 
