@@ -65,6 +65,8 @@ let
       rustPlatform.bindgenHook
     ];
 
+    # The crate's unit tests cover its own db/qjs/decode code and would
+    # recompile the whole dependency tree in the test profile, so skip them.
     doCheck = false;
 
     # nixpkgs' cargo hook points zstd-sys and libsqlite3-sys at the system
@@ -94,18 +96,21 @@ flutter350.buildFlutterApplication (finalAttrs: {
     tray_manager = "sha256-jxMgVOarzMDg4yuluD2utZ9u659KJr1bY5vuW3VivT4=";
   };
 
+  # The hook only compiles libwindcore.so, replace built by `windcore`.
   postPatch = ''
-    # The hook only compiles libwindcore.so, so ship the one built by `windcore`.
     rm -rf hook
   '';
 
+  # Native asset hooks run with a sanitized environment: PATH survives but
+  # PKG_CONFIG_PATH does not, so plugins probing gtk/x11 through pkg-config
+  # would fail. Restore the search path in a wrapper they pick up from PATH.
   preBuild = ''
-    # Native asset hooks run with a sanitized environment: PATH survives but
-    # PKG_CONFIG_PATH does not, so plugins probing gtk/x11 through pkg-config
-    # would fail. Bake the search path into a wrapper on PATH.
     mkdir -p pkgconfig-shim
-    printf '#!/bin/sh\nexport PKG_CONFIG_PATH=%s\nexec %s "$@"\n' \
-      "$PKG_CONFIG_PATH" ${pkg-config}/bin/pkg-config > pkgconfig-shim/pkg-config
+    cat > pkgconfig-shim/pkg-config <<EOF
+    #!/bin/sh
+    export PKG_CONFIG_PATH=$PKG_CONFIG_PATH
+    exec ${pkg-config}/bin/pkg-config "\$@"
+    EOF
     chmod +x pkgconfig-shim/pkg-config
     export PATH=$PWD/pkgconfig-shim:$PATH
   '';
@@ -119,15 +124,12 @@ flutter350.buildFlutterApplication (finalAttrs: {
     libxi
   ];
 
+  # Found at runtime through the app's `$ORIGIN/lib` rpath.
   postInstall = ''
-    # Found at runtime through the app's `$ORIGIN/lib` rpath.
     install -Dm755 ${windcore}/lib/libwindcore.so $out/app/breeze/lib/libwindcore.so
 
     install -Dm644 asset/image/app-icon.png \
       $out/share/icons/hicolor/512x512/apps/io.github.windy.breeze.png
-
-    # Upstream's flatpak desktop entry; its Icon= and Exec= match what is
-    # installed here.
     install -Dm644 flatpak/io.github.windy.breeze.desktop \
       $out/share/applications/io.github.windy.breeze.desktop
   '';
@@ -137,7 +139,8 @@ flutter350.buildFlutterApplication (finalAttrs: {
     homepage = "https://github.com/breeze-project-org/Breeze";
     changelog = "https://github.com/breeze-project-org/Breeze/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.mpl20;
-    mainProgram = "breeze";
     platforms = lib.platforms.linux;
+    maintainers = with lib.maintainers; [ zendo ];
+    mainProgram = "breeze";
   };
 })
