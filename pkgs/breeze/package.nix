@@ -1,11 +1,3 @@
-# Updating: bump `version` and the source `tag`, then refresh
-#   src.hash          - nix hash path <extracted tarball of the tag>
-#   pubspec.lock.json - yq -o=json pubspec.lock from the same tag
-#   gitHashes         - nix-prefetch-git --url <url> --rev <rev>, for every
-#                       `source: git` entry in the lock
-#   cargoHash         - set to sha256-AAAA..., build, paste the reported `got:`
-#   pluginBundles     - nix-prefetch-url <bundle-url>, when jsDelivr ships new ones
-
 {
   lib,
   flutter350,
@@ -26,20 +18,21 @@ let
     owner = "breeze-project-org";
     repo = "Breeze";
     tag = "v3.1.1";
-    hash = "sha256-0+3uWcfcTvAeT5niz0hF5k69zMB9zX9xldHlfz7IHEw=";
+    hash = "sha256-ZiQuQCqJTKIX/KK2IvYsJfgFX7Arb0xpEwVvUkpxeP4=";
   };
 
-  # build.rs downloads these bundles from jsDelivr while compiling the crate and
-  # falls back to the files already in assets/ when it cannot reach the network.
+  # build.rs downloads these bundles from jsDelivr (@latest) while compiling the
+  # crate and falls back to the files already in assets/ when it cannot reach
+  # the network, so the versions pinned here are the ones that end up shipped.
   pluginBundles = {
     jm-comic = fetchurl {
       name = "jm-comic.bundle.cjs";
-      url = "https://cdn.jsdelivr.net/npm/breeze-plugin-jm-comic@latest/dist/breeze-plugin-jm-comic.bundle.cjs";
+      url = "https://cdn.jsdelivr.net/npm/breeze-plugin-jm-comic@0.1.2/dist/breeze-plugin-jm-comic.bundle.cjs";
       hash = "sha256-KF1qV0uUYpRB5X3u8dvjgme0cu336SN2HvApRb7b0IM=";
     };
     bika-comic = fetchurl {
       name = "bika-comic.bundle.cjs";
-      url = "https://cdn.jsdelivr.net/npm/breeze-plugin-bika-comic@latest/dist/breeze-plugin-bika-comic.bundle.cjs";
+      url = "https://cdn.jsdelivr.net/npm/breeze-plugin-bika-comic@0.1.4/dist/breeze-plugin-bika-comic.bundle.cjs";
       hash = "sha256-3o1za/sm7sYFzcMY82qorwFXHxsW/KJ5Ved4UYnAf8M=";
     };
   };
@@ -123,6 +116,12 @@ flutter350.buildFlutterApplication (finalAttrs: {
     libx11
     libxi
   ];
+
+  passthru = {
+    # nix-update reaches the nested cargoHash through this (`--subpackage windcore`).
+    inherit windcore;
+    updateScript = ./update.sh;
+  };
 
   # Found at runtime through the app's `$ORIGIN/lib` rpath.
   postInstall = ''
