@@ -77,16 +77,16 @@ buildGoModule (finalAttrs: {
     homepage = "https://bowel.dev";
     downloadPage = "https://github.com/21stware/bowel";
     changelog = "https://github.com/21stware/bowel/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-    license = [
-      (lib.licenses.mkLicense {
+    license = with lib.licenses; [
+      (mkLicense {
         shortName = "polyformNoncommercial1_0_0";
-        fullName = "PolyForm Noncommercial License 1.0.0 (with bowel Packaging Exception)";
-        url = "https://polyformproject.org/licenses/noncommercial/1.0.0";
+        fullName = "PolyForm Noncommercial License 1.0.0 with bowel Packaging Exception";
+        url = "https://github.com/21stware/bowel/blob/${finalAttrs.src.tag}/PACKAGING-EXCEPTION.md";
         free = false;
         redistributable = true;
       })
-      lib.licenses.mit # round country flag icons from circle-flags by HatScripts
-      lib.licenses.ofl # bundled fonts: Raise Sans, Jost, IBM Plex Mono
+      mit # round country flag icons from circle-flags by HatScripts
+      ofl # bundled fonts: Raise Sans, Jost, IBM Plex Mono
     ];
     platforms = [
       "x86_64-linux"
