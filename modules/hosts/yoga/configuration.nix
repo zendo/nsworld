@@ -85,7 +85,7 @@ in
       };
 
       # [ services ]
-      # systemd.user.services.neiro.enable = true;
+      systemd.user.services.neiro.enable = true;
 
       virtualisation.kiri = {
         enable = true;
