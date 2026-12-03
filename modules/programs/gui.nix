@@ -12,6 +12,7 @@
         # slimdeer
         piclite
         portop
+        lsd-today
         # spor
         # zfiletimemachine
         ratclone
