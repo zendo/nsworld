@@ -36,6 +36,7 @@ in
         # oci-papyra
 
         # [ desktop ]
+        # musnix
         graphical
         # gnome
         kde
@@ -163,7 +164,7 @@ in
       # sudo modprobe -r hid-multitouch && sudo modprobe hid-multitouch
       boot = {
         supportedFilesystems = [ "ntfs" ];
-        kernel.sysctl."vm.swappiness" = 100;
+        kernel.sysctl."vm.swappiness" = lib.mkDefault 100;
 
         # zswap + swapfile
         # grep -r . /sys/module/zswap/parameters/

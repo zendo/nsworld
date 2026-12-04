@@ -40,6 +40,7 @@
             "wheel"
             "networkmanager"
             "input"
+            "audio"
             "video"
           ]
           # [ selfhosted ]
