@@ -81,6 +81,7 @@ buildFHSEnv {
       libidn2
       libidn
       iana-etc # /etc/protocols, /etc/services
+      pam
 
       # --- GTK / GLib stack ------------------------------------------------
       gtk4 # 30.7 MiB
@@ -173,7 +174,7 @@ buildFHSEnv {
       # --- Audio / Video ---------------------------------------------------
       alsa-lib # libasound.so.2
       libpulseaudio # libpulse.so.0 - pipewire does NOT provide it
-      # pipewire # 16.9 MiB; libpipewire-0.3 + Wayland screencast
+      pipewire # 16.9 MiB; libpipewire-0.3 + Wayland screencast
       # pulseaudio
       # wireplumber
       # libjack2

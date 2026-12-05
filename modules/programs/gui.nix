@@ -30,7 +30,7 @@
         bowel
         # zen-notes
         mareader
-        breeze
+        # breeze
         # venerax
         sshyard
         # ghost-downloader
