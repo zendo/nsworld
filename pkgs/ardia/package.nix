@@ -119,14 +119,12 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "ardia";
-  # Upstream only ships Linux builds in the nightlies; the stable releases are
-  # macOS/Windows only, so this tracks the newest nightly that has one.
-  version = "0.2.47-nightly.9";
+  version = "0.2.50";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/ardia-browser/ardia/releases/download/v${finalAttrs.version}/Ardia-${finalAttrs.version}-linux-x64.tar.xz";
-    hash = "sha256-CViJmvuUbEPwzrm2tN+BXSgFCusrKjRyxXsK39KeGf0=";
+    hash = "sha256-5EJE0V28sL66nktWx2EpZMersTHIv8hc2+YkJQui8oM=";
   };
 
   nativeBuildInputs = [
@@ -177,6 +175,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # is what this falls back to; see the note in meta.notes below.
     chmod 0755 $out/lib/ardia/chrome-sandbox
 
+    # ardia-update hardcodes a FHS PATH; let it see our tools so it reports the
+    # Nix install as unsupported instead of erroring out on every "kind" call.
+    substituteInPlace $out/lib/ardia/ardia-update \
+      --replace-fail 'export PATH=/usr/sbin:/usr/bin:/sbin:/bin' 'export PATH=${binpath}'
+
     makeWrapper $out/lib/ardia/ardia-launch $out/bin/ardia \
       --prefix LD_LIBRARY_PATH : "${rpath}" \
       --prefix PATH : "${binpath}" \
@@ -185,10 +188,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     install -Dm644 ardia/share/icons/hicolor/256x256/apps/ardia.png \
       $out/share/icons/hicolor/256x256/apps/ardia.png
-    install -Dm644 ardia/share/applications/ardia.desktop \
-      $out/share/applications/ardia.desktop
-    substituteInPlace $out/share/applications/ardia.desktop \
-      --replace-fail 'Exec=ardia ' "Exec=$out/bin/ardia "
+    # ardia-little, ardia-settings and ardia-import are NoDisplay entries that
+    # only tell the shell which window class each window belongs to.
+    for desktop in ardia ardia-import ardia-little ardia-settings; do
+      install -Dm644 ardia/share/applications/$desktop.desktop \
+        $out/share/applications/$desktop.desktop
+      substituteInPlace $out/share/applications/$desktop.desktop \
+        --replace-fail 'Exec=ardia ' "Exec=$out/bin/ardia "
+    done
 
     runHook postInstall
   '';
