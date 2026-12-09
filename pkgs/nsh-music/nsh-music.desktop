@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=NSH Music
+GenericName=Music Player
+Comment=Native music player with mygo-music plugin support
+Exec=nsh-music
+Icon=nsh-music
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=music;player;audio;
+StartupNotify=true
+StartupWMClass=com.richerfu.nshmusic
