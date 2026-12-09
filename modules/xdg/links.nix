@@ -13,6 +13,7 @@
     {
       files = {
         ".pi/agent/prompts".source = linkDot "pi/agent/prompts";
+        ".pi/agent/web-search.json".source = linkDot "pi/agent/web-search.json";
       };
 
       # LC_ALL=C xdg-user-dirs-update --force
