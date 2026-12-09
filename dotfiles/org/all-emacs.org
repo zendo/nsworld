@@ -1304,8 +1304,6 @@ This should be called after changing `auto-save-list-file-prefix'."
 ;;; （读 4 个 archive 缓存约 0.14s）。`minimal-emacs-package-initialize-and-refresh'
 ;;; 会在 early-init 里 defvar，这里先 setq，`defvar' 不会覆盖已有值。
 (setq package-quickstart t
-      package-quickstart-file (expand-file-name "package-quickstart.el"
-                                                user-emacs-directory)
       minimal-emacs-package-initialize-and-refresh nil)
 (require 'package)
 (package-load-all-descriptors)
@@ -1549,9 +1547,6 @@ https://coredumped.dev/2025/06/18/making-tramp-go-brrrr./
 #+begin_src emacs-lisp
 (setq password-cache-expiry 36000) ; 10 小时；也影响 auth-source/sudo 密码缓存
 ;; `tramp-verbose' / `remote-file-name-inhibit-cache' 已在上面的上游段设置，
-;; 这里只补远程复制相关的性能项（见开头链接）。
-(setq tramp-use-scp-direct-remote-copying t
-      tramp-copy-size-limit (* 1024 1024))
 #+end_src
 
 ** Emacs Server (emacsclient)
@@ -1881,9 +1876,6 @@ Show current command and its binding.
 
 ** Window Layout
 #+begin_src emacs-lisp
-;; prefer vertical splits by default
-(setq split-width-threshold 120)
-
 ;; winner C-c ←/→ for window undo/redo
 (winner-mode 1)
 #+end_src
@@ -1987,10 +1979,7 @@ https://github.com/karthink/popper
 
 (setq display-line-numbers-grow-only t)
 
-;; save system clipboard before emacs clipboard
-(setq save-interprogram-paste-before-kill t)
-;; overwrite selected text
-(delete-selection-mode t)
+(delete-selection-mode t) ;; overwrite selected text
 
 (global-prettify-symbols-mode 1) ;Show lambda as λ.
 
@@ -2258,7 +2247,6 @@ https://www.jamescherti.com/buffer-guardian-el-automatically-save-emacs-buffers/
 ;; history of inputs in the minibuffer, such as commands, search strings, and
 ;; other prompts, to a file. This allows users to retain their minibuffer
 ;; history across Emacs restarts.
-(setq history-length 300)
 (setq savehist-autosave-interval 600)
 (savehist-mode 1)
 #+end_src
@@ -2287,7 +2275,15 @@ https://www.jamescherti.com/buffer-guardian-el-automatically-save-emacs-buffers/
   :commands (undo-fu-only-undo
              undo-fu-only-redo
              undo-fu-only-redo-all
-             undo-fu-disable-checkpoint))
+             undo-fu-disable-checkpoint)
+  :custom
+  ;; 撤销历史的大小上限。原值是 Emacs 默认的 13 倍（outer 约 312MB），
+  ;; 而 `undo-fu-session' 在 `write-file-functions' / `find-file-hook' 上
+  ;; 要把整个撤销历史 gzip 读写一遍：这份 4000 行的 org 的相邻记录攒到
+  ;; 268MB / 6.9 万条后，打开和保存各卡 7.5 秒。压到 4x / 2x（约 48MB）。
+  (undo-limit (* 4 160000))
+  (undo-strong-limit (* 4 240000))
+  (undo-outer-limit (* 2 24000000)))
 
 ;; The undo-fu-session package complements undo-fu by enabling the saving
 ;; and restoration of undo history across Emacs sessions, even after restarting.
@@ -3303,14 +3299,6 @@ https://github.com/kaorahi/howm
   (setq-local truncate-lines nil)) ; nil = 不截断（长行自动换行，配合上一行在窗口边缘折行）
 
 (add-hook 'prog-mode-hook #'my/prog-mode-defaults)
-#+end_src
-
-*** Compilation
-#+begin_src emacs-lisp
-(setq compilation-ask-about-save nil  ;Just save before compiling
-      compilation-always-kill t       ;kill old compile processes before new one
-      compilation-scroll-output 'first-error ; Automatically scroll to first error
-      )
 #+end_src
 
 *** Flycheck
