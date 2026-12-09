@@ -25,6 +25,7 @@
         # mygo-music
         # rustle
         # yesplaymusic
+        milkfrog-music
         # fusion
         # agent-one
         bowel
