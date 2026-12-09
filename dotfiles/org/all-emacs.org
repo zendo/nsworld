@@ -1301,8 +1301,11 @@ This should be called after changing `auto-save-list-file-prefix'."
 
 ;;; 启动优化：启用 package-quickstart（autoload 合并成一个文件），
 ;;; 并跳过 `package-initialize' 里的 `package-read-all-archive-contents'
-;;; （读 4 个 archive 缓存约 0.14s）。`minimal-emacs-package-initialize-and-refresh'
-;;; 会在 early-init 里 defvar，这里先 setq，`defvar' 不会覆盖已有值。
+;;; （读 4 个 archive 缓存约 25ms）。
+;;; `minimal-emacs-package-initialize-and-refresh' 由 early-init.el 第 91 行的
+;;; `defvar' 定成 t，而本文件在 early-init 第 174 行才被加载——比它晚，所以
+;;; 下面这个 `setq' 直接覆盖生效，让 init.el 里那段 `package-initialize'
+;;; + `package-refresh-contents' 整块跳过。
 (setq package-quickstart t
       minimal-emacs-package-initialize-and-refresh nil)
 (require 'package)
@@ -1876,6 +1879,9 @@ Show current command and its binding.
 
 ** Window Layout
 #+begin_src emacs-lisp
+;; prefer vertical splits by default
+(setq split-width-threshold 120)
+
 ;; winner C-c ←/→ for window undo/redo
 (winner-mode 1)
 #+end_src
