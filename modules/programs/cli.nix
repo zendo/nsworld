@@ -87,7 +87,7 @@
         goshs # ~23 MiB
         sendme # ~13 MiB
         # magic-wormhole-rs
-        # localsend-cli
+        localsend-cli
         # tailcat # 17.6 MiB
 
         # [ System Monitor ]
