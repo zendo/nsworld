@@ -5,6 +5,7 @@
   wrapGAppsHook3,
   copyDesktopItems,
   makeDesktopItem,
+  librsvg,
   gtk3,
   glib,
   libsecret,
@@ -29,12 +30,24 @@ buildGo127Module (finalAttrs: {
 
   vendorHash = "sha256-lpsUg5BTbKd/QjSMZwjdJ3asngQGV6akgHTgnCqPnMM=";
 
+  # librsvg renders the .svg at the sizes hicolor lists. A 1024x1024 directory
+  # alone is invisible: icon themes only look in the directories their
+  # index.theme names, and that list stops at 512x512.
   nativeBuildInputs = [
     wrapGAppsHook3
     copyDesktopItems
+    librsvg
   ];
 
   env.CGO_ENABLED = "0";
+
+  # wrapGAppsHook3 renames what it wraps to .milkfrog-music-wrapped, and MyGo
+  # names the Wayland app id and WM_CLASS after the executable it runs as
+  # ("GTK names the class of the windows and the app id after the program",
+  # mygo internal/linux/app.go). That id matched no milkfrog-music.desktop, so
+  # the taskbar showed no icon while the tray, which carries its own, did.
+  # Keep the binary's name in libexec and build the wrapper below instead.
+  dontWrapGApps = true;
 
   # Only the app itself; icon/ and scripts/ are separate main packages.
   subPackages = [ "." ];
@@ -58,26 +71,6 @@ buildGo127Module (finalAttrs: {
     "-X=github.com/egoist/mygo.packageIdentifier=bond.naiwagroup.music"
     (lib.escapeShellArg "-X=github.com/egoist/mygo.packageName=MilkFrog Music")
   ];
-
-  #   libsecret  libsecret-1.so.0 keeps the NetEase login session
-  #   libpulseaudio / alsa-lib  libpulse-simple.so.0, with libasound.so.2 as
-  #              the fallback when no PulseAudio or PipeWire server is running
-  #   gtk-layer-shell  libgtk-layer-shell.so.0 for the floating lyrics window
-  preFixup = ''
-    gappsWrapperArgs+=(
-      --prefix LD_LIBRARY_PATH : "${
-        lib.makeLibraryPath [
-          gtk3
-          glib
-          libsecret
-          libpulseaudio
-          alsa-lib
-          libayatana-appindicator
-          gtk-layer-shell
-        ]
-      }"
-    )
-  '';
 
   # The MyGo patches add the first-mix and touch APIs the app compiles against,
   # so they are not optional. buildGoModule also runs preBuild in the fixed-output
@@ -107,15 +100,47 @@ buildGo127Module (finalAttrs: {
         "Player"
       ];
       terminal = false;
+      # X11 sessions match the window by class instead of the Wayland app id.
+      extraConfig = {
+        StartupWMClass = "milkfrog-music";
+      };
     })
   ];
 
   postInstall = ''
-    install -Dm644 resources/milkfrog.png \
-      $out/share/icons/hicolor/1024x1024/apps/milkfrog-music.png
+    mkdir -p $out/libexec
+    mv $out/bin/milkfrog-music $out/libexec/milkfrog-music
+
+    for size in 16 24 32 48 64 128 256 512; do
+      rsvg-convert -w $size -h $size resources/milkfrog.svg -o "milkfrog-$size.png"
+      install -Dm644 "milkfrog-$size.png" \
+        "$out/share/icons/hicolor/''${size}x''${size}/apps/milkfrog-music.png"
+    done
 
     install -Dm644 LICENSE resources/{Desktop-Audio-Notices.md,go-aac-*.txt,go-m4a-MIT.txt,go-mp3-MIT.txt,simd-MIT.txt} \
       -t $out/share/licenses/milkfrog-music
+  '';
+
+  #   libsecret  libsecret-1.so.0 keeps the NetEase login session
+  #   libpulseaudio / alsa-lib  libpulse-simple.so.0, with libasound.so.2 as
+  #              the fallback when no PulseAudio or PipeWire server is running
+  #   gtk-layer-shell  libgtk-layer-shell.so.0 for the floating lyrics window
+  # gappsWrapperArgs (GSettings schemas, gdk-pixbuf loaders, GIO modules) is
+  # filled by wrapGAppsHook3 during preFixup, so the wrapper goes here.
+  postFixup = ''
+    makeWrapper $out/libexec/milkfrog-music $out/bin/milkfrog-music \
+      --prefix LD_LIBRARY_PATH : "${
+        lib.makeLibraryPath [
+          gtk3
+          glib
+          libsecret
+          libpulseaudio
+          alsa-lib
+          libayatana-appindicator
+          gtk-layer-shell
+        ]
+      }" \
+      "''${gappsWrapperArgs[@]}"
   '';
 
   # The suite needs a display and live network.

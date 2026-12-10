@@ -5,6 +5,7 @@
   wrapGAppsHook3,
   copyDesktopItems,
   makeDesktopItem,
+  makeWrapper,
   gtk3,
   glib,
   glib-networking,
@@ -42,6 +43,14 @@ buildGo127Module (finalAttrs: {
 
   env.CGO_ENABLED = "0";
 
+  # wrapGAppsHook3 renames what it wraps to .mygo-music-wrapped, and the app then
+  # names its Wayland app id, WM_CLASS and StartupWMClass after that executable:
+  # "GTK names the class of the windows and the app id after the program"
+  # (mygo internal/linux/app.go). The id no longer matched mygo-music.desktop, so
+  # the taskbar had no icon while the tray did. Keep the binary's own name in
+  # libexec and build the wrapper below from gappsWrapperArgs instead.
+  dontWrapGApps = true;
+
   subPackages = [ "." ];
   tags = [
     "mygo_noinspector"
@@ -67,33 +76,6 @@ buildGo127Module (finalAttrs: {
     "-X=github.com/egoist/mygo.packageURLSchemes=mygo-music"
     (lib.escapeShellArg "-X=github.com/egoist/mygo.packageName=MyGo Music")
   ];
-
-  # MyGo dlopens these with purego instead of linking them, so an RPATH is not
-  # enough and they have to be on LD_LIBRARY_PATH. gdk-pixbuf, pango, cairo,
-  # atk and libX11 come in as DT_NEEDED of gtk3, so naming them again would
-  # resolve nothing new.
-  #   gtk3       libgtk-3.so.0, libgdk-3.so.0
-  #   glib       libglib-2.0.so.0, the first library loaded at startup
-  #   libsecret  keeps the session of a plugin that signs in
-  #   libpulseaudio / alsa-lib  playback, alsa as the fallback without pulse
-  #   libayatana-appindicator3.so.1  tray icon
-  #   webkitgtk_4_1, libsoup_3  the plugin sign-in pages (host.webSignIn)
-  preFixup = ''
-    gappsWrapperArgs+=(
-      --prefix LD_LIBRARY_PATH : "${
-        lib.makeLibraryPath [
-          gtk3
-          glib
-          libsecret
-          libpulseaudio
-          alsa-lib
-          libayatana-appindicator
-          webkitgtk_4_1
-          libsoup_3
-        ]
-      }"
-    )
-  '';
 
   checkPhase = ''
     runHook preCheck
@@ -123,10 +105,41 @@ buildGo127Module (finalAttrs: {
   ];
 
   postInstall = ''
+    mkdir -p $out/libexec
+    mv $out/bin/mygo-music $out/libexec/mygo-music
+
     install -Dm644 resources/icon.png \
       $out/share/icons/hicolor/1024x1024/apps/mygo-music.png
 
     install -Dm644 LICENSE $out/share/licenses/mygo-music/LICENSE
+  '';
+
+  # MyGo dlopens these with purego instead of linking them, so an RPATH is not
+  # enough and they have to be on LD_LIBRARY_PATH. gdk-pixbuf, pango, cairo,
+  # atk and libX11 come in as DT_NEEDED of gtk3, so naming them again would
+  # resolve nothing new. gappsWrapperArgs (GSettings schemas, gdk-pixbuf loaders,
+  # GIO modules for TLS) is filled by the hook and appended here.
+  #   gtk3       libgtk-3.so.0, libgdk-3.so.0
+  #   glib       libglib-2.0.so.0, the first library loaded at startup
+  #   libsecret  keeps the session of a plugin that signs in
+  #   libpulseaudio / alsa-lib  playback, alsa as the fallback without pulse
+  #   libayatana-appindicator3.so.1  tray icon
+  #   webkitgtk_4_1, libsoup_3  the plugin sign-in pages (host.webSignIn)
+  postFixup = ''
+    makeWrapper $out/libexec/mygo-music $out/bin/mygo-music \
+      --prefix LD_LIBRARY_PATH : "${
+        lib.makeLibraryPath [
+          gtk3
+          glib
+          libsecret
+          libpulseaudio
+          alsa-lib
+          libayatana-appindicator
+          webkitgtk_4_1
+          libsoup_3
+        ]
+      }" \
+      "''${gappsWrapperArgs[@]}"
   '';
 
   passthru.updateScript = nix-update-script { };

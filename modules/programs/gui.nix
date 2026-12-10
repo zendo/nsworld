@@ -18,13 +18,13 @@
         ratclone
         # rwx
         # rox
-        pigma
         sonora
         # neiro
         bearwave
-        # mygo-music
         # rustle
         # yesplaymusic
+        pigma
+        mygo-music
         milkfrog-music
         # fusion
         # agent-one
