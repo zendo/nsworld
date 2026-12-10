@@ -14,16 +14,17 @@
   vulkan-loader,
   libglvnd,
   glib-networking,
+  fontconfig,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sonora";
-  version = "0.51.1";
+  version = "0.53.0";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/sonorahq/sonora/releases/download/v${finalAttrs.version}/sonora-v${finalAttrs.version}-x86_64.flatpak";
-    hash = "sha256-ImxMLL4v/o5PgNFT2UJ/3c4eVDiWu5INBJ5uf9YhL4A=";
+    hash = "sha256-tWWRMfl/04qkzOcDbng5cfd0QfCMVImpiA/Du2KUA4g=";
   };
 
   nativeBuildInputs = [
@@ -38,6 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     sqlite
     libxcb
     libxkbcommon
+    fontconfig
   ];
 
   runtimeDependencies = [
