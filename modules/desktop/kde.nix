@@ -20,7 +20,7 @@
           kde-backup
           # [ plasma widgets ]
           kurve
-          plasmusic-toolbar
+          # plasmusic-toolbar
         ]
         ++ (with kdePackages; [
           # yakuake
