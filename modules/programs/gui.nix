@@ -13,6 +13,7 @@
         piclite
         portop
         lsd-today
+        anything
         # spor
         # zfiletimemachine
         ratclone
