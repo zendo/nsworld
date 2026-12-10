@@ -31,6 +31,14 @@
       systemd.user.services.pi-ui = {
         description = "pi-ui";
         wantedBy = [ "default.target" ];
+        # Systemd user services get a minimal PATH (coreutils, grep, ...) with no
+        # shell and no system profile. pi spawns every bash tool command as a
+        # child of this service, so without the profile it cannot resolve
+        # `bash`/`sh` and the tool fails with "Executable not found in $PATH".
+        path = [
+          "/run/current-system/sw"
+          pkgs.bash
+        ];
         serviceConfig = {
           ExecStart = "${pkgs.pi-ui}/bin/pi-ui";
           Restart = "on-failure";
