@@ -41,6 +41,15 @@ let
   # The libghostty-vt this pinned MyGo binds: the build CLI copies it into
   # the app's resources, but it has to be in the cache because the Nix
   # sandbox has no network.
+  #
+  # Not pkgs.libghostty-vt: MyGo's binding is generated from ghostty
+  # 9cd19b40de63 and checks the C ABI (ghostty_type_json layouts and every
+  # symbol) as it loads. nixpkgs' 1.0.2 renamed ghostty_key_encoder_setopt,
+  # ghostty_mouse_encoder_setopt and ghostty_terminal_selection_format_alloc
+  # and changed GhosttyAllocatorVtable, GhosttyClipboardRead and others, so
+  # only 87 of the 92 required symbols exist and Load fails. The older
+  # libghostty-vt-0_1 is missing ghostty_search_* and
+  # ghostty_terminal_paste. Its soname is .so.0; ghostty 1.0.2's is .so.1.
   ghosttyVt =
     if go.GOARCH == "amd64" then
       fetchurl {
@@ -64,17 +73,17 @@ let
 in
 buildGo127Module (finalAttrs: {
   pname = "mayoi";
-  version = "0.18.0";
+  version = "0.23.11";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "sorrycc";
     repo = "Mayoi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nAQQwNMvw4A1/bHF1KV0q+/HiI79ey6i4j4A8e8E6so=";
+    hash = "sha256-I6olBsofiTP8POYRtYoTWFY86qOaUf0iJC35AGC7csg=";
   };
 
-  vendorHash = "sha256-vDt22hyHn/g9gfv4DV7EY3kM02rjfn72cUcFGvU3PFA=";
+  vendorHash = "sha256-1TSPBpDIlqC7hfPy4Qt79q03sex5w/3x3oLcgb5I5O8=";
 
   nativeBuildInputs = [ makeWrapper ];
 
@@ -86,6 +95,8 @@ buildGo127Module (finalAttrs: {
   '';
 
   buildPhase = ''
+    runHook preBuild
+
     go tool mygo build
   '';
 
