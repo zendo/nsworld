@@ -4,25 +4,25 @@
   fetchFromGitHub,
   makeWrapper,
   mihomo,
-  gtk3,
+  gtk4,
   glib,
-  libayatana-appindicator,
+  vulkan-loader,
   nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "bowel";
-  version = "0.4.13";
+  version = "0.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "21stware";
     repo = "bowel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UolEUvQ9x8Me2MYBTV5nXUD0tLmYPs2hCbTf3ruBgSE=";
+    hash = "sha256-LVm8eA/GeUyXVtSPxgesCklmb0Lw10ckweRPvyJiwMs=";
   };
 
-  vendorHash = "sha256-E8DQzrNgkj8JMy6E2BtdqQeeIuOKP0Wg/mYCqViNOYQ=";
+  vendorHash = "sha256-AQYnfzUQOa/V/xV+TdSNi0Oa5znGTnMRRkKMi7Bimnk=";
 
   nativeBuildInputs = [ makeWrapper ];
 
@@ -60,9 +60,9 @@ buildGoModule (finalAttrs: {
       --set APPIMAGE "bowel" \
       --prefix LD_LIBRARY_PATH : "${
         lib.makeLibraryPath [
-          gtk3
+          gtk4
           glib
-          libayatana-appindicator
+          vulkan-loader
         ]
       }"
   '';
@@ -85,7 +85,7 @@ buildGoModule (finalAttrs: {
         free = false;
         redistributable = true;
       })
-      mit # round country flag icons from circle-flags by HatScripts
+      mit # flag icons from circle-flags by HatScripts
       ofl # bundled fonts: Raise Sans, Jost, IBM Plex Mono
     ];
     platforms = [
