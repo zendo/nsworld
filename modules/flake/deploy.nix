@@ -10,7 +10,7 @@ in
   # ╭─────────────────────────────────────────────────────╮
   # │ Colmena                                             │
   # ╰─────────────────────────────────────────────────────╯
-  flake.colmenaHive = inputs.omniflake.flakes.colmena.lib.makeHive {
+  flake.colmenaHive = inputs.nixpkgs.legacyPackages.x86_64-linux.colmena.makeHive {
     meta = {
       nixpkgs = import inputs.nixpkgs {
         system = "x86_64-linux";
