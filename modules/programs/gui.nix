@@ -23,7 +23,7 @@
         bearwave
         # rustle
         # yesplaymusic
-        pigma
+        # pigma
         mygo-music
         milkfrog-music
         # fusion

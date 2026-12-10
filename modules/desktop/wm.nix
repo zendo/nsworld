@@ -60,6 +60,7 @@ in
         # waypipe # proxy ?
         # wtype # xdotool
         nirimod
+        luciole
 
         # Display
         avizo # lightctl / volumectl
