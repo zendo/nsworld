@@ -12,17 +12,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "sshyard";
-  version = "1.9.1";
+  version = "1.11.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Licoy";
     repo = "sshyard";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SZN/c/aHFCy22WHnYb5DR3feTW5yB9scB8pcasZmgL0=";
+    hash = "sha256-G3BoBz+ScMXt+JrTdYewKrzKQoPXu5C4HcDNFIcvqig=";
   };
 
-  vendorHash = "sha256-CWtoEdL5+XKkDbW0DpGXDUHeCR2i6dt9BBVJjfnp36Q=";
+  vendorHash = "sha256-NGELDjO6orBsU/ZQRCU1l+1GlPf+WOyOQhicJkrL30M=";
 
   nativeBuildInputs = [ makeWrapper ];
 
