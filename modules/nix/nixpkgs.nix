@@ -30,6 +30,7 @@
               "google-chrome"
               "microsoft-edge"
               "widevine-cdm"
+              "helium"
               # ------
               "android-sdk-cmdline-tools"
               "amp-cli"
