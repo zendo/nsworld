@@ -17,12 +17,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "piclite";
-  version = "2.2.4";
+  version = "2.2.7";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/amiaoapp/PicLite/releases/download/v${finalAttrs.version}/PicLite_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-a4JNZ55tsFurKo7bx21UC0jDC8pRlmSkRBbEcVeohQI=";
+    hash = "sha256-aoU7+72YVF28OhTXt3sCh8pvJaj9bkbw/Wvc2Gv1ZUE=";
   };
 
   nativeBuildInputs = [
