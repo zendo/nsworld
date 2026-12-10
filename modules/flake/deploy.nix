@@ -15,6 +15,8 @@ in
         system = "x86_64-linux";
         overlays = [ ];
       };
+      # Reuse each node's specific Nixpkgs instance and platform configuration.
+      # nodeNixpkgs = builtins.mapAttrs (_: c: c.pkgs) nixosConfigurations;
       # nodeSpecialArgs = builtins.mapAttrs (_: v: v._module.specialArgs) nixosConfigurations;
     };
 
@@ -40,6 +42,7 @@ in
       imports = nixosConfigurations."rmt"._module.args.modules;
       deployment = {
         targetHost = "rmt";
+        # buildOnTarget = true; # build by yourself.
       };
     };
   };
