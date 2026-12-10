@@ -28,8 +28,8 @@
           "browser.tabs.closeTabByDblclick" = true;
           "browser.tabs.closeWindowWithLastTab" = false; # Prevent closing Firefox when closing the last tab
           "browser.tabs.selectOwnerOnClose" = false; # Closing tab and return to the adjacent tab
-          "browser.tabs.insertAfterCurrent" = true; # Open new tabs next to current
-          "browser.tabs.loadBookmarksInTabs" = true; # Open bookmarks in a new tab
+          "browser.tabs.insertAfterCurrent" = true; # Open new tab next to current
+          "browser.tabs.loadUILinkInTab" = true; # Open UI links, bookmarks in new tab
         };
 
         # not covered by the policies.json
