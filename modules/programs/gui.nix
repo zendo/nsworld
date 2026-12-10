@@ -7,13 +7,12 @@
     in
     {
       environment.systemPackages = with pkgs; [
+        nsh
         geetree
-        # image-combine
-        # slimdeer
         piclite
         portop
         lsd-today
-        anything
+        # anything
         # spor
         # zfiletimemachine
         ratclone
