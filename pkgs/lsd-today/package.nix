@@ -26,11 +26,11 @@
 # the store is read-only, so they fail harmlessly.
 stdenv.mkDerivation (finalAttrs: {
   pname = "lsd";
-  version = "0.1.28";
+  version = "0.1.30";
 
   src = fetchurl {
     url = "https://github.com/vkpdeveloper/lsd/releases/download/v${finalAttrs.version}/lsd-x86_64-unknown-linux-musl.tar.gz";
-    hash = "sha256-3UdfNZu6DJGWIgftIaJtjhtdUGHmXyFyuBzBfpGr7vU=";
+    hash = "sha256-PJ0EatjimZvasXZr6RLmR3W8kjsNqaBvS3Mazjs+NgA=";
   };
 
   # The tarball holds `lsd` and `LICENSE` at its root, with no directory.
