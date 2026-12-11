@@ -4,6 +4,8 @@
     {
       environment.systemPackages = with pkgs; [
         nodejs
+        # cc-switch
+        cc-switch-bin
 
         # paseo
         # t3code
