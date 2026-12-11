@@ -16,12 +16,6 @@
         # claude-code
         # codex
 
-        /*
-          pi install npm:@keywaytech/pi-provider-manager
-          pi install npm:@kkkiio/pi-web-ui
-          pi install npm:pi-web-access
-          pi install npm:pi-mcp-adapter
-        */
         pi-coding-agent
         # omp
 
