@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ratclone";
-  version = "0.1.1";
+  version = "0.1.2";
 
   src = fetchFromGitHub {
     owner = "SyscallBrain";
     repo = "ratclone";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fMBic9CbmxKKEDqLATNcFALcrQMpCIR8zki1+Oh6U8M=";
+    hash = "sha256-4UCft8B07siAs4gv/UeP9cQ9TklNuJB4M3UkQACYeQc=";
   };
 
-  cargoHash = "sha256-9O+lje6BSbakFCzheQDz73euMG0E0WkARlyBmR6Q49k=";
+  cargoHash = "sha256-LHEvCAOyliS2BNI58Xjn72PP4eJMkWD+PiKDh7SEp6o=";
 
   passthru.updateScript = nix-update-script { };
 
