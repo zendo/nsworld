@@ -7,7 +7,7 @@
 
 let
   pname = "nordwand-mono";
-  version = "1.6.0";
+  version = "2.0.0";
 
   releaseAsset =
     asset: hash:
@@ -22,9 +22,9 @@ stdenvNoCC.mkDerivation {
   inherit pname version;
 
   srcs = [
-    (releaseAsset "NordwandMono-TTF" "sha256-dufxazKlfJ4u0XuzKYLXDlBQa8KkQJFqDR1VK/AOsCw=")
-    (releaseAsset "NordwandMono-OTF" "sha256-d0iQswFpolTVdXK6YsyNuOb5JkzxiB7fckF8IQnxB+E=")
-    (releaseAsset "NordwandMono-WOFF2" "sha256-OrKc4ywO/eZ7nVT/3/hNobt+ssCLtb2WcS+aPz9WJns=")
+    (releaseAsset "NordwandMono-TTF" "sha256-Vm1Ifk/FmiaMge8sRgg/peUFKIfFUtRBRX8PQfyiLV0=")
+    (releaseAsset "NordwandMono-OTF" "sha256-83uHZy779hRcSp7I3NcMluWKkKYjjOatFsI00Hre6X4=")
+    (releaseAsset "NordwandMono-WOFF2" "sha256-uGMdSTjA8sKvDgkuWuZmUwjgyYCf1e+ElvA7xebdrF4=")
   ];
 
   sourceRoot = ".";
