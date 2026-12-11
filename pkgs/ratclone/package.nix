@@ -18,6 +18,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-LHEvCAOyliS2BNI58Xjn72PP4eJMkWD+PiKDh7SEp6o=";
 
+  # The wrapper test spawns a script whose shebang is /bin/sh and which execs
+  # /usr/bin/env, neither of which exists in the build sandbox.
+  checkFlags = [
+    "--skip"
+    "daemon_wrapper_excludes_inherited_credentials_and_remotes"
+  ];
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
