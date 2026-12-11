@@ -5,10 +5,11 @@
   dpkg,
   autoPatchelfHook,
   makeWrapper,
-  libgcc,
+  gcc-unwrapped,
   libdrm,
   libglvnd,
   libpulseaudio,
+  pipewire,
   libxcb,
   libxcb-wm,
   glib,
@@ -19,12 +20,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "ladybird";
-  version = "2026.47.7";
+  version = "2026.50.1";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://apt.ladybird.org/pool/main/l/ladybird/ladybird_${finalAttrs.version}-1~ubuntu26.04_amd64.deb";
-    hash = "sha256-t8T4zl7SrkMN+1CmqMubBu86KQOY3irRGTlmkBZ6muI=";
+    hash = "sha256-6WaaSMEy7lN4ezB1Vn1TaMqqUT98NOO2VeFs+lwyyRY=";
   };
 
   nativeBuildInputs = [
@@ -34,10 +35,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    libgcc.lib
+    # C++ runtime plus libatomic/libgcc_s, needed by the binary and every helper.
+    gcc-unwrapped.lib
     libdrm
     libglvnd
     libpulseaudio
+    pipewire
     libxcb
     libxcb-wm
     glib
@@ -70,16 +73,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     mkdir -p $out/share
     cp -a usr/share/. $out/share/
 
-    for prog in Ladybird WebDriver; do
+    for prog in ladybird ladybird-driver; do
       makeWrapper $out/opt/ladybird/bin/$prog $out/bin/$prog \
         --prefix QT_PLUGIN_PATH : ${qt6.qtbase}/lib/qt-6/plugins
     done
-    ln -s Ladybird $out/bin/ladybird
 
     substituteInPlace \
       $out/share/applications/org.ladybird.Ladybird.desktop \
       $out/share/dbus-1/services/org.ladybird.Ladybird.service \
-      --replace-fail /opt/ladybird/bin/Ladybird $out/bin/Ladybird
+      --replace-fail /opt/ladybird/bin/ladybird $out/bin/ladybird
 
     runHook postInstall
   '';
