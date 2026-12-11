@@ -94,6 +94,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   doInstallCheck = true;
 
+  passthru.updateScript = ./update.sh;
+
   # qtbase's setup hook cannot wrap our scripts, the wrappers are made by hand.
   dontWrapQtApps = true;
 
