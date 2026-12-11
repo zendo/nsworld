@@ -28,6 +28,7 @@
   pipewire,
   speechd-minimal,
   systemdLibs,
+  vulkan-loader,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -71,13 +72,21 @@ stdenv.mkDerivation (finalAttrs: {
     speechd-minimal
   ];
 
-  # Electron and its native addons load some libraries by name at runtime.
+  # Chromium dlopen()s these, so they never appear in DT_NEEDED and only get
+  # into the RPATH through this list (libEGL is the one that bites first).
   runtimeDependencies = [
     glib-networking
     libayatana-appindicator
+    libdrm
+    libGL
     libnotify
+    libpulseaudio
     libsecret
+    libxshmfence
     nss
+    pciutils
+    pipewire
+    speechd-minimal
   ];
 
   # Only the musl-flavoured msgpackr addons need musl's libc.so; the glibc
@@ -98,6 +107,12 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/libexec $out/share/applications
     cp -a opt/Paseo $out/libexec/paseo
     chmod -R u+w $out/libexec/paseo
+
+    # The bundled loader only looks in /usr/share/vulkan; the NixOS one knows
+    # about /run/opengl-driver and the driver ICDs installed there.
+    rm $out/libexec/paseo/libvulkan.so.1
+    ln -s ${lib.getLib vulkan-loader}/lib/libvulkan.so.1 \
+      $out/libexec/paseo/libvulkan.so.1
 
     cp -a usr/share/icons $out/share/
     install -Dm644 usr/share/applications/Paseo.desktop \
