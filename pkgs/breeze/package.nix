@@ -138,7 +138,7 @@ flutter350.buildFlutterApplication (finalAttrs: {
   stripAllList = [ "app" ];
 
   meta = {
-    description = "使用 Flutter 构建的漫画阅读器，通过插件提供漫画源支持";
+    description = "Comic reader with multi-source support via extensible plugins";
     homepage = "https://github.com/breeze-project-org/Breeze";
     changelog = "https://github.com/breeze-project-org/Breeze/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.mpl20;

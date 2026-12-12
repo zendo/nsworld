@@ -51,7 +51,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    description = "Professional Git client, rendered on the GPU";
+    description = "Git client for very large repositories, written in Rust with GPUI";
     homepage = "https://geetree.app";
     downloadPage = "https://github.com/cmzy/geetree";
     license = lib.licenses.unfreeRedistributable;

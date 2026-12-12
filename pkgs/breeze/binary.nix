@@ -55,7 +55,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    description = "Comic reader with multi-source support via extensible plugins.";
+    description = "Comic reader with multi-source support via extensible plugins";
     homepage = "https://github.com/deretame/Breeze";
     license = lib.licenses.mpl20;
     platforms = [ "x86_64-linux" ];
