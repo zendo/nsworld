@@ -21,13 +21,10 @@
         sonora
         # neiro
         bearwave
-        # rustle
         # yesplaymusic
         # pigma
         mygo-music
         milkfrog-music
-        # fusion
-        # agent-one
         bowel
         # zen-notes
         mareader
