@@ -15,9 +15,29 @@
         # llm-agents.zcode
       ];
 
+      # http://127.0.0.1:31415
+      systemd.user.services.pi-ui = {
+        # enable = false;
+        description = "pi-ui";
+        wantedBy = [ "default.target" ];
+        # Systemd user services get a minimal PATH (coreutils, grep, ...) with no
+        # shell and no system profile. pi spawns every bash tool command as a
+        # child of this service, so without the profile it cannot resolve
+        # `bash`/`sh` and the tool fails with "Executable not found in $PATH".
+        path = [
+          "/run/current-system/sw"
+          pkgs.bash
+        ];
+        serviceConfig = {
+          ExecStart = "${pkgs.pi-ui}/bin/pi-ui";
+          Restart = "on-failure";
+          RestartSec = 2;
+        };
+      };
+
       # app.paseo.sh http://127.0.0.1:6767
       systemd.user.services.paseo = {
-        # enable = false;
+        enable = false;
         description = "paseo daemon";
         wantedBy = [ "default.target" ];
         # Providers (claude/codex/...) and workspace scripts are spawned as
@@ -54,26 +74,6 @@
           RestartSec = 2;
           KillMode = "mixed";
           TimeoutStopSec = 30;
-        };
-      };
-
-      # http://127.0.0.1:31415
-      systemd.user.services.pi-ui = {
-        # enable = false;
-        description = "pi-ui";
-        wantedBy = [ "default.target" ];
-        # Systemd user services get a minimal PATH (coreutils, grep, ...) with no
-        # shell and no system profile. pi spawns every bash tool command as a
-        # child of this service, so without the profile it cannot resolve
-        # `bash`/`sh` and the tool fails with "Executable not found in $PATH".
-        path = [
-          "/run/current-system/sw"
-          pkgs.bash
-        ];
-        serviceConfig = {
-          ExecStart = "${pkgs.pi-ui}/bin/pi-ui";
-          Restart = "on-failure";
-          RestartSec = 2;
         };
       };
 

@@ -7,7 +7,7 @@
 # 模式下它一直是安静的），就重载模块。开机也先重载一次，省得第一条触摸是鼠标模式。
 
 {
-  flake.modules.nixos.host-yoga =
+  flake.modules.nixos.host-yoga-xxx =
     {
       pkgs,
       ...
