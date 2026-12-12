@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "File manager for the terminal, with thumbnails, a preview pane and Quick Look";
     homepage = "https://lsd.today";
-    downloadPage = "https://github.com/vkpdeveloper/lsd/releases";
+    downloadPage = "https://github.com/vkpdeveloper/lsd";
     changelog = "https://github.com/vkpdeveloper/lsd/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     mainProgram = "lsd";

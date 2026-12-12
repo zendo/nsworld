@@ -29,7 +29,6 @@ in
 
         # [ virt ]
         # docker
-        kiri
         incus
         # nix-ld
         qemu
