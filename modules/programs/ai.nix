@@ -7,17 +7,9 @@
         # cc-switch
         cc-switch-bin
 
-        # paseo
-        # t3code
-
-        # opencode
-        # qwen-code
-        # gemini-cli
-        # claude-code
-        # codex
-
         pi-coding-agent
         # omp
+        # opencode
 
         # llm-agents.dsh
         # llm-agents.zcode
@@ -40,6 +32,24 @@
         };
         serviceConfig = {
           ExecStart = "${pkgs.paseo}/bin/paseo daemon run";
+          Restart = "on-failure";
+          RestartSec = 2;
+          KillMode = "mixed";
+          TimeoutStopSec = 30;
+        };
+      };
+
+      # http://127.0.0.1:3773
+      systemd.user.services.t3code = {
+        enable = false;
+        description = "t3code server";
+        wantedBy = [ "default.target" ];
+        path = [
+          "/run/current-system/sw"
+          pkgs.bash
+        ];
+        serviceConfig = {
+          ExecStart = "${pkgs.t3code-bin}/bin/t3 serve --no-browser";
           Restart = "on-failure";
           RestartSec = 2;
           KillMode = "mixed";
