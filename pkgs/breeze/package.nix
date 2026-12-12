@@ -133,6 +133,10 @@ flutter350.buildFlutterApplication (finalAttrs: {
       $out/share/applications/io.github.windy.breeze.desktop
   '';
 
+  # The flutter hook installs the bundle under $out/app/$pname, which
+  # stripDebugList does not cover.
+  stripAllList = [ "app" ];
+
   meta = {
     description = "使用 Flutter 构建的漫画阅读器，通过插件提供漫画源支持";
     homepage = "https://github.com/breeze-project-org/Breeze";

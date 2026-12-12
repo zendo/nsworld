@@ -37,6 +37,10 @@ flutter350.buildFlutterApplication (finalAttrs: {
       $out/share/icons/hicolor/512x512/apps/yesplaymusic.png
   '';
 
+  # The flutter hook installs the bundle under $out/app/$pname, which
+  # stripDebugList does not cover.
+  stripAllList = [ "app" ];
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
