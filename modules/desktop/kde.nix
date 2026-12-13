@@ -23,6 +23,7 @@
           plasmusic-toolbar
         ]
         ++ (with kdePackages; [
+          kdialog
           # yakuake
           kclock
           krfb

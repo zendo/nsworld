@@ -1,0 +1,66 @@
+# id<TAB>location<TAB>relative path<TAB>description
+# location: config = XDG_CONFIG_HOME, state = XDG_STATE_HOME, data = XDG_DATA_HOME
+
+desktop_layout	config	plasma-org.kde.plasma.desktop-appletsrc	Panels widgets desktop layout
+desktop_layout	config	plasmashellrc	Plasma shell settings
+desktop_layout	config	plasmarc	Plasma style
+desktop_layout	config	kactivitymanagerdrc	Activities configuration
+desktop_layout	state	kactivitymanagerdstaterc	Activity state
+desktop_layout	state	plasma/activitiesstaterc	Activity switcher state
+desktop_layout	config	kactivitymanagerd-pluginsrc	Activity plugins
+desktop_layout	data	kactivitymanagerd/resources/database	Activity statistics database
+
+window_management	config	kwinrc	KWin settings
+window_management	config	kwinrulesrc	Window rules
+
+appearance	config	kdeglobals	Global style colors fonts
+appearance	config	ksplashrc	Splash screen
+appearance	config	kdedefaults	Look-and-feel defaults overlays
+appearance	data	color-schemes	Custom color schemes
+appearance	data	icons	Custom icon themes
+appearance	data	plasma/look-and-feel	Global themes
+appearance	data	plasma/desktoptheme	Desktop themes
+appearance	data	plasma/plasmoids	Widgets
+appearance	data	aurorae/themes	Window decorations
+appearance	data	wallpapers	Custom wallpapers
+
+input_devices	config	kcminputrc	Mouse keyboard touchpad
+input_devices	config	kxkbrc	Keyboard layouts
+input_devices	config	touchpadxlibinputrc	Touchpad X11 libinput
+
+shortcuts	config	kglobalshortcutsrc	Global shortcuts
+shortcuts	config	krunnerrc	KRunner
+
+notifications	config	plasmanotifyrc	Notifications
+
+power_management	config	powerdevilrc	Power profiles
+
+regional	config	plasma-localerc	Locale language formats
+regional	config	ktimezonedrc	Timezone
+regional	config	kaccessrc	Accessibility
+regional	config	ksmserverrc	Session manager
+
+display_hardware	config	kwinoutputconfig.json	Wayland outputs
+display_hardware	config	bluedevilglobalrc	Bluetooth
+display_hardware	config	kdeconnect	KDE Connect pairing (sensitive)
+display_hardware	config	device_automounter_kcmrc	Removable storage
+display_hardware	config	kded_device_automounterrc	Automounter daemon
+
+default_apps	config	mimeapps.list	Default applications
+default_apps	data	user-places.xbel	File manager bookmarks
+
+kde_apps	config	dolphinrc	Dolphin
+kde_apps	data	dolphin	Dolphin data
+kde_apps	config	konsolerc	Konsole
+kde_apps	data	konsole	Konsole profiles
+kde_apps	config	katerc	Kate
+kde_apps	config	katevirc	Kate Vi mode
+kde_apps	config	spectaclerc	Spectacle
+kde_apps	config	gwenviewrc	Gwenview
+kde_apps	config	arkrc	Ark
+kde_apps	config	systemmonitorrc	System Monitor
+kde_apps	config	klipperrc	Klipper
+
+search	config	baloofilerc	Baloo indexer
+
+security	config	kwalletrc	KWallet behavior only
