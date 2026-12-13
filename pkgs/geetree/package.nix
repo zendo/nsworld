@@ -54,8 +54,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     description = "Git client for very large repositories, written in Rust with GPUI";
     homepage = "https://geetree.app";
     downloadPage = "https://github.com/cmzy/geetree";
-    license = lib.licenses.unfreeRedistributable;
     platforms = [ "x86_64-linux" ];
+    license = lib.licenses.unfreeRedistributable;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     maintainers = with lib.maintainers; [ zendo ];
     mainProgram = "geetree";
