@@ -33,7 +33,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "winc";
-  version = "0.2.441";
+  version = "0.3.539";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -41,10 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "DEEIX-AI";
     repo = "Winc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EV4mD2MQ0NLNKx7HZlrNUfsV++2AEpaMzxy0BwIvRbs=";
+    hash = "sha256-Ldv6lEdxxUlgjtx06ezzn60ntQL/ReUNEVqJpA6C/Lw=";
   };
 
-  cargoHash = "sha256-E9Wcms4zfVSAVb16XP1kJ+K+6mtBNuYqofM2j5c1hk4=";
+  cargoHash = "sha256-47GPZAwCz+hRz0paTOA84CNkQ4zcjugnomPBwh8fYDs=";
 
   # The editor and the terminal helper it launches beside itself.
   cargoBuildFlags = [
