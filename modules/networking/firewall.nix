@@ -16,6 +16,7 @@
 
     networking.nftables.enable = true;
 
+    # nixos-firewall-tool
     networking.firewall = {
       enable = true;
       # backend = "nftables"; # 默认后端
