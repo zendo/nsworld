@@ -12,6 +12,10 @@
       # install-shortcuts.py talks to kglobalaccel through GObject introspection.
       python = pkgs.python3.withPackages (ps: [ ps.pygobject3 ]);
 
+      # The OSD setting is the one thing both the setup and the cleanup touch.
+      kread = "${pkgs.kdePackages.kconfig}/bin/kreadconfig6";
+      kwrite = "${pkgs.kdePackages.kconfig}/bin/kwriteconfig6";
+
       # Only the removal half of that script, copied out of the package so a
       # machine that has Eidos switched off does not carry its whole closure
       # just to put KDE's keys back.
@@ -29,7 +33,7 @@
       registerShortcuts = pkgs.writeShellScript "eidos-register-shortcuts" ''
         # A failed run is either a traceback (no session bus yet, exit 1) or a
         # line per key marked FAILED (kglobalaccel not grabbing yet, exit 0).
-        for attempt in 1 2 3 4 5 6 7 8 9 10; do
+        for attempt in {1..10}; do
           if out="$(${python}/bin/python3 ${pkgs.eidos}/share/eidos/scripts/install-shortcuts.py 2>&1)" \
             && ! grep -q FAILED <<< "$out"; then
             printf '%s\n' "$out"
@@ -46,13 +50,31 @@
       startSetup = pkgs.writeShellScript "eidos-start-setup" ''
         set -u
         data="''${XDG_DATA_HOME:-$HOME/.local/share}"
+        # kservice and plasma-workspace are what the lock screen script calls;
+        # bash is needed to start it.
+        export PATH="${
+          lib.makeBinPath [
+            pkgs.bash
+            pkgs.coreutils
+            pkgs.systemd
+            pkgs.kdePackages.kconfig
+            pkgs.kdePackages.kservice
+            pkgs.kdePackages.plasma-workspace
+          ]
+        }"
+
+        # Quickshell names its state directory after the config path, and every
+        # rebuild moves Eidos to a new store path. Running the shell from this
+        # symlink keeps the pins and the rest of the settings across updates.
+        mkdir -p "$data/eidos"
+        ln -sfn "${pkgs.eidos}/share/eidos" "$data/eidos/shell"
 
         # Eidos shows its own volume and brightness popups, so KDE's are turned
         # off, keeping the old value for the cleanup unit below to put back.
-        if [ -z "$(${pkgs.kdePackages.kconfig}/bin/kreadconfig6 --file plasmarc --group OSD --key EidosSaved)" ]; then
-          was="$(${pkgs.kdePackages.kconfig}/bin/kreadconfig6 --file plasmarc --group OSD --key Enabled)"
-          ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file plasmarc --group OSD --key EidosSaved "''${was:-unset}"
-          ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file plasmarc --group OSD --key Enabled --type bool false
+        if [ -z "$(${kread} --file plasmarc --group OSD --key EidosSaved)" ]; then
+          was="$(${kread} --file plasmarc --group OSD --key Enabled)"
+          ${kwrite} --file plasmarc --group OSD --key EidosSaved "''${was:-unset}"
+          ${kwrite} --file plasmarc --group OSD --key Enabled --type bool false
         fi
 
         # If the Eidos lock screen is in use, recopy it from this build: upstream
@@ -62,18 +84,16 @@
         made="$data/plasma/shells/org.kde.plasma.desktop/made-by-eidos"
         stamp="$data/eidos/lockscreen-from"
         if [ -e "$made" ] && [ "$(cat "$stamp" 2>/dev/null)" != "${pkgs.eidos}" ]; then
-          PATH="${
-            lib.makeBinPath [
-              pkgs.coreutils
-              pkgs.systemd
-              pkgs.kdePackages.kconfig
-              pkgs.kdePackages.kservice
-              pkgs.kdePackages.plasma-workspace
-            ]
-          }" bash "${pkgs.eidos}/share/eidos/scripts/install-lockscreen.sh" >/dev/null 2>&1 || exit 0
-          mkdir -p "$(dirname "$stamp")"
+          bash "${pkgs.eidos}/share/eidos/scripts/install-lockscreen.sh" >/dev/null 2>&1 || exit 0
           printf '%s\n' "${pkgs.eidos}" > "$stamp"
         fi
+      '';
+
+      # The shell itself. It cannot be the plain ExecStart with a matching
+      # Environment=, because systemd does not expand %h or $HOME there.
+      startShell = pkgs.writeShellScript "eidos-start" ''
+        export EIDOS_SHELL_PATH="''${XDG_DATA_HOME:-$HOME/.local/share}/eidos/shell"
+        exec ${pkgs.eidos}/bin/eidos "$@"
       '';
 
       # NixOS runs nothing when an option is turned off, so everything the setup
@@ -88,15 +108,13 @@
           ${python}/bin/python3 ${removeShortcuts}/bin/remove-shortcuts --remove
         fi
 
-        saved="$(${pkgs.kdePackages.kconfig}/bin/kreadconfig6 --file plasmarc --group OSD --key EidosSaved)"
-        if [ -n "$saved" ]; then
-          if [ "$saved" = unset ]; then
-            ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file plasmarc --group OSD --key Enabled --delete
-          else
-            ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file plasmarc --group OSD --key Enabled "$saved"
-          fi
-          ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file plasmarc --group OSD --key EidosSaved --delete
-        fi
+        saved="$(${kread} --file plasmarc --group OSD --key EidosSaved)"
+        case "$saved" in
+          "") ;;
+          unset) ${kwrite} --file plasmarc --group OSD --key Enabled --delete ;;
+          *) ${kwrite} --file plasmarc --group OSD --key Enabled "$saved" ;;
+        esac
+        [ -z "$saved" ] || ${kwrite} --file plasmarc --group OSD --key EidosSaved --delete
       '';
     in
     {
@@ -123,7 +141,12 @@
             # allocator keep it as arena slack.
             environment.MALLOC_CONF = "narenas:2,dirty_decay_ms:1000,muzzy_decay_ms:0,background_thread:true";
 
-            path = [ pkgs.kdePackages.kservice ];
+            # No PATH in this unit, neither from path nor from the default: it
+            # would replace the user manager's, and systemd-run hands its own
+            # environment to the app it starts, so desktop entries listed by
+            # name (sonora, cc-switch) would fail to resolve and vanish without
+            # a word. The wrapper puts kservice and the rest on PATH itself.
+            enableDefaultPath = false;
 
             serviceConfig = {
               # Both are prefixed with "-": neither may keep the shell from
@@ -132,7 +155,7 @@
               ExecStartPre = [ "-${startSetup}" ];
               ExecStartPost = [ "-${registerShortcuts}" ];
 
-              ExecStart = "${pkgs.eidos}/bin/eidos";
+              ExecStart = "${startShell}";
               Restart = "on-failure";
               RestartSec = 1;
               # Anything Eidos started (terminals, apps) stays open when the

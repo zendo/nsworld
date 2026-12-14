@@ -31,10 +31,19 @@ let
   # scripts/*.py read KDE state through GObject introspection.
   python = python3.withPackages (ps: [ ps.pygobject3 ]);
 
-  # scripts/read-text.sh reads every installed language, so this is what the
-  # package ships: eng, the one Arch's tesseract always has. tesseract without
-  # any language would drag in the whole traineddata set.
-  tesseract-eng = tesseract.override { enableLanguages = [ "eng" ]; };
+  # scripts/read-text.sh reads whatever `tesseract --list-langs` reports, and the
+  # languages come from TESSDATA_PREFIX: tesseract honours that variable, and
+  # nixpkgs only sets its own with --set-default, so the session value wins.
+  # enableLanguages = [ ] is how nixpkgs hands out the bare binary; asking for
+  # any language list would also make the build insist on eng.traineddata.
+  tesseractNoData = tesseract.override { enableLanguages = [ ]; };
+
+  # The few things Eidos reads from the system by absolute path, the way Arch
+  # lays them out. Named here so the substitutions below stay readable.
+  emojiDict = "${kdePackages.plasma-desktop}/share/plasma/emoji/en.dict";
+  shutterSound = "${sound-theme-freedesktop}/share/sounds/freedesktop/stereo/camera-shutter.oga";
+  lockScreenShell = "${kdePackages.plasma-desktop}/share/plasma/shells/org.kde.plasma.desktop";
+  qalc = lib.getExe libqalculate;
 
   # Commands Eidos starts by name; nothing is compiled, so these are the whole
   # runtime. The KDE ones come from the same tree Plasma is built from.
@@ -56,7 +65,7 @@ let
     libqalculate
     ddcutil
     brightnessctl
-    tesseract-eng
+    tesseractNoData
     imagemagick
     flatpak
     systemd
@@ -80,33 +89,38 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ makeWrapper ];
 
-  # Eidos is written for Arch, so the few things it reads from the system by
-  # absolute path point into /usr. Redirect them to the store; without this the
-  # emoji picker, the shutter sound, the calculator and the lock screen
-  # installer silently stop working.
+  # Eidos is written for Arch and its /usr; without these the emoji picker, the
+  # shutter sound, the calculator and the lock screen installer stop working.
   postPatch = ''
     substituteInPlace scripts/emoji.py \
-      --replace-fail '"/usr/share/plasma/emoji/en.dict"' \
-      '"${kdePackages.plasma-desktop}/share/plasma/emoji/en.dict"'
+      --replace-fail '"/usr/share/plasma/emoji/en.dict"' '"${emojiDict}"'
 
     # Both the notification list and the notch's sound picker play it.
     substituteInPlace services/Notifications.qml modules/notch/SettingsNotchView.qml \
       --replace-fail '"/usr/share/sounds/freedesktop/stereo/camera-shutter.oga"' \
-      '"${sound-theme-freedesktop}/share/sounds/freedesktop/stereo/camera-shutter.oga"'
+      '"${shutterSound}"'
 
     # qalc runs under a landlock rule that names the binary it may execute.
     substituteInPlace modules/launcher/CalculatorService.qml \
-      --replace-fail '/usr/bin/qalc' '${lib.getExe libqalculate}'
+      --replace-fail '/usr/bin/qalc' '${qalc}'
 
     substituteInPlace scripts/install-lockscreen.sh \
-      --replace-fail '/usr/share/plasma/shells/org.kde.plasma.desktop' \
-      '${kdePackages.plasma-desktop}/share/plasma/shells/org.kde.plasma.desktop'
+      --replace-fail '/usr/share/plasma/shells/org.kde.plasma.desktop' '${lockScreenShell}'
 
     # scripts/eidos.sh drives a running shell over IPC. It finds qs on PATH in
     # the service, but KDE runs the script from the shortcuts, where quickshell
     # is not installed, so name the binary instead.
     substituteInPlace scripts/eidos.sh \
-      --replace-fail 'qs -p' '${quickshell}/bin/qs -p'
+      --replace-fail 'qs -p' '${quickshell}/bin/qs -p' \
+      --replace-fail 'root="$(dirname "$(dirname "$(realpath "$0")")")"' \
+      'root="''${XDG_DATA_HOME:-$HOME/.local/share}/eidos/shell"; [ -f "$root/shell.qml" ] || root="$(dirname "$(dirname "$(realpath "$0")")")"'
+
+    # systemd-run gets --expand-environment=no, so a desktop entry's field codes
+    # reach the app as literal arguments. Programs that take a file or a link
+    # then choke on "%U": sonora answers with its usage text and exits 2.
+    substituteInPlace services/Launch.qml \
+      --replace-fail 'Array.from(command))' \
+      'Array.from(command).filter(arg => !/^%[fFuUdDnNickv]$/.test(arg)))'
   '';
 
   # Plain QML and helper scripts; quickshell reads the tree as it is.
@@ -125,12 +139,22 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  # The config path is only known at run time, so this is a script and not
+  # --add-flags. Quickshell names a shell's state directory after that path and
+  # a store path changes on every rebuild, hence EIDOS_SHELL_PATH: the service
+  # points it at a symlink of its own, so pins and settings survive updates.
   # -n: one Eidos at a time, like the upstream systemd unit.
   postFixup = ''
-    makeWrapper ${quickshell}/bin/qs $out/bin/eidos \
-      --add-flags "-n -p $out/share/eidos" \
+    makeWrapper ${quickshell}/bin/qs $out/bin/.eidos-qs \
       --prefix PATH : ${lib.makeBinPath runtimeDeps} \
-      --prefix PATH : "$out/bin"
+      --prefix PATH : $out/bin
+
+    cat > $out/bin/eidos <<'SCRIPT'
+    #!/bin/sh
+    here=$(dirname "$(readlink -f "$0")")
+    exec "$here/.eidos-qs" -n -p "''${EIDOS_SHELL_PATH:-$here/../share/eidos}" "$@"
+    SCRIPT
+    chmod +x $out/bin/eidos
   '';
 
   passthru = {
