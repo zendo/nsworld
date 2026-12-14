@@ -23,6 +23,7 @@
   dbus,
   util-linux,
   coreutils,
+  bash,
   sound-theme-freedesktop,
 }:
 
@@ -30,14 +31,16 @@ let
   # scripts/*.py read KDE state through GObject introspection.
   python = python3.withPackages (ps: [ ps.pygobject3 ]);
 
-  # The screenshot reader tries every installed language in turn; English is
-  # the one that decides, and the other 100 (a gigabyte) only slow it down.
+  # scripts/read-text.sh reads every installed language, so this is what the
+  # package ships: eng, the one Arch's tesseract always has. tesseract without
+  # any language would drag in the whole traineddata set.
   tesseract-eng = tesseract.override { enableLanguages = [ "eng" ]; };
 
   # Commands Eidos starts by name; nothing is compiled, so these are the whole
   # runtime. The KDE ones come from the same tree Plasma is built from.
   runtimeDeps = [
     quickshell # qs, used by scripts/eidos.sh
+    bash # the helper scripts, and the `sh -c` snippets in the QML
     python
     wl-clipboard
     libnotify
