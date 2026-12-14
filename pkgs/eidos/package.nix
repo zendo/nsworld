@@ -65,14 +65,14 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "eidos";
-  version = "1.1.0";
+  version = "1.4.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Appaxaap";
     repo = "Eidos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qBYzVu8yetOSaNBexVziMIF5ZXlYqjbfjxAUiTgDyJ8=";
+    hash = "sha256-4EgUmak943XHce6l+z8MdX1OelFRW5+4ZJOxZTX7AGk=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
@@ -86,7 +86,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --replace-fail '"/usr/share/plasma/emoji/en.dict"' \
       '"${kdePackages.plasma-desktop}/share/plasma/emoji/en.dict"'
 
-    substituteInPlace services/Notifications.qml \
+    # Both the notification list and the notch's sound picker play it.
+    substituteInPlace services/Notifications.qml modules/notch/SettingsNotchView.qml \
       --replace-fail '"/usr/share/sounds/freedesktop/stereo/camera-shutter.oga"' \
       '"${sound-theme-freedesktop}/share/sounds/freedesktop/stereo/camera-shutter.oga"'
 
@@ -97,6 +98,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     substituteInPlace scripts/install-lockscreen.sh \
       --replace-fail '/usr/share/plasma/shells/org.kde.plasma.desktop' \
       '${kdePackages.plasma-desktop}/share/plasma/shells/org.kde.plasma.desktop'
+
+    # scripts/eidos.sh drives a running shell over IPC. It finds qs on PATH in
+    # the service, but KDE runs the script from the shortcuts, where quickshell
+    # is not installed, so name the binary instead.
+    substituteInPlace scripts/eidos.sh \
+      --replace-fail 'qs -p' '${quickshell}/bin/qs -p'
   '';
 
   # Plain QML and helper scripts; quickshell reads the tree as it is.
