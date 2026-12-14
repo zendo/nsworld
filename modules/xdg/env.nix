@@ -23,7 +23,7 @@
         mkdir -p $out
         ln -s ${pkgs.tesseract.languages.eng} $out/eng.traineddata
         ln -s ${pkgs.tesseract.languages.chi_sim} $out/chi_sim.traineddata
-        ln -s ${pkgs.tesseract.languages.chi_tra} $out/chi_tra.traineddata
+        # ln -s ${pkgs.tesseract.languages.chi_tra} $out/chi_tra.traineddata
         ln -s ${pkgs.tesseract.languages.jpn} $out/jpn.traineddata
       '';
     in
