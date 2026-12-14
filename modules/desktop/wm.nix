@@ -7,7 +7,7 @@ in
     { pkgs, ... }:
     {
       imports = [
-        # fm.nixos.dms
+        # fm.nixos.dux
         fm.nixos.noctalia
         # fm.nixos.greetd
         # fm.nixos.ly
@@ -210,13 +210,13 @@ in
   # ╭──────────────────────────────────────────╮
   # │ DMS                                      │
   # ╰──────────────────────────────────────────╯
-  flake.modules.nixos.dms = {
+  flake.modules.nixos.dux = {
     programs.dux-shell = {
       enable = true;
     };
 
     # include fonts:
-    # https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/display-managers/dms-greeter.nix#L210
+    # https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/display-managers/dux-greeter.nix#L300
     services.displayManager.dux-greeter = {
       # enable = true;
     };
