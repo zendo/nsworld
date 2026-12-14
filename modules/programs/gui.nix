@@ -24,7 +24,6 @@
         bearwave
         # yesplaymusic
         # pigma
-        mygo-music
         milkfrog-music
         bowel
         # zen-notes
