@@ -141,7 +141,7 @@
       # qt6Packages overrideScope
       # ---------------------------------------------------
       qt6Packages = prev.qt6Packages.overrideScope (
-        qt6final: qt6prev: {
+        _qt6final: qt6prev: {
           # fcitx5-configtool has lot of KDE frameworks dependencies
           fcitx5-with-addons = qt6prev.fcitx5-with-addons.override { withConfigtool = false; };
 
