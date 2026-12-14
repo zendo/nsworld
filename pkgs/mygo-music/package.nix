@@ -2,44 +2,58 @@
   lib,
   buildGo127Module,
   fetchFromGitHub,
-  wrapGAppsHook3,
+  wrapGAppsHook4,
   copyDesktopItems,
   makeDesktopItem,
   makeWrapper,
-  gtk3,
+  gtk4,
+  gtk4-layer-shell,
   glib,
   glib-networking,
+  gst_all_1,
   libsecret,
   libpulseaudio,
   alsa-lib,
   libayatana-appindicator,
-  webkitgtk_4_1,
+  webkitgtk_6_0,
   libsoup_3,
   nix-update-script,
 }:
 
 buildGo127Module (finalAttrs: {
   pname = "mygo-music";
-  version = "0.1.26";
+  version = "0.1.27";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "egoist";
     repo = "mygo-music";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mZAOGMnOSLmxR61iEjt7pp0TosA0oBwMel9xvuQHyws=";
+    hash = "sha256-Lq1DJPyPB53yysg06Kh6ISQQk8rbS9VhWrOKIITaJ8w=";
   };
 
-  vendorHash = "sha256-CgAnPtjfDxOxjVvIG8zvMXwbrqjhF3spEqXEagQSIvE=";
+  vendorHash = "sha256-hok43kzWevHpztEFCvWChfymeIhaQ1Jbvlj+ZaJ858A=";
 
   nativeBuildInputs = [
-    wrapGAppsHook3
+    wrapGAppsHook4
     copyDesktopItems
   ];
 
   # webkit, not only dlopened by name: the GIO TLS module has to be in the
   # wrapper's GIO_EXTRA_MODULES, which the hook takes from buildInputs.
-  buildInputs = [ glib-networking ];
+  # The GStreamer packages, likewise, have to be in buildInputs for their setup
+  # hook to put the plugins in GST_PLUGIN_SYSTEM_PATH_1_0, which the apps
+  # wrapper then sets: the AAC decoder is found by element name, not linked.
+  #   gst-plugins-base  libgstapp, audioconvert, the app plugin appsrc/appsink
+  #   gst-libav         avdec_aac, the one decoder the app needs (it falls back
+  #                     to gst-plugins-bad's faad only without libav); upstream's
+  #                     test workflow installs exactly these two
+  buildInputs = [
+    glib-networking
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-libav
+  ];
 
   env.CGO_ENABLED = "0";
 
@@ -77,8 +91,19 @@ buildGo127Module (finalAttrs: {
     (lib.escapeShellArg "-X=github.com/egoist/mygo.packageName=MyGo Music")
   ];
 
+  # AAC in MP4 is decoded through GStreamer (mygo internal/audio/aac on
+  # linux/amd64 and arm64) by purego, so the test binary has to find
+  # libgstreamer and libgstapp where the loader looks: the plugins come from
+  # buildInputs through GST_PLUGIN_SYSTEM_PATH_1_0, the libraries not at all.
+  # Without them internal/local skips the AAC tracks and internal/player fails.
   checkPhase = ''
     runHook preCheck
+    export LD_LIBRARY_PATH="${
+      lib.makeLibraryPath [
+        gst_all_1.gstreamer
+        gst_all_1.gst-plugins-base
+      ]
+    }"''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
     go test ./...
     runHook postCheck
   '';
@@ -115,28 +140,40 @@ buildGo127Module (finalAttrs: {
   '';
 
   # MyGo dlopens these with purego instead of linking them, so an RPATH is not
-  # enough and they have to be on LD_LIBRARY_PATH. gdk-pixbuf, pango, cairo,
-  # atk and libX11 come in as DT_NEEDED of gtk3, so naming them again would
-  # resolve nothing new. gappsWrapperArgs (GSettings schemas, gdk-pixbuf loaders,
-  # GIO modules for TLS) is filled by the hook and appended here.
-  #   gtk3       libgtk-3.so.0, libgdk-3.so.0
+  # enough and they have to be on LD_LIBRARY_PATH. gdk-pixbuf, pango, cairo and
+  # libX11 come in as DT_NEEDED of gtk4, so naming them again would resolve
+  # nothing new. gappsWrapperArgs (GSettings schemas, gdk-pixbuf loaders, GIO
+  # modules for TLS) is filled by the hook and appended here.
+  #   gtk4       libgtk-4.so.1 (GDK is part of it), 4.14 or later; 0.1.27 moved
+  #              there from libgtk-3.so.0 with MyGo v1.0.0-beta.12, which the
+  #              changelog only calls an update
+  #   gtk4-layer-shell  libgtk4-layer-shell.so.0, loaded on Wayland before GTK
+  #              because it stands in for libwayland-client's functions there;
+  #              optional, and panels are plain windows without it
   #   glib       libglib-2.0.so.0, the first library loaded at startup
   #   libsecret  keeps the session of a plugin that signs in
   #   libpulseaudio / alsa-lib  playback, alsa as the fallback without pulse
   #   libayatana-appindicator3.so.1  tray icon
-  #   webkitgtk_4_1, libsoup_3  the plugin sign-in pages (host.webSignIn)
+  #   webkitgtk_6_0 (libwebkitgtk-6.0.so.4, libjavascriptcoregtk-6.0.so.1),
+  #     libsoup_3  the plugin sign-in pages (host.webSignIn)
+  #   gstreamer (libgstreamer-1.0.so.0), gst-plugins-base (libgstapp-1.0.so.0)
+  #     decode AAC in MP4 since 0.1.27; without a decoder the track is skipped
+  #     when scanning and fails to play
   postFixup = ''
     makeWrapper $out/libexec/mygo-music $out/bin/mygo-music \
       --prefix LD_LIBRARY_PATH : "${
         lib.makeLibraryPath [
-          gtk3
+          gtk4
+          gtk4-layer-shell
           glib
           libsecret
           libpulseaudio
           alsa-lib
           libayatana-appindicator
-          webkitgtk_4_1
+          webkitgtk_6_0
           libsoup_3
+          gst_all_1.gstreamer
+          gst_all_1.gst-plugins-base
         ]
       }" \
       "''${gappsWrapperArgs[@]}"
