@@ -11,6 +11,7 @@
         geetree
         piclite
         portop
+        lsi
         lsd-today
         # anything
         # spor

@@ -20,9 +20,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-qZfysHxIulNmigXNwsEQT+SwCBafqCh15jbFcmxc6eM=";
 
-  # Tests spawn ffmpeg/ffprobe and drive the TUI through a pty.
-  doCheck = false;
-
   passthru.updateScript = nix-update-script { };
 
   meta = {
