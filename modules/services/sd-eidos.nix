@@ -16,11 +16,11 @@
       kread = "${pkgs.kdePackages.kconfig}/bin/kreadconfig6";
       kwrite = "${pkgs.kdePackages.kconfig}/bin/kwriteconfig6";
 
-      # Only the removal half of that script, copied out of the package so a
-      # machine that has Eidos switched off does not carry its whole closure
-      # just to put KDE's keys back.
+      # Only the removal half of that script, copied out of the source tree so
+      # a machine that has Eidos switched off neither builds the package nor
+      # carries its whole closure just to put KDE's keys back.
       removeShortcuts = pkgs.runCommand "eidos-shortcuts-remove" { } ''
-        install -Dm755 ${pkgs.eidos}/share/eidos/scripts/install-shortcuts.py $out/bin/remove-shortcuts
+        install -Dm755 ${pkgs.eidos.src}/scripts/install-shortcuts.py $out/bin/remove-shortcuts
       '';
 
       # Upstream registers the shortcuts from its installer, after copying the
@@ -56,9 +56,8 @@
           lib.makeBinPath [
             pkgs.bash
             pkgs.coreutils
+            pkgs.gnugrep
             pkgs.systemd
-            pkgs.kdePackages.kconfig
-            pkgs.kdePackages.kservice
             pkgs.kdePackages.plasma-workspace
           ]
         }"
