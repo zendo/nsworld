@@ -15,11 +15,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "rox";
-  version = "1.36.4";
+  version = "1.36.5";
 
   src = fetchurl {
     url = "https://github.com/zealsprince/rox/releases/download/v${finalAttrs.version}/rox_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-U2AszXfdcKEyESRadigBCGKP+Y7+BES1KOwQ70tMVt8=";
+    hash = "sha256-Vi/vZ/k0WJtuepHkpcGG52QaLd8T1zlfJq+kTdhvcYk=";
   };
 
   nativeBuildInputs = [
