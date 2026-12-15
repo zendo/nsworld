@@ -19,7 +19,6 @@
         ratclone
         # rwx
         rox
-        aulos
         sonora
         # neiro
         # yesplaymusic
