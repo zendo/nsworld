@@ -21,7 +21,6 @@
         # rox
         sonora
         # neiro
-        bearwave
         # yesplaymusic
         # pigma
         milkfrog-music
