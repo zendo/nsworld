@@ -1,33 +1,42 @@
 ## What This Is
 
-A NixOS config repo. Flake at the root. Machines in modules/hosts/, packages in pkgs/.
+One flake at the root. `modules/` is imported wholesale by `import-tree`, so every `modules/**/*.nix` is a flake-parts module — new files need no registration anywhere.
 
-## How to Work Here
+- **Machines** — `modules/hosts/<name>/configuration.nix` sets `flake.nixosConfigurations.<name>` (`svp`, `yoga`, `rmt`, `livecd`, `wsl`, `vms`). Rebuild with `just os switch`; it picks the host from the hostname.
+- **Packages** — one dir per package in `pkgs/<name>/` holding a `package.nix` (plus per-package helpers or `update.sh` when the package needs them). `modules/flake/packages.nix` collects the whole dir with `packagesFromDirectoryRecursive`, so a new package shows up as `flake.packages.<system>.<name>` and needs no edit there.
+- **Overlays** — `modules/flake/overlays.nix`: `additions` exports that same `pkgs/` dir, so packages are also in every `nixosConfigurations.*.pkgs`; input overlays are `bun2nix`, `llm-agents`, deploy-rs (lib only) and `multiverse`; `modifications` holds overrides (rclone-browser patch, `pythonPackagesExtensions`, `gnomeExtensions`, `qt6Packages`).
+- **Entry points** — `flake.legacyPackages.<system>` is that same pkgs instance (`nix eval .#python3Packages.foo`), `flake.packages.default` is `fhs-run`, `flake.lib` is nixpkgs lib plus `lib.custom` (`recursiveMergeAttrs`, `rootPath`, `scanPaths`).
 
-- Don't run `nix flake show`.
-- Don't run `nixos-rebuild switch/test` without being asked.
+## Working rules
 
-## nixpkgs
+- Don't run `nix flake show`, and never `nixos-rebuild switch/test` without being asked.
+- No home-manager: never ask whether to add something to home-manager. Always write plain NixOS modules.
+- Keep it minimal: no dependencies nobody needs, no duplicated config. Reuse what the repo, nixpkgs or upstream already provides instead of re-declaring or re-implementing it.
+- Expensive builds (Rust, Chromium-sized C++, full-system rebuilds): settle the whole change and estimate the time first, then ask before building; never change-then-build in a loop. Anything that may run past ~20 minutes goes in the background with a log — check its progress and report back instead of waiting silently.
+
+## Local nixpkgs
 
 Use local nixpkgs if you don't need newer ones.
 
 Run: `nix flake metadata nixpkgs --json | jq -r '.path'` to get the path of local nixpkgs in store. Avoid requesting Github over and over again.
 
-## Filesystem searches
-    
+## No unbounded filesystem searches
+
 MUST NOT perform an unbounded recursive filesystem search from `/` or `/nix/store`. Scope `find`, `grep -r`, `rg`, `fd`, etc. to the current project or another explicitly relevant directory.
 
 If a host-wide search really seems necessary, ask user first.
 
-## No `| tail` and `| head` in bash
+## Bash
 
-Do not pipe any command output through `head` or `tail`; tools will properly handle large output natively.
+- Don't pipe command output through `head`/`tail` just to limit size — tools handle large output natively. Use them only when you really need the first/last lines, or are following a log with `tail -f`.
+- Don't `2>/dev/null` a command whose failure matters — read the real error instead of retrying variants.
+- Prefer the `read` tool to `cat`/`sed -n`/`awk` for reading files, and don't re-read unchanged content.
 
-## Writing comments
+## Comments
 
-Code comments are not a changelog. Comments should explain why the code exists, not what was edited.
+Code comments are not a changelog: explain why the code exists, not what was edited. Keep them to one line and only where the code is not obvious; never re-add a comment the user deleted.
 
-## Adding a selfhosted service
+## Selfhosted services
 
 One file per service in `modules/selfhosted/<name>.nix`; import-tree picks it up automatically.
 
