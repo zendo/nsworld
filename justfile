@@ -27,21 +27,19 @@ gca:
 
 up:
     #!/usr/bin/env bash
-    get_rev() {
+    set -euo pipefail
+    rev() {
         jq -r '.nodes[.nodes.root.inputs.nixpkgs].locked.rev' flake.lock
     }
-    before=$(get_rev)
+    before=$(rev)
     nix flake update --commit-lock-file
-    after=$(get_rev)
-    if [[ "$before" == "$after" ]]; then
-        echo -e "\n✅ Nixpkgs is already up to date."
-    else
-        url="https://diffshub.com/NixOS/nixpkgs/compare/${before:0:12}...${after:0:12}"
-        echo -e "\n🔍 Nixpkgs Comparing changes: $url"
-        git commit --amend --quiet \
-            -m "🚀 $(git log -1 --pretty=%B)" \
-            -m "🔍 Nixpkgs Comparing changes: $url"
-    fi
+    after=$(rev)
+    [[ "$before" == "$after" ]] && { echo -e "\n✅ Nixpkgs is already up to date."; exit 0; }
+    url="https://diffshub.com/NixOS/nixpkgs/compare/${before:0:12}...${after:0:12}"
+    echo -e "\n🔍 Nixpkgs Comparing changes: $url"
+    git commit --amend --quiet \
+        -m "🚀 $(git log -1 --pretty=%B)" \
+        -m "🔍 Nixpkgs Comparing changes: $url"
 
 commit-dix:
     git commit --allow-empty -m "📦 host.{{ host }}: Update details" \
