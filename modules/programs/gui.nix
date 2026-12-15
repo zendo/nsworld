@@ -18,7 +18,8 @@
         # zfiletimemachine
         ratclone
         # rwx
-        # rox
+        rox
+        aulos
         sonora
         # neiro
         # yesplaymusic
