@@ -14,8 +14,6 @@
       programs.kdeconnect.enable = true;
       programs.partition-manager.enable = true;
 
-      mods.eidos.enable = true;
-
       environment.systemPackages =
         with pkgs;
         [
