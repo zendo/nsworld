@@ -23,6 +23,7 @@
   dbus,
   util-linux,
   coreutils,
+  glibc,
   bash,
   sound-theme-freedesktop,
 }:
@@ -44,6 +45,9 @@ let
   shutterSound = "${sound-theme-freedesktop}/share/sounds/freedesktop/stereo/camera-shutter.oga";
   lockScreenShell = "${kdePackages.plasma-desktop}/share/plasma/shells/org.kde.plasma.desktop";
   qalc = lib.getExe libqalculate;
+  # Arch keeps the dynamic loader in /usr/lib, which is why upstream lets qalc
+  # execute there; here it lives in glibc's own directory.
+  loaderDir = "${glibc}/lib";
 
   # Commands Eidos starts by name; nothing is compiled, so these are the whole
   # runtime. The KDE ones come from the same tree Plasma is built from.
@@ -77,14 +81,14 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "eidos";
-  version = "1.4.0";
+  version = "1.5.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Appaxaap";
     repo = "Eidos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4EgUmak943XHce6l+z8MdX1OelFRW5+4ZJOxZTX7AGk=";
+    hash = "sha256-/ZECb9AZEMDKylQmNvKaHxyYEqDSYslgqMnPNxbWOeQ=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
@@ -100,8 +104,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       --replace-fail '"/usr/share/sounds/freedesktop/stereo/camera-shutter.oga"' \
       '"${shutterSound}"'
 
-    # qalc runs under a landlock rule that names the binary it may execute.
+    # qalc runs under landlock rules that name what it may execute: the loader
+    # under /usr/lib, and itself. Without the first, setpriv refuses to start it.
     substituteInPlace modules/launcher/CalculatorService.qml \
+      --replace-fail '/usr/lib' '${loaderDir}' \
       --replace-fail '/usr/bin/qalc' '${qalc}'
 
     substituteInPlace scripts/install-lockscreen.sh \
