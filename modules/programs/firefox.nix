@@ -24,7 +24,7 @@
           "browser.toolbars.bookmarks.visibility" = "always";
 
           # Tabs
-          "sidebar.verticalTabs" = true;
+          # "sidebar.verticalTabs" = true;
           "browser.tabs.closeTabByDblclick" = true;
           "browser.tabs.closeWindowWithLastTab" = false; # Prevent closing Firefox when closing the last tab
           "browser.tabs.selectOwnerOnClose" = false; # Closing tab and return to the adjacent tab
