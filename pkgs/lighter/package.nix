@@ -3,31 +3,31 @@
   stdenvNoCC,
   fetchurl,
   dpkg,
-  libgcc,
-  ffmpeg-headless,
-  qpdf,
   autoPatchelfHook,
   makeWrapper,
-  vulkan-loader,
+  libgcc,
+  dbus,
+  ffmpeg-headless,
   libglvnd,
-  wayland,
-  libxkbcommon,
   libx11,
   libxcursor,
   libxi,
-  dbus,
+  libxkbcommon,
+  qpdf,
+  vulkan-loader,
+  wayland,
 }:
 
 let
-  appLibraries = lib.makeLibraryPath [
-    vulkan-loader
+  guiLibraries = [
+    dbus
     libglvnd
-    wayland
-    libxkbcommon
     libx11
     libxcursor
     libxi
-    dbus
+    libxkbcommon
+    vulkan-loader
+    wayland
   ];
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -49,44 +49,45 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   buildInputs = [ libgcc ];
 
-  dontStrip = true;
-
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/lib/lighter $out/bin
+    mkdir -p $out/lib/lighter
     cp -a usr/lib/lighter/. $out/lib/lighter/
     cp -a usr/share $out/share
 
     tools=$out/libexec/lighter-tools
     mkdir -p $tools
     rm -rf $out/lib/lighter/tools
-    ln -s ${lib.getExe' (lib.getBin ffmpeg-headless) "ffmpeg"} $tools/ffmpeg
-    ln -s ${lib.getExe' (lib.getBin ffmpeg-headless) "ffprobe"} $tools/ffprobe
-    ln -s ${lib.getExe' (lib.getBin qpdf) "qpdf"} $tools/qpdf
+    ln -s ${lib.getExe' ffmpeg-headless "ffmpeg"} $tools/ffmpeg
+    ln -s ${lib.getExe' ffmpeg-headless "ffprobe"} $tools/ffprobe
+    ln -s ${lib.getExe' qpdf "qpdf"} $tools/qpdf
 
+    # The CLI and its workers only need libgcc; the GUI needs the rest.
     makeWrapper $out/lib/lighter/lighter $out/bin/lighter \
       --set-default LIGHTER_TOOLS_DIR $tools
 
     makeWrapper $out/lib/lighter/lighter-app $out/bin/lighter-app \
       --set-default LIGHTER_TOOLS_DIR $tools \
-      --prefix LD_LIBRARY_PATH : ${appLibraries}
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath guiLibraries}
 
-    # Nautilus extension, plus the copy Files 3.x looks for in its older
-    # directory.
-    install -Dm755 usr/lib/lighter/libnautilus-lighter.so \
+    # Nautilus loads extensions-4 on GNOME 43 and later, extensions-3.0 before
+    # that; both point at the one copy the .deb carries in lib/lighter.
+    mkdir -p $out/lib/nautilus/extensions-4 $out/lib/nautilus/extensions-3.0
+    ln -s $out/lib/lighter/libnautilus-lighter.so \
       $out/lib/nautilus/extensions-4/libnautilus-lighter.so
-    mkdir -p $out/lib/nautilus/extensions-3.0
-    ln -s $out/lib/nautilus/extensions-4/libnautilus-lighter.so \
+    ln -s $out/lib/lighter/libnautilus-lighter.so \
       $out/lib/nautilus/extensions-3.0/libnautilus-lighter.so
 
-    # `lighter serve` user unit, shipped disabled like upstream does.
+    # The `lighter serve` user unit, shipped disabled like upstream does. A
+    # systemd.user.packages entry picks units up from lib/systemd/user.
     install -Dm644 usr/lib/systemd/user/lighter-serve.service \
       $out/lib/systemd/user/lighter-serve.service
     substituteInPlace $out/lib/systemd/user/lighter-serve.service \
-      --replace-fail "/usr/bin/lighter" "$out/bin/lighter"
+      --replace-fail /usr/bin/lighter $out/bin/lighter
 
-    # XFCE sessions run this at login so Thunar gets its custom actions.
+    # XFCE runs this at login so Thunar gets its custom actions; Thunar reads
+    # them from the user's own uca.xml, which no package can write.
     install -Dm644 etc/xdg/autostart/io.github.lighter_app.lighter-shell.desktop \
       $out/etc/xdg/autostart/io.github.lighter_app.lighter-shell.desktop
 
