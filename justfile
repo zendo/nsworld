@@ -21,8 +21,8 @@ os *args:
 diff:
     nix profile diff-closures --profile /nix/var/nix/profiles/system
 
-gca:
-    nix-collect-garbage -d ; sudo nix-collect-garbage -d ; \
+gc:
+    sudo nix-collect-garbage -d && \
     sudo /run/current-system/bin/switch-to-configuration boot
 
 up:
