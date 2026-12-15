@@ -8,8 +8,6 @@
   qpdf,
   autoPatchelfHook,
   makeWrapper,
-  # dlopen'd by the desktop app at runtime (winit/wgpu/zbus), so they never show
-  # up as DT_NEEDED and autoPatchelf cannot see them.
   vulkan-loader,
   libglvnd,
   wayland,
@@ -20,35 +18,37 @@
   dbus,
 }:
 
+let
+  appLibraries = lib.makeLibraryPath [
+    vulkan-loader
+    libglvnd
+    wayland
+    libxkbcommon
+    libx11
+    libxcursor
+    libxi
+    dbus
+  ];
+in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "lighter";
-  version = "1.0.1";
+  version = "1.0.2";
   __structuredAttrs = true;
   strictDeps = true;
 
-  # The .deb is used as-is, minus the FFmpeg and qpdf copies it bundles: those
-  # take 345 MB and only matter as external processes (see LIGHTER_TOOLS_DIR).
   src = fetchurl {
     url = "https://github.com/416rehman/Lighter/releases/download/v${finalAttrs.version}/lighter-app_${finalAttrs.version}-1_amd64.deb";
-    hash = "sha256-9LgIOrTnKj5KNBl+XNhagzuI9Np4865pEWoCPeq0DjM=";
+    hash = "sha256-M7+loXYJ9addNJRgO8tTFBUs6xmqJbWMyGM5jmCNURc=";
   };
 
-  # dpkg's setup hook teaches unpackPhase to extract .deb payloads (into `root`).
   nativeBuildInputs = [
     dpkg
     autoPatchelfHook
     makeWrapper
   ];
 
-  # Only glibc and libgcc_s are linked; everything else is dlopen'd.
-  buildInputs = [
-    libgcc
-    ffmpeg-headless
-    qpdf
-  ];
+  buildInputs = [ libgcc ];
 
-  # Upstream ships these binaries prebuilt; rewriting them gains little and the
-  # .deb payload is not ours to trim.
   dontStrip = true;
 
   installPhase = ''
@@ -56,52 +56,31 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     mkdir -p $out/lib/lighter $out/bin
     cp -a usr/lib/lighter/. $out/lib/lighter/
-    rm -rf $out/lib/lighter/tools
-
-    # `lighter` runs ffmpeg, ffprobe and qpdf out of process; it looks for them
-    # under LIGHTER_TOOLS_DIR (the bundled tools/ directory next to the
-    # executables is only its default, and it never searches PATH).
-    install -d $out/libexec/lighter-tools
-    ln -s ${lib.getExe' (lib.getBin ffmpeg-headless) "ffmpeg"} $out/libexec/lighter-tools/ffmpeg
-    ln -s ${lib.getExe' (lib.getBin ffmpeg-headless) "ffprobe"} $out/libexec/lighter-tools/ffprobe
-    ln -s ${lib.getExe' (lib.getBin qpdf) "qpdf"} $out/libexec/lighter-tools/qpdf
-
-    # Desktop app: needs the dlopen'd windowing/render libraries on its library path.
-    # 1.0.1 requests a wl_surface frame callback before its first buffer, which
-    # KWin never answers, so the window stays invisible on Plasma's Wayland
-    # session; LIGHTER_FORCE_X11=1 runs it through XWayland instead.
-    makeWrapper $out/lib/lighter/lighter-app $out/bin/lighter-app \
-      --set-default LIGHTER_TOOLS_DIR $out/libexec/lighter-tools \
-      --run 'if [ -n "$LIGHTER_FORCE_X11" ] && [ -n "$DISPLAY" ]; then unset WAYLAND_DISPLAY; fi' \
-      --prefix LD_LIBRARY_PATH : ${
-        lib.makeLibraryPath [
-          vulkan-loader
-          libglvnd
-          wayland
-          libxkbcommon
-          libx11
-          libxcursor
-          libxi
-          dbus
-        ]
-      }
-
-    # The CLI needs no libraries of its own, only the tool directory above.
-    makeWrapper $out/lib/lighter/lighter $out/bin/lighter \
-      --set-default LIGHTER_TOOLS_DIR $out/libexec/lighter-tools
-
     cp -a usr/share $out/share
 
-    # Nautilus extension; its own copy lives next to the other libraries too
-    # because the app loads it from there.
+    tools=$out/libexec/lighter-tools
+    mkdir -p $tools
+    rm -rf $out/lib/lighter/tools
+    ln -s ${lib.getExe' (lib.getBin ffmpeg-headless) "ffmpeg"} $tools/ffmpeg
+    ln -s ${lib.getExe' (lib.getBin ffmpeg-headless) "ffprobe"} $tools/ffprobe
+    ln -s ${lib.getExe' (lib.getBin qpdf) "qpdf"} $tools/qpdf
+
+    makeWrapper $out/lib/lighter/lighter $out/bin/lighter \
+      --set-default LIGHTER_TOOLS_DIR $tools
+
+    makeWrapper $out/lib/lighter/lighter-app $out/bin/lighter-app \
+      --set-default LIGHTER_TOOLS_DIR $tools \
+      --prefix LD_LIBRARY_PATH : ${appLibraries}
+
+    # Nautilus extension, plus the copy Files 3.x looks for in its older
+    # directory.
     install -Dm755 usr/lib/lighter/libnautilus-lighter.so \
       $out/lib/nautilus/extensions-4/libnautilus-lighter.so
-    # Files 3.x reads the same extension from the older directory.
-    install -d $out/lib/nautilus/extensions-3.0
+    mkdir -p $out/lib/nautilus/extensions-3.0
     ln -s $out/lib/nautilus/extensions-4/libnautilus-lighter.so \
       $out/lib/nautilus/extensions-3.0/libnautilus-lighter.so
 
-    # User unit for `lighter serve`, disabled by default like upstream does.
+    # `lighter serve` user unit, shipped disabled like upstream does.
     install -Dm644 usr/lib/systemd/user/lighter-serve.service \
       $out/lib/systemd/user/lighter-serve.service
     substituteInPlace $out/lib/systemd/user/lighter-serve.service \
