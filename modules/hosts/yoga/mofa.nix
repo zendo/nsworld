@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.host-yogaxxx =
+  flake.modules.nixos.host-yoga =
     {
       pkgs,
       config,
@@ -9,11 +9,18 @@
     {
       environment.systemPackages = with pkgs; [
         mihomo
-        sing-box
+        # sing-box
         zashboard
         # gui-for-singbox
         # gui-for-clash
       ];
+
+      programs.flclash = {
+        enable = true;
+        tunMode = true;
+        user = config.myVars.user;
+        autoStart = true;
+      };
 
       services.sing-box = {
         # enable = true;
