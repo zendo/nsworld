@@ -29,7 +29,7 @@ in
 
         # [ virt ]
         # docker
-        incus
+        # incus
         # nix-ld
         qemu
         # oci-papyra
@@ -120,7 +120,7 @@ in
       ];
 
       environment.systemPackages = with pkgs; [
-        (helium.override { withWidevine = true; })
+        # (helium.override { withWidevine = true; })
         inputs.omniflake.flakes.nix-tree-rs.packages.x86_64-linux.default
         # inputs.omniflake.flakes.helium-flake.packages.x86_64-linux.helium-widevine
         # inputs.omniflake.flakes.nix-packages-ccicnce113424.packages.x86_64-linux.open-orpheus

@@ -7,9 +7,10 @@
     in
     {
       environment.systemPackages = with pkgs; [
-        nsh
+        # nsh
         geetree
         piclite
+        lighter
         portop
         lsi
         lsd-today
@@ -19,14 +20,14 @@
         ratclone
         # rwx
         rox
-        sonora
+        # sonora
         # neiro
         # yesplaymusic
         # pigma
         milkfrog-music
         bowel
         # zen-notes
-        mareader
+        # mareader
         # breeze
         # venerax
         sshyard
