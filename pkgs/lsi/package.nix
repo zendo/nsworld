@@ -7,7 +7,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lsi";
-  version = "1.8.0";
+  version = "1.9.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "aissasell";
     repo = "lsi";
     tag = finalAttrs.version;
-    hash = "sha256-LgzB9rZcbmKZnz1Bpwsq9lyzIOyBu+tCKUUmD7berWk=";
+    hash = "sha256-fsA8vjtz5+zn0xoeONGVNMZLW856t7M9xTcIICaRkiw=";
   };
 
-  cargoHash = "sha256-qZfysHxIulNmigXNwsEQT+SwCBafqCh15jbFcmxc6eM=";
+  cargoHash = "sha256-LIkrcAl8p/wt3J8uqd9RUhfDQqwjHairZUUUXo+vgCE=";
 
   passthru.updateScript = nix-update-script { };
 
