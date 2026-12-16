@@ -12,14 +12,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "sshyard";
-  version = "1.11.0";
+  version = "1.13.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Licoy";
     repo = "sshyard";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-G3BoBz+ScMXt+JrTdYewKrzKQoPXu5C4HcDNFIcvqig=";
+    hash = "sha256-JBqe7qnQTpiZ2KFNb5yue+0n2VI7tpH2W5T+zGGH4Gs=";
   };
 
   vendorHash = "sha256-NGELDjO6orBsU/ZQRCU1l+1GlPf+WOyOQhicJkrL30M=";
