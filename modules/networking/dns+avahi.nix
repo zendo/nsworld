@@ -38,9 +38,6 @@
         # 关掉少一层广播噪音(也少一个 5355/udp 的来源)
         LLMNR = false;
 
-        # 上游支持 DNSSEC 就用,不支持就自动降级 —— 不会因为路由器不支持就挂掉
-        DNSSEC = "allow-downgrade";
-
         # 上游(路由器)不支持 DoT。开了会让所有解析失败;
         # 等换成本地 unbound / 公共 DoT 再打开
         DNSOverTLS = false;
