@@ -77,10 +77,6 @@
             reverse_proxy 127.0.0.1:${toString p.rqbit}
           '';
 
-          "http://sub-store.home.arpa".extraConfig = ''
-            reverse_proxy 127.0.0.1:${toString p.sub-store}
-          '';
-
           "http://comigo.home.arpa".extraConfig = ''
             reverse_proxy 127.0.0.1:${toString p.comigo}
           '';
