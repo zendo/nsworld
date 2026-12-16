@@ -5,6 +5,7 @@
   dpkg,
   autoPatchelfHook,
   makeWrapper,
+  nix-update-script,
   libgcc,
   dbus,
   ffmpeg-headless,
@@ -93,6 +94,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Compress, convert and resize 136 file formats offline (GUI, CLI and local web UI)";
