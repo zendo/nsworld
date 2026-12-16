@@ -34,7 +34,6 @@
         # gnome-boxes
         # quickemu
         # virt-viewer # 远程查看程序
-        bridge-utils # brctl: network bridge
         wl-clipboard # waydroid clipborad
         # win-virtio # needs ?
         # bottles # wine manager
