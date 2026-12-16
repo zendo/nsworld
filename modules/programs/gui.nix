@@ -30,7 +30,6 @@
         # mareader
         # breeze
         # venerax
-        sshyard
         # ghost-downloader
         # pixora-icons
 
