@@ -72,7 +72,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Multi-platform proxy client based on the Concord core";
-    homepage = "https://github.com/concord-net/FlClash";
+    homepage = "https://concord-net.github.io/FlClash";
+    downloadPage = "https://github.com/concord-net/FlClash";
     changelog = "https://github.com/concord-net/FlClash/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Only;
     platforms = [ "x86_64-linux" ];
