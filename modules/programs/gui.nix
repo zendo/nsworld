@@ -12,7 +12,6 @@
         piclite
         lighter
         portop
-        lsi
         lsd-today
         # anything
         # spor
