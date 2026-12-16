@@ -32,13 +32,13 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "lighter";
-  version = "1.0.2";
+  version = "1.1.0";
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchurl {
     url = "https://github.com/416rehman/Lighter/releases/download/v${finalAttrs.version}/lighter-app_${finalAttrs.version}-1_amd64.deb";
-    hash = "sha256-M7+loXYJ9addNJRgO8tTFBUs6xmqJbWMyGM5jmCNURc=";
+    hash = "sha256-D/D3uxMP+PBsCsIJ23uck1rfZDrpNR5/sXgPMnVztQw=";
   };
 
   nativeBuildInputs = [
