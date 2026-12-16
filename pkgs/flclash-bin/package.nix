@@ -6,7 +6,6 @@
   dpkg,
   autoPatchelfHook,
   makeWrapper,
-  perl,
   gtk3,
   libx11,
   nix-update-script,
@@ -26,7 +25,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     dpkg
     autoPatchelfHook
     makeWrapper
-    perl
   ];
 
   buildInputs = [
@@ -61,11 +59,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # so align the helper constant and the manifest the app pings with to the
     # Core we actually ship.
     coreHash=$(sha256sum $out/opt/FlClash/FlClashCore | cut -d' ' -f1)
-    oldHash=$(perl -ne 'print "$1\n" if /"coreSha256":"([0-9a-f]{64})"/' \
-      $out/opt/FlClash/manifest.json)
+    oldHash=$(grep -aoE '"coreSha256":"[0-9a-f]{64}"' \
+      $out/opt/FlClash/manifest.json | cut -d'"' -f4)
     test -n "$oldHash"
-    OLD_HASH="$oldHash" NEW_HASH="$coreHash" perl -0777 -pi -e \
-      's/\Q$ENV{OLD_HASH}\E/$ENV{NEW_HASH}/g' \
+    sed -i "s/$oldHash/$coreHash/g" \
       $out/opt/FlClash/manifest.json $out/opt/FlClash/FlClashHelperService
     grep -aqF "$coreHash" $out/opt/FlClash/manifest.json
     grep -aqF "$coreHash" $out/opt/FlClash/FlClashHelperService
@@ -76,7 +73,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "Multi-platform proxy client based on the Concord core";
     homepage = "https://github.com/concord-net/FlClash";
-    downloadPage = "https://github.com/concord-net/FlClash/releases";
     changelog = "https://github.com/concord-net/FlClash/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Only;
     platforms = [ "x86_64-linux" ];
