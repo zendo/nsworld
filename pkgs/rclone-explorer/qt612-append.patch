@@ -1,0 +1,16 @@
+diff --git a/src/drop_upload.cpp b/src/drop_upload.cpp
+index a5836ba..b56230b 100644
+--- a/src/drop_upload.cpp
++++ b/src/drop_upload.cpp
+@@ -102,9 +102,9 @@ QVector<Run> plan(const QStringList &paths, int maxFilterChars, bool (*isDir)(co
+   QMap<QString, QStringList> filesByFolder; // sorted, so the plan is stable
+   for (const QString &p : normalize(paths)) {
+     if (isRoot(p)) {
+-      runs.append({p, QString(p[0]), {}}); // "D:/" -> a folder named "D"
++      runs.append(Run{p, QString(p[0]), {}}); // "D:/" -> a folder named "D"
+     } else if (isDir(p)) {
+-      runs.append({p, nameOf(p), {}});
++      runs.append(Run{p, nameOf(p), {}});
+     } else {
+       filesByFolder[parentOf(p)] << nameOf(p);
+     }
