@@ -2,6 +2,12 @@
   flake.modules.nixos.bash =
     { modulesPath, pkgs, ... }:
     let
+      bashAutosuggestionsCfg = ''
+        # Alt-F 按词接受；兼容常见的 Alt-Right / Ctrl-Right
+        BASH_AUTOSUGGEST_PARTIAL_ACCEPT_KEYSEQS='\ef \e[1;3C \e[1;5C'
+        source ${pkgs.bash-autosuggestions}/lib/bash-autosuggestions/bash-autosuggestions.bash
+      '';
+
       flylineCfg = ''
         # Flyline Setup
         enable -f ${pkgs.flyline}/lib/libflyline.so flyline
@@ -41,7 +47,7 @@
     in
     {
       programs.bash.interactiveShellInit = ''
-        ${flylineCfg}
+        ${bashAutosuggestionsCfg}
 
         # Functions
         nix-build-ls() {
