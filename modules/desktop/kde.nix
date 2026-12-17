@@ -21,7 +21,6 @@
           # [ plasma widgets ]
           kurve
           plasmusic-toolbar
-          plasma-gnome-pager
         ]
         ++ (with kdePackages; [
           kdialog
