@@ -12,7 +12,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "concord";
-  version = "0.1.0+2";
+  version = "0.1.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "concord-net";
     repo = "concord";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aA1KndZnpXFmsSh1CThq13pdcBGmwDy/LfaO+O5UPnc=";
+    hash = "sha256-zQQc1UVaRWQ/fGX09xC8D8/mmE8TadL1BFe4RgKwxnA=";
   };
 
   cargoHash = "sha256-3ZfAajPjzuE/MSh6f+NmDbclInLVYMdppEs8oF7A1B8=";
