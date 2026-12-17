@@ -9,7 +9,7 @@ user_pref("browser.translations.automaticallyPopup", false); // Don't ask to tra
 user_pref("browser.toolbars.bookmarks.visibility", "always");
 
 // Tabs
-user_pref("sidebar.verticalTabs", true);
+// user_pref("sidebar.verticalTabs", true);
 user_pref("browser.tabs.closeTabByDblclick", true);
 user_pref("browser.tabs.closeWindowWithLastTab", false); // Prevent closing Firefox when closing the last tab
 user_pref("browser.tabs.selectOwnerOnClose", false); // Closing tab and return to the adjacent tab

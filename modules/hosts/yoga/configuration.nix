@@ -86,16 +86,6 @@ in
 
       # [ services ]
       # systemd.user.services.neiro.enable = true;
-
-      # [ selfhosted ]
-      # services.homepage-dashboard.enable = true;
-      # services.miniflux.enable = true;
-      # services.suwayomi-server.enable = true;
-      services.goshs = {
-        # enable = true;
-        settings.directory = "/home/${userName}/Downloads";
-        settings.uploadFolder = "/home/${userName}/Downloads";
-      };
       # services.beszel = {
       #   agent.enable = true;
       #   agent.environment = {
