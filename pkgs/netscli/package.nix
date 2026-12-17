@@ -55,6 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Interactive TUI and CLI for network discovery, scanning, and diagnostics";
     homepage = "https://netscli.com";
+    downloadPage = "https://github.com/fstubner/netscli/releases";
     changelog = "https://github.com/fstubner/netscli/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ zendo ];
