@@ -131,6 +131,7 @@ buildFHSEnv {
       # kdePackages.kirigami.unwrapped
       # kdePackages.kcoreaddons
       # kdePackages.knotifications
+      # kdePackages.syntax-highlighting
 
       # --- X11 -------------------------------------------------------------
       (p.lib.getLib p.libx11)
