@@ -11,6 +11,9 @@
         # omp
         # opencode
 
+        freebuff
+        free-pi-cli
+
         # llm-agents.dsh
         # llm-agents.zcode
       ];
