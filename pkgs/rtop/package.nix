@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rtop";
-  version = "1.2.0";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "swedishembedded";
     repo = "rtop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hi7T5HhmTjpAQC9lsiAV/z2CKbwwiSHp/2kyoXDoJYo=";
+    hash = "sha256-kp9Gydtkt1k72f9wip8IWZ7DHvCqrZZsWUm96GX2ECE=";
   };
 
-  cargoHash = "sha256-cF6t0+2pM0gRLwd8TX4IliAg2pgno/+jlrH+wG+uLQU=";
+  cargoHash = "sha256-PGbwiQRJTSKBuSwn+XLZ93bV7QSFJCz5/ZH8Ar9YyB4=";
 
   nativeBuildInputs = [ installShellFiles ];
 
