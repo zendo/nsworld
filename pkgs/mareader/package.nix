@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
@@ -56,14 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-MR/Vl4VrujTXhOdm5VrIzxOCoHZqULuJ2C6RQ8d7CJg=";
   };
 
-  cargoDeps = rustPlatform.importCargoLock {
-    lockFile = ./Cargo.lock;
-    outputHashes = {
-      "ai-pool-0.4.0" = "sha256-irWWIvyXLaaD2HZgTz/NTS+C9cjUaAyCEh6Wn+sX9eA=";
-      "cefr-0.3.0" = "sha256-dn78fdCdIiOGIvuLBEZlBtP+zlWtDbeG5riEae9x96M=";
-      "fm-bridge-0.2.0" = "sha256-QzKxuN+DYRUcB9G26zgpfpWXFmjMz9vD5DgQVWWtneA=";
-    };
-  };
+  cargoHash = "sha256-D4MfPWUelCBigrylrHsCbphlT2lJGq24HcpQ7HORxFw=";
 
   cargoBuildFlags = [
     "-p"
@@ -89,13 +81,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ dlopenedLibs;
 
   postPatch = ''
-    # rust-toolchain.toml asks rustup for a toolchain and a wasm target; the
-    # build uses the nixpkgs rustc, which is already that version.
-    rm rust-toolchain.toml
-
     # ai-pool splices the workspace README into its crate docs, but vendoring a
     # git dependency copies only the crate directory, so that file is absent.
-    substituteInPlace $cargoDepsCopy/ai-pool-0.4.0/src/lib.rs \
+    substituteInPlace $cargoDepsCopy/*/ai-pool-0.4.0/src/lib.rs \
       --replace-fail '#![doc = include_str!("../../../README.md")]' ""
   '';
 
