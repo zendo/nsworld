@@ -36,6 +36,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   passthru.updateScript = nix-update-script {
     extraArgs = [
+      "--use-github-releases"
       "--version-regex"
       "freebuff-v(.*)"
     ];
@@ -44,6 +45,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "Free AI coding agent";
     homepage = "https://freebuff.com";
+    # https://www.npmjs.com/package/freebuff
     downloadPage = "https://github.com/CodebuffAI/codebuff-community/releases";
     changelog = "https://github.com/CodebuffAI/codebuff-community/releases/tag/freebuff-v${finalAttrs.version}";
     license = lib.licenses.mit;
