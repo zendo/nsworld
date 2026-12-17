@@ -2,6 +2,10 @@
   flake.modules.nixos.bash =
     { modulesPath, pkgs, ... }:
     let
+      inklingCfg = ''
+        eval "$(${pkgs.inkling}/bin/inkling init bash)"
+      '';
+
       bashAutosuggestionsCfg = ''
         # Alt-F 按词接受；兼容常见的 Alt-Right / Ctrl-Right
         BASH_AUTOSUGGEST_PARTIAL_ACCEPT_KEYSEQS='\ef \e[1;3C \e[1;5C'
@@ -47,7 +51,7 @@
     in
     {
       programs.bash.interactiveShellInit = ''
-        ${bashAutosuggestionsCfg}
+        ${inklingCfg}
 
         # Functions
         nix-build-ls() {
