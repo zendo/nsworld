@@ -3,7 +3,6 @@
   stdenvNoCC,
   fetchurl,
   autoPatchelfHook,
-  makeWrapper,
   nix-update-script,
 }:
 
@@ -20,10 +19,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-g4SIA1/Jrw/D8DIIjbQzS1oUk+NHYznmwKRF1IgPoW0=";
   };
 
-  nativeBuildInputs = [
-    autoPatchelfHook
-    makeWrapper
-  ];
+  nativeBuildInputs = [ autoPatchelfHook ];
 
   # Stripping the Bun-compiled runtime makes the binary segfault on startup.
   dontStrip = true;
@@ -33,8 +29,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     mkdir -p $out/libexec/freebuff $out/bin
     cp -a freebuff tree-sitter.wasm $out/libexec/freebuff/
-
-    makeWrapper $out/libexec/freebuff/freebuff $out/bin/freebuff
+    ln -s $out/libexec/freebuff/freebuff $out/bin/freebuff
 
     runHook postInstall
   '';
