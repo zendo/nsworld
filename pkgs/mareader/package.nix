@@ -45,7 +45,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mareader";
-  version = "0.0.7";
+  version = "0.0.8";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -53,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "codewiththiha";
     repo = "mareader";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZWuM5f60/ASqyJk32q3P8gGuuuzHPzMzT98nT3b+HGQ=";
+    hash = "sha256-MR/Vl4VrujTXhOdm5VrIzxOCoHZqULuJ2C6RQ8d7CJg=";
   };
 
   cargoDeps = rustPlatform.importCargoLock {
