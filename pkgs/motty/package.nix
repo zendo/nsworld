@@ -29,17 +29,17 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "motty";
-  version = "0.4.84";
+  version = "0.4.89";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "t8y2";
     repo = "motty";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZXZhB2sf18RT5Acnr63qKjvSyeKOjxYFjmF7uLzWKmE=";
+    hash = "sha256-SbjeLWmnKnJ2qZt0IdwegAxxBsOU0mNozqn2Ccr5JOs=";
   };
 
-  vendorHash = "sha256-voRAjzIaLh4vJ+z1Qc9RMqD2VszXyZS/HyTdJij8+Gw=";
+  vendorHash = "sha256-2P6o3cQNqPPCVvL9POBjphmryVwpoKgfyZYYA4qoce8=";
 
   subPackages = [ "cmd/motty" ];
 
@@ -50,7 +50,7 @@ buildGoModule (finalAttrs: {
 
   postPatch = ''
     # go.mod expects vivaui/viva beside the checkout; point it at the commit
-    # release v0.4.84 was built against.
+    # release v0.4.89 was built against.
     substituteInPlace go.mod \
       --replace-fail 'github.com/vivaui/viva v0.0.0' 'github.com/vivaui/viva v0.7.2-0.20261216061012-faeeec1580cb' \
       --replace-fail 'replace github.com/vivaui/viva => ../viva' ""
