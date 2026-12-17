@@ -40,14 +40,14 @@
       '';
     in
     {
-      # programs.bash.interactiveShellInit = ''
-      #   ${bleshCfg}
-      #
-      #   # Functions
-      #   nix-build-ls() {
-      #     nix build --print-out-paths --no-link "nixpkgs#$1" | xargs yazi
-      #   }
-      # '';
+      programs.bash.interactiveShellInit = ''
+        ${flylineCfg}
+
+        # Functions
+        nix-build-ls() {
+          nix build --print-out-paths --no-link "nixpkgs#$1" | xargs yazi
+        }
+      '';
 
       # Only work on Vanilla Bash
       environment.etc.inputrc.text = ''
