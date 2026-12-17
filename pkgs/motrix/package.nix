@@ -38,12 +38,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "motrix";
-  version = "2.5.2";
+  version = "2.6.1";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/agalwood/Motrix/releases/download/v${finalAttrs.version}/Motrix_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-WFbdYjdCdG/x4L4NGQvMROsWoA2Nmr2hDNrNj6OtS/s=";
+    hash = "sha256-952fQXPe7UNvKNtmCcqLh+wyIdLq7fteRxL7vh7SLnI=";
   };
 
   nativeBuildInputs = [
