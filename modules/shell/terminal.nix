@@ -7,10 +7,10 @@
       # ls **
       fuzzyCompletion = true;
       # Ctrl-r/Ctrl-t/Alt-c
-      keybindings = false;
+      keybindings = true;
     };
 
-    # sqlite-backed history: Ctrl-R
+    # sqlite-backed history: Ctrl-r
     programs.stinkpot = {
       enable = true;
       enableBashIntegration = true;
