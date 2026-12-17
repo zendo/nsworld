@@ -7,7 +7,7 @@
     in
     {
       environment.systemPackages = with pkgs; [
-        # nsh
+        nsh
         geetree
         piclite
         lighter
