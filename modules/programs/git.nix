@@ -68,7 +68,7 @@ in
             ls = "log --stat --abbrev-commit";
             lg = "log --graph --decorate --all --oneline";
             ll = "log --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr %an)%Creset' --abbrev-commit --date=relative";
-            pr-pull = "!f() { git fetch upstream pull/$1/head:pr-$2-$1 && git checkout pr-$2-$1; }; f";
+            pr-pull = "!f() { git fetch upstream pull/$1/head && git switch -C pr/$1 FETCH_HEAD; }; f";
           };
         };
       };
