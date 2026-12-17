@@ -51,7 +51,7 @@
     in
     {
       programs.bash.interactiveShellInit = ''
-        ${inklingCfg}
+        ${bashAutosuggestionsCfg}
 
         # Functions
         nix-build-ls() {

@@ -34,12 +34,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     wrapProgram $out/bin/$pname --prefix PATH : ${lib.makeBinPath [ ostree ]}
   '';
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--flake"
-      "--version=branch"
-    ];
-  };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   meta = {
     description = "CLI app for extracting .flatpak files";

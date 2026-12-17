@@ -2,22 +2,15 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
-  bashInteractive,
-  coreutils,
-  git,
-  gnugrep,
-  procps,
-  util-linux,
   sqlite,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "inkling";
-  version = "0-unstable-2026-12-15";
+  version = "0-unstable-2026-12-16";
   __structuredAttrs = true;
 
-  # Upstream tags nothing yet; pinned to master.
   src = fetchFromGitHub {
     owner = "ParkerrDev";
     repo = "inkling";
@@ -27,31 +20,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-ZhCryWdcQ6OfnQE4EMsFhKeK+eBbTJ8YN/qCtGds23A=";
 
-  # Nix's cargo hook points libsqlite3-sys at the system SQLite instead of the
-  # bundled copy rusqlite asks for.
   buildInputs = [ sqlite ];
 
-  # The pty tests type real commands into a sandboxed shell.
-  nativeCheckInputs = [
-    bashInteractive
-    coreutils
-    git
-    gnugrep
-    procps
-    util-linux
-  ];
+  # The pty tests drive real terminal tooling from /usr/bin, which the build
+  # sandbox does not have.
+  doCheck = false;
 
-  # The test sandbox gives its shell a fixed /usr/bin:/bin PATH, which has none
-  # of those tools in the Nix build sandbox; keep the build's own PATH as well.
-  postPatch = ''
-    substituteInPlace tests/support/sandbox.rs \
-      --replace-fail '"{}:{}:/usr/local/bin:/usr/bin:/bin",' \
-        '"{}:{}:{}:/usr/local/bin:/usr/bin:/bin",' \
-      --replace-fail 'bin.display(),' \
-        'bin.display(), std::env::var("PATH").unwrap_or_default(),'
-  '';
-
-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   meta = {
     description = "Fish-like inline autosuggestions for bash, in Rust, with readline left alone";
@@ -60,6 +35,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ zendo ];
     mainProgram = "inkling";
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 })

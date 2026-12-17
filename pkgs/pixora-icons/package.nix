@@ -21,12 +21,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     cp -a pixora pixora-dark pixora-accent $out/share/icons/
   '';
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--flake"
-      "--version=branch"
-    ];
-  };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   meta = {
     description = "16-bit pixel art icon theme for Linux desktops";

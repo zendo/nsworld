@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   bashInteractive,
+  nix-update-script,
   python3,
   readline,
 }:
@@ -20,16 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [ readline ];
 
-  nativeCheckInputs = [
-    bashInteractive
-    python3
-  ];
-
   buildPhase = ''
     runHook preBuild
     make all BASH_INCLUDE=${bashInteractive.dev}/include
     runHook postBuild
   '';
+
+  nativeCheckInputs = [
+    bashInteractive
+    python3
+  ];
 
   checkPhase = ''
     runHook preCheck
@@ -47,9 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+
   meta = {
     description = "Fish-like autosuggestions for Bash";
     homepage = "https://github.com/wallentx/bash-autosuggestions";
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.unix;
   };
 })
