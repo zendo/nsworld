@@ -23,7 +23,7 @@
 
 let
   inherit (rustPackages_1_100) rustPlatform;
-  version = "0.2.3";
+  version = "0.2.6";
 
   geosite = fetchurl {
     url = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/ad186cc553e5e0a9158cc2cb0174d50696516b9d/geosite.dat";
@@ -45,11 +45,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "ershisiqiaomingyue";
     repo = "Clash-Lite";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4XeeKOyCARvU+eGamPBQFf/8dzwCeeVTYnmRQ0+hMMg=";
+    hash = "sha256-FYEIOqQCuJ3kjmnEuENJv6vha62Bvd4HEfIN9/GsxI8=";
   };
 
   cargoDeps = rustPlatform.importCargoLock {
-    lockFile = ./Cargo.lock;
+    lockFile = "${finalAttrs.src}/Cargo.lock";
   };
 
   nativeBuildInputs = [
