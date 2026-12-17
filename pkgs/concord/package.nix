@@ -1,9 +1,11 @@
+# https://github.com/HuaDeity/concord-nix/blob/main/pkgs/concord.nix
 {
   lib,
   rustPackages_1_100,
   fetchFromGitHub,
   cmake,
   gitMinimal,
+  cacert,
   nix-update-script,
 }:
 
@@ -37,13 +39,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   cargoBuildFlags = [
+    "--locked"
     "--package"
     "concord-desktop"
   ];
 
+  # Upstream ships an empty CA bundle placeholder.
+  postPatch = ''
+    cp ${cacert}/etc/ssl/certs/ca-bundle.crt assets/ca-certificates.crt
+  '';
+
   # crates/tsnet/build.rs needs Go for the optional Tailscale shared library;
   # without Go it only warns and the core is built without it.
   doCheck = false;
+
+  doInstallCheck = true;
+  installCheckPhase = ''
+    runHook preInstallCheck
+    "$out/bin/concord" run --help >/dev/null
+    runHook postInstallCheck
+  '';
 
   passthru.updateScript = nix-update-script { };
 
