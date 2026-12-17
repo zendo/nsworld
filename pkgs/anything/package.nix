@@ -35,16 +35,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "anything";
-  version = "0.4.2";
+  version = "0.9.3";
 
   src = fetchFromGitHub {
     owner = "prash-p";
     repo = "anything";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pmRdM8M2/xAPzYadAuyw/f08/rajG2gyAX7Um8Y8+0I=";
+    hash = "sha256-6PoIQo8DLDpJ6525X3yiMZLceQKWg5N3kJO5v1aJ/hs=";
   };
 
-  cargoHash = "sha256-LQXFAZTJmGmUIhjrrbe/zUGIlqgI7UbyfbRnkbzc4cc=";
+  cargoHash = "sha256-rdCUEvZu2bViEqy61kbjSaZRj6zFdvUAI5AFn5CsAtU=";
 
   nativeBuildInputs = [
     pkg-config
