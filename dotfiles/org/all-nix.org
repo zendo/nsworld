@@ -53,119 +53,12 @@ nix-update --commit --flake --version=branch
 nix build --impure --expr 'with (import <nixpkgs>{}); soxr.overrideAttrs(oldAttrs: {outputs = [ "out" ];})'
 #+end_src
 
-** bash
-#+begin_src bash
-mkdir -p $out/share/fonts/{opentype,truetype}
-unzip -j $downloadedFile -d $out/share/fonts/mononoki
-find . -name '*.ttf' -exec install -Dm644 -t $out/share/fonts/truetype {} \;
-${placeholder "out"}
-#+end_src
-
-#+begin_src bash
-for size in 16 32 128 256 512; do
-  install -D deps/${pname}/build/icon.iconset/icon_''${size}x''${size}.png \
-    $out/share/icons/hicolor/''${size}x''${size}/apps/${pname}.png
-done
-
-    substituteInPlace $out/share/applications/app.desktop \
-      --replace-fail "/usr/local/lib/app" "app"
-#+end_src
-
-** deb
-#+begin_src nix
-unzip $src
-dpkg --fsys-tarfile ./*.deb | tar --extract
-#+end_src
-
-#+begin_src nix
-{
-  lib,
-  stdenvNoCC,
-  fetchurl,
-  dpkg,
-  wrapGAppsHook3,
-  autoPatchelfHook,
-  udev,
-  webkitgtk_4_1,
-  glib-networking,
-  libayatana-appindicator,
-}:
-
-stdenvNoCC.mkDerivation (finalAttrs: {
-  pname = "zenus";
-  version = "0.2.6";
-
-  src = fetchurl {
-    url = "https://github.com/skorotkiewicz/zenus/releases/download/${finalAttrs.version}/zenus_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-OkjMNB0TDm4V+AuinEBrHFn/q2GFokE6PsCb1IGGbEY=";
-  };
-
-  nativeBuildInputs = [
-    dpkg
-    wrapGAppsHook3
-    autoPatchelfHook
-  ];
-
-  buildInputs = [
-    webkitgtk_4_1
-    glib-networking
-    libgcc.lib
-  ];
-
-  runtimeDependencies = [
-    (lib.getLib udev)
-    libayatana-appindicator
-  ];
-
-  autoPatchelfIgnoreMissingDeps = [ "libjvm.so" ];
-
-  installPhase = ''
-    mkdir -p $out/bin
-    cp -r usr/* $out
-  '';
-
-  meta = {
-    description = "Beautiful note-taking app";
-    homepage = "https://github.com/skorotkiewicz/zenus";
-    # downloadPage = "https://github.com/skorotkiewicz/zenus";
-    license = lib.licenses.mit;
-    platforms = [ "x86_64-linux" ];
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    maintainers = with lib.maintainers; [ zendo ];
-    mainProgram = "zenus";
-  };
-})
-#+end_src
-
-** python
-#+begin_src nix
-makeWrapper ${pythonEnv}/bin/python $out/bin/sub2singbox \
-   --add-flags "$out/opt/main.py"
-#+end_src
-
 ** crystal
 #+begin_src nix
 git checkout version
 nix shell nixpkgs#shards nixpkgs#crystal2nix
 shards lock
 crystal2nix
-#+end_src
-
-** Dotnet
-#+begin_src nix
-touch pkgs/by-name/ta/tagger/deps.nix
-git add .
-nix-build -A tagger.fetch-deps
-/nix/store/yvdrnzy78j26h1klklbjw0jdnm7pjysw-fetch-tagger-deps  pkgs/by-name/ta/tagger/deps.nix
-#+end_src
-
-** wrap
-#+begin_src nix
-  preFixup = ''
-    gappsWrapperArgs+=(
-      --prefix LD_LIBRARY_PATH : "$out/usr/app/lib"
-    )
-  '';
 #+end_src
 
 ** fix libEGL
