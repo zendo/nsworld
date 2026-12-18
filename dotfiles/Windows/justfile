@@ -10,7 +10,7 @@ ff-pref:
     Write-Host "`n about:support`n" -ForegroundColor Green
 
 emacs-mklink:
-    Start-Process -Verb RunAs Invoke-Item -FilePath ".\scripts\mklink-emacs-admin.cmd"
+    Start-Process -FilePath ".\scripts\mklink-emacs-admin.cmd"
 
 kanata-shortcut-startup:
     .\scripts\shortcut-kanata.ps1
