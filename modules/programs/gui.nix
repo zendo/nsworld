@@ -27,7 +27,7 @@
         milkfrog-music
         bowel
         # zen-notes
-        # mareader
+        mareader
         # breeze
         # venerax
         # ghost-downloader
