@@ -10,6 +10,7 @@
         pi-coding-agent
         # omp
         # opencode
+        opencode-desktop-bin
 
         freebuff
         free-pi-cli
