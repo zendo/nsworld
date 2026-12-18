@@ -7,17 +7,17 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "free-pi-cli";
-  version = "0.6.38";
+  version = "0.6.39";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://registry.npmjs.org/free-pi-cli/-/free-pi-cli-${finalAttrs.version}.tgz";
-    hash = "sha256-IpKD6FcX51V3flg8z6DKYTctYYc3Lhq2oan+r37PG6k=";
+    hash = "sha256-x/02HKi5rsE99Mf+OGxbwDrMBkB66gNux570NpnxGv0=";
   };
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-n+fIL1Tbb+LOjLAg7p0nKashay3EtcwMJEaJGNNBb9I=";
+    hash = "sha256-4hGOReN3NKnV1rDlcMVDP9bzXNW0kUeiuogsqEGraiw=";
   };
 
   # devDependencies use workspace:* which npm ci cannot resolve outside the monorepo.
