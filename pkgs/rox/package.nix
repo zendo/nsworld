@@ -48,7 +48,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "If Foobar2000 was made in the current year";
     homepage = "https://rox.music";
-    downloadPage = "https://github.com/zealsprince/rox";
+    downloadPage = "https://github.com/zealsprince/rox/releases";
     license = lib.licenses.agpl3Only;
     platforms = [ "x86_64-linux" ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];

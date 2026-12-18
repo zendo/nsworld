@@ -135,7 +135,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "If Foobar2000 was made in the current year";
     homepage = "https://rox.music";
-    downloadPage = "https://github.com/zealsprince/rox";
+    downloadPage = "https://github.com/zealsprince/rox/releases";
     license = lib.licenses.agpl3Only;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ omp-deepseek-flash ];

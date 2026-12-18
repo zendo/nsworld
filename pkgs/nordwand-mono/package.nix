@@ -48,7 +48,7 @@ stdenvNoCC.mkDerivation {
   meta = {
     description = "Compact monospace neo-grotesque font designed for developers (and adventurers)";
     homepage = "https://tywr.github.io/Nordwand-Mono";
-    downloadPage = "https://github.com/tywr/Nordwand-Mono";
+    downloadPage = "https://github.com/tywr/Nordwand-Mono/releases";
     changelog = "https://github.com/tywr/Nordwand-Mono/releases/tag/${version}";
     license = lib.licenses.ofl;
     platforms = lib.platforms.all;

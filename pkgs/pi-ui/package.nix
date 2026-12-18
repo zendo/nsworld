@@ -103,7 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Keyboard-first minimal GUI for the pi coding agent";
     homepage = "https://pi-ui.app";
-    downloadPage = "https://github.com/hyperpuncher/pi-ui";
+    downloadPage = "https://github.com/hyperpuncher/pi-ui/releases";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ zendo ];
     mainProgram = "pi-ui";

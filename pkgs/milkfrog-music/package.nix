@@ -151,7 +151,7 @@ buildGo127Module (finalAttrs: {
   meta = {
     description = "Third-party NetEase Cloud Music desktop client built with MyGo";
     homepage = "https://music.naiwagroup.bond";
-    downloadPage = "https://github.com/MilkFrogDevGroup/milkfrog-music";
+    downloadPage = "https://github.com/MilkFrogDevGroup/milkfrog-music/releases";
     changelog = "https://github.com/MilkFrogDevGroup/milkfrog-music/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.agpl3Only;
     platforms = [

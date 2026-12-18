@@ -58,7 +58,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "All-in-one assistant for Claude Code, Codex, OpenCode and Gemini CLI";
     homepage = "https://ccswitch.io";
-    downloadPage = "https://github.com/farion1231/cc-switch";
+    downloadPage = "https://github.com/farion1231/cc-switch/releases";
     changelog = "https://github.com/farion1231/cc-switch/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     platforms = [ "x86_64-linux" ];

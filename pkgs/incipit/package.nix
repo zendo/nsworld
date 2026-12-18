@@ -150,7 +150,7 @@ buildGo127Module (finalAttrs: {
   meta = {
     description = "Local-first native writing workspace";
     homepage = "https://incipit.elm.fm";
-    downloadPage = "https://github.com/caelyreth/incipit";
+    downloadPage = "https://github.com/caelyreth/incipit/releases";
     changelog = "https://github.com/caelyreth/incipit/tree/${finalAttrs.src.tag}/changelogs";
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ zendo ];

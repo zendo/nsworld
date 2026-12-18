@@ -60,7 +60,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "Local-first image and GIF compression workbench";
     homepage = "https://amiaoapp.github.io/PicLite/";
-    downloadPage = "https://github.com/amiaoapp/PicLite";
+    downloadPage = "https://github.com/amiaoapp/PicLite/releases";
     license = lib.licenses.gpl3Plus;
     platforms = [ "x86_64-linux" ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];

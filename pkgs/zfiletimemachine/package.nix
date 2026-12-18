@@ -81,7 +81,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   meta = {
     description = "Automatic, private version history for any folder";
-    downloadPage = "https://github.com/TheHolyOneZ/ZFileTimeMachine";
+    downloadPage = "https://github.com/TheHolyOneZ/ZFileTimeMachine/releases";
     homepage = "https://zsync.eu/zftm/";
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.linux;

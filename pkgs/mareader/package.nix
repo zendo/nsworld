@@ -131,7 +131,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Reader for PDFs and EPUBs, with a four-pane workspace, notes and read-aloud";
     homepage = "https://mareader.vercel.app";
-    downloadPage = "https://github.com/codewiththiha/mareader";
+    downloadPage = "https://github.com/codewiththiha/mareader/releases";
     changelog = "https://github.com/codewiththiha/mareader/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     platforms = lib.platforms.linux;

@@ -75,7 +75,7 @@ buildGoModule (finalAttrs: {
   meta = {
     description = "Cross-platform mihomo proxy client";
     homepage = "https://bowel.dev";
-    downloadPage = "https://github.com/21stware/bowel";
+    downloadPage = "https://github.com/21stware/bowel/releases";
     changelog = "https://github.com/21stware/bowel/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = with lib.licenses; [
       (mkLicense {
