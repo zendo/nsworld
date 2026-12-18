@@ -12,6 +12,19 @@
         source ${pkgs.bash-autosuggestions}/lib/bash-autosuggestions/bash-autosuggestions.bash
       '';
 
+      # flyline and blesh do not need it.
+      completeAliasCfg = ''
+        source ${pkgs.complete-alias}/bin/complete_alias
+        # Aliases are defined after this snippet, so register them at the first prompt.
+        _complete_alias_register() {
+          [[ -n ''${__complete_alias_done-} ]] && return
+          __complete_alias_done=1
+          ((''${#BASH_ALIASES[@]})) && complete -F _complete_alias "''${!BASH_ALIASES[@]}"
+          return 0
+        }
+        PROMPT_COMMAND="_complete_alias_register''${PROMPT_COMMAND:+;$PROMPT_COMMAND}"
+      '';
+
       flylineCfg = ''
         # Flyline Setup
         enable -f ${pkgs.flyline}/lib/libflyline.so flyline
@@ -52,6 +65,7 @@
     {
       programs.bash.interactiveShellInit = ''
         ${bashAutosuggestionsCfg}
+        ${completeAliasCfg}
 
         # Functions
         nix-build-ls() {
