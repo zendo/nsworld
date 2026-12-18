@@ -5,19 +5,18 @@
   autoPatchelfHook,
   nix-update-script,
 }:
-
+# npm view freebuff version
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "freebuff";
   version = "0.2.39";
   __structuredAttrs = true;
 
-  # The tarball has no top-level directory.
-  sourceRoot = ".";
-
   src = fetchurl {
     url = "https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-v${finalAttrs.version}/freebuff-linux-x64.tar.gz";
     hash = "sha256-g4SIA1/Jrw/D8DIIjbQzS1oUk+NHYznmwKRF1IgPoW0=";
   };
+
+  sourceRoot = ".";
 
   nativeBuildInputs = [ autoPatchelfHook ];
 
