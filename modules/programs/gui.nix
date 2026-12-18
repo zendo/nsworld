@@ -13,6 +13,7 @@
         lighter
         portop
         lsd-today
+        motty
         # anything
         # spor
         # zfiletimemachine

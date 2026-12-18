@@ -102,6 +102,7 @@
         powertop
         # psmisc # pstree
         procs
+        systemctl-tui
 
         # [ Utils ]
         # (lib.hiPrio uutils-coreutils-noprefix) # riir
