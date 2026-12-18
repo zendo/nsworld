@@ -32,6 +32,9 @@
       # services.blueman.enable = true;
       hardware.bluetooth.enable = true;
 
+      # setuid wrapper, 否则 pkexec 报 "pkexec must be setuid root"
+      security.polkit.enablePkexecWrapper = true;
+
       # Sounds
       security.rtkit.enable = config.services.pipewire.enable;
       services.pipewire = {

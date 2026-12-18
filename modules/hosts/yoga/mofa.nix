@@ -8,6 +8,7 @@
     }:
     {
       environment.systemPackages = with pkgs; [
+        bowel
         mihomo
         # sing-box
         zashboard
@@ -16,7 +17,7 @@
       ];
 
       programs.flclash = {
-        enable = true;
+        # enable = true;
         tunMode = true;
         user = config.myVars.user;
         autoStart = true;

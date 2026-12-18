@@ -25,7 +25,6 @@
         # yesplaymusic
         # pigma
         milkfrog-music
-        bowel
         # zen-notes
         mareader
         # breeze
