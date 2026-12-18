@@ -4,62 +4,20 @@
 {
   perSystem =
     { pkgs, ... }:
-    let
-      theme-mountain = pkgs.writeText "Mountain.conf" ''
-        cursor #f0f0f0
-        cursor_text_color #ffffff
-
-        foreground            #f0f0f0
-        background            #0f0f0f
-        selection_foreground  #262626
-        selection_background  #f0f0f0
-        url_color             #9ec3c4
-
-        # black
-        color8  #777777
-        color0  #4c4c4c
-
-        # red
-        color1  #ac8a8c
-        color9  #c49ea0
-
-        # green
-        color2  #CCFF90
-        color10 #9ec49f
-
-        # yellow
-        color3  #aca98a
-        color11 #c4c19e
-
-        # blue
-        color4  #8f8aac
-        color12 #a39ec4
-
-        # magenta
-        color5  #ac8aac
-        color13 #c49ec4
-
-        # cyan
-        color6  #8aacab
-        color14 #9ec3c4
-
-        # white
-        color15 #e7e7e7
-        color7  #f0f0f0
-      '';
-    in
     {
       packages.wrapper-kitty = inputs.omniflake.flakes.nix-wrapper-modules.wrappers.kitty.wrap {
         inherit pkgs;
-        # Afterglow / vague / bl1nk
-        # themeFile = "bl1nk";
+        # Tomorrow_Night/Stranger_Theme_Tigers/Ghostty_Default
+        # Afterglow/vague/bl1nk
+        themeFile = "Ghostty_Default";
         settings = {
+          # Ghostty_Default 的背景 #292c33 偏灰，压成深黑
+          background = "#0f0f0f";
+          selection_foreground = "#0f0f0f";
           # shell = "zsh -l";
           # MAYBE
           # show right prompts
           # shell_integration = "no-cursor no-sudo";
-          # Theme
-          include = "${theme-mountain}";
           background_opacity = "0.9";
           wayland_titlebar_color = "background";
           hide_window_decorations = "yes";
