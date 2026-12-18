@@ -26,14 +26,10 @@
       '';
 
       flylineCfg = ''
-        # Flyline Setup
         enable -f ${pkgs.flyline}/lib/libflyline.so flyline
-        # flyline suggestions --auto-suggest false
         flyline mouse --mode disabled
-        # flyline key bind Right inlineSuggestionAvailable+cursorAtEnd+!tabCompletionMultiColAvailable=inlineSuggestionAcceptOneWord
         flyline key bind Ctrl+f inlineSuggestionAvailable+cursorAtEnd+!tabCompletionMultiColAvailable=inlineSuggestionAccept
 
-        # Agent mode
         flyline set-agent-mode \
           --system-prompt "Be concise. Answer ONLY with a raw JSON array of at most 3 items with objects containing: command and description. Do not wrap in markdown code blocks. Command will be a Bash command." \
           --trigger-prefix ': ' \
@@ -42,12 +38,9 @@
 
       bleshCfg = ''
         source ${pkgs.blesh}/share/blesh/ble.sh
-
         bleopt color_scheme=rosepine_moon
         bleopt prompt_eol_mark=' '
-
-        # Enable alias command completion
-        shopt -s progcomp_alias
+        shopt -s progcomp_alias # Enable alias completion
 
         # ble.sh binds these to copy-backward-sword; restore readline's
         # backward-kill-word (Alt+Backspace / Alt+Ctrl+H)
@@ -55,11 +48,6 @@
         ble-bind -f 'M-DEL' kill-backward-cword # Alt+Backspace (DEL)
         ble-bind -f 'M-BS'  kill-backward-cword # Alt+Backspace (ESC BS)
         ble-bind -f 'M-C-h' kill-backward-cword # Alt+Ctrl+H (ESC Ctrl+H)
-
-        # Right inserts one word of the auto-complete suggestion (like Tab),
-        # instead of the whole suggested command.
-        # Use insert-cword instead of insert-word for finer word boundaries.
-        # ble-bind -m auto_complete -f right 'auto_complete/@end insert-word'
       '';
     in
     {
