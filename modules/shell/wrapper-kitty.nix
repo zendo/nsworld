@@ -15,9 +15,7 @@
           background = "#0f0f0f";
           selection_foreground = "#0f0f0f";
           # shell = "zsh -l";
-          # MAYBE
-          # show right prompts
-          # shell_integration = "no-cursor no-sudo";
+          shell_integration = "no-cursor";
           background_opacity = "0.9";
           wayland_titlebar_color = "background";
           hide_window_decorations = "yes";

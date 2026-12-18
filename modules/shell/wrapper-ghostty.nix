@@ -9,7 +9,8 @@
         inherit pkgs;
         settings = {
           # command = "zsh --login";
-          shell-integration-features = "no-cursor,sudo"; # ssh-terminfo,ssh-env
+          # no-cursor 保持 block 光标；ssh-terminfo 自动装远端 terminfo，失败由 ssh-env 回退 xterm-256color
+          shell-integration-features = "no-cursor,ssh-terminfo,ssh-env";
           # custom-shader = "${pkgs.ghostty-cursor-shaders}/cursor_warp.glsl";
           font-family = [
             "Maple Mono NL NF CN" # 拉丁 + CJK + Nerd 图标
