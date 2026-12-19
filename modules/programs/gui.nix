@@ -7,6 +7,7 @@
     in
     {
       environment.systemPackages = with pkgs; [
+        kiwi-weather
         nsh
         geetree
         piclite
