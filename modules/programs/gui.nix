@@ -8,6 +8,7 @@
     {
       environment.systemPackages = with pkgs; [
         kiwi-weather
+        tonewood
         nsh
         geetree
         piclite
