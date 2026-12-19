@@ -18,17 +18,17 @@
 
 buildGo127Module (finalAttrs: {
   pname = "milkfrog-music";
-  version = "0.3.5";
+  version = "0.4.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "MilkFrogDevGroup";
     repo = "milkfrog-music";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EBSzWZsfyhMvCbKfPPQUCv8pmRcZ3m5B1M6ppnarfAA=";
+    hash = "sha256-N/8xIDFXs5eBu8TkzxJ7Jw1uNWtRxm2+m2JpUCt9qT0=";
   };
 
-  vendorHash = "sha256-lpsUg5BTbKd/QjSMZwjdJ3asngQGV6akgHTgnCqPnMM=";
+  vendorHash = "sha256-VidR5Ax38Ti67ZErnjzQ38tgbce2M6dkFQ3MarsK8LY=";
 
   # librsvg renders the .svg at the sizes hicolor lists. A 1024x1024 directory
   # alone is invisible: icon themes only look in the directories their
