@@ -37,8 +37,8 @@ in
         # [ desktop ]
         # musnix
         graphical
-        # gnome
-        kde
+        gnome
+        # kde
         # cosmic
         # niri
         # sway

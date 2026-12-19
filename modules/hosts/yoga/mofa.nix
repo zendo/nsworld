@@ -16,12 +16,12 @@
         # gui-for-clash
       ];
 
-      programs.flclash = {
-        # enable = true;
-        tunMode = true;
-        user = config.myVars.user;
-        autoStart = true;
-      };
+      # programs.flclash = {
+      #   enable = true;
+      #   tunMode = true;
+      #   user = config.myVars.user;
+      #   autoStart = true;
+      # };
 
       services.sing-box = {
         # enable = true;
