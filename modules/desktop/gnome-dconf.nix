@@ -4,7 +4,8 @@
     rec {
       environment.systemPackages = with pkgs.gnomeExtensions; [
         # aurora-shell
-        appindicator
+        # appindicator
+        better-tray-icons
         # dockng
         dash-to-dock
         # dash-to-panel
@@ -75,6 +76,10 @@
               hot-keys = false;
               show-trash = false;
               click-action = "focus-minimize-or-previews";
+            };
+
+            "org/gnome/shell/extensions/bettertrayicons" = {
+              minimize-when-focused = true;
             };
 
             "org/gnome/shell/extensions/caffeine" = {
