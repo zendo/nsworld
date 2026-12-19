@@ -2,12 +2,23 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchurl,
   bun,
   cacert,
   makeWrapper,
   nix-update-script,
 }:
 
+let
+  # pi-ui >= 0.85 needs bun >= 1.5 (Promise.allKeyed), nixpkgs is still on 1.4.5.
+  bun_1_5 = bun.overrideAttrs {
+    version = "1.5.0";
+    src = fetchurl {
+      url = "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-baseline.zip";
+      hash = "sha256-leV+7L4V1FcLA1O60Onu4zZWyKTlM67oZ3ga2+LacB0=";
+    };
+  };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "pi-ui";
   version = "0.85.2";
@@ -30,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) version src;
 
     nativeBuildInputs = [
-      bun
+      bun_1_5
       cacert
     ];
 
@@ -58,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    bun
+    bun_1_5
     makeWrapper
   ];
 
@@ -81,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/share/pi-ui
     cp -r dist static package.json $out/share/pi-ui/
 
-    makeWrapper ${lib.getExe bun} $out/bin/pi-ui \
+    makeWrapper ${lib.getExe bun_1_5} $out/bin/pi-ui \
       --chdir $out/share/pi-ui \
       --add-flags dist/npm/server-main.js
 
@@ -107,9 +118,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ zendo ];
     mainProgram = "pi-ui";
-    platforms = [
-      "x86_64-linux"
-      "aarch64-linux"
-    ];
+    platforms = [ "x86_64-linux" ];
   };
 })
