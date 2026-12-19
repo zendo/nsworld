@@ -15,7 +15,6 @@
         lsd-today
         motty
         winc
-        # anything
         # spor
         # zfiletimemachine
         ratclone
