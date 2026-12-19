@@ -31,17 +31,17 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "motty";
-  version = "0.4.90";
+  version = "0.4.93";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "t8y2";
     repo = "motty";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0lF37+VYj0BdlQmqMTxk/H5YrGdEKR8jn1SMcV811n8=";
+    hash = "sha256-NjigFTD4e1Mvz/tGQrENBuykpTVQSduguvKGAOUi5/A=";
   };
 
-  vendorHash = "sha256-wMbOoHxwO2v2Efkp7JfwXxCYFn7RnmoRlQaanTTH1LQ=";
+  vendorHash = "sha256-iLb16EIC1viJx54ixxIBn2yF0MzYHJshcNmHCASh/NI=";
 
   subPackages = [ "cmd/motty" ];
 
@@ -55,13 +55,13 @@ buildGoModule (finalAttrs: {
 
   postPatch = ''
     # go.mod expects vivaui/viva beside the checkout; point it at the commit
-    # release v0.4.89 was built against.
+    # release v0.4.93 was built against.
     substituteInPlace go.mod \
-      --replace-fail 'github.com/vivaui/viva v0.0.0' 'github.com/vivaui/viva v0.7.2-0.20261217155207-2b4919896fff' \
+      --replace-fail 'github.com/vivaui/viva v0.0.0' 'github.com/vivaui/viva v0.7.2-0.20261219014726-e46c6ecf8dc7' \
       --replace-fail 'replace github.com/vivaui/viva => ../viva' ""
     cat >> go.sum <<'EOF'
-    github.com/vivaui/viva v0.7.2-0.20261217155207-2b4919896fff h1:dG7OpAtM72JALddcnaX3B+gyROwBulx8AwRLpo6E3Ro=
-    github.com/vivaui/viva v0.7.2-0.20261217155207-2b4919896fff/go.mod h1:e9In6+J77G7B9ow4enZ2FSOFh7U3q4cQ5iJr3Qn/Olk=
+    github.com/vivaui/viva v0.7.2-0.20261219014726-e46c6ecf8dc7 h1:BTIeCzoj6cQPAc/TOSJMjOflMBnhC1Exmd5gzaYUoak=
+    github.com/vivaui/viva v0.7.2-0.20261219014726-e46c6ecf8dc7/go.mod h1:e9In6+J77G7B9ow4enZ2FSOFh7U3q4cQ5iJr3Qn/Olk=
     EOF
   '';
 
