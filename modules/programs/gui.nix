@@ -18,7 +18,7 @@
         # spor
         # zfiletimemachine
         ratclone
-        # rwx
+        rwx
         rox
         # sonora
         # neiro
