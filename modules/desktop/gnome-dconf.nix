@@ -1,8 +1,8 @@
 {
   flake.modules.nixos.gnome =
     { lib, pkgs, ... }:
-    rec {
-      environment.systemPackages = with pkgs.gnomeExtensions; [
+    let
+      extensions = with pkgs.gnomeExtensions; [
         # aurora-shell
         # appindicator
         better-tray-icons
@@ -20,6 +20,9 @@
         # runcat
         caffeine
       ];
+    in
+    {
+      environment.systemPackages = extensions;
 
       programs.dconf.profiles.user.databases = [
         {
@@ -35,8 +38,6 @@
 
             "org/gnome/desktop/interface" = {
               clock-show-date = false;
-              cursor-theme = "Adwaita";
-              icon-theme = "Adwaita";
             };
 
             "org/gnome/mutter" = {
@@ -56,8 +57,7 @@
             ##  Extensions
             ###############################################
             "org/gnome/shell" = {
-              # gnome-extensions list
-              enabled-extensions = map (extension: extension.extensionUuid) environment.systemPackages;
+              enabled-extensions = map (extension: extension.extensionUuid) extensions;
               favorite-apps = [
                 # "foot.desktop"
                 # "kitty.desktop"
@@ -80,6 +80,7 @@
 
             "org/gnome/shell/extensions/bettertrayicons" = {
               minimize-when-focused = true;
+              visible-icon-limit = lib.gvariant.mkUint32 4;
             };
 
             "org/gnome/shell/extensions/caffeine" = {
@@ -108,13 +109,6 @@
             "org/gnome/desktop/peripherals/touchpad" = {
               click-method = "areas";
             };
-
-            # "org/gnome/desktop/input-sources" = {
-            #   xkb-options = [
-            #     "terminate:ctrl_alt_bksp"
-            #     "ctrl:swapcaps"
-            #   ];
-            # };
 
             # dconf watch /
             "org/gnome/desktop/wm/keybindings" = {
