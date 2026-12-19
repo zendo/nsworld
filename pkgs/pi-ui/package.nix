@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pi-ui";
-  version = "0.84.1";
+  version = "0.85.2";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "hyperpuncher";
     repo = "pi-ui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7qmXXXKPUvDB/TCUyqVAw/9J4fat2La1Dn+UAEKt0vo=";
+    hash = "sha256-n63A8ky0+d3FvF/PEN2hjP8A3UMcxLWFs30AJt1uYN0=";
   };
 
   # bun2nix cannot read this project's lockfile (bun 1.4 writes lockfile v2),
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     outputHashMode = "recursive";
     outputHashAlgo = "sha256";
-    outputHash = "sha256-evjwIx3r9HRJy0qVn97o5KFWi8am0taSZbOX2L89mVY=";
+    outputHash = "sha256-Av/AXnaIqV0OnjiWDRC0rWkO5dbwz2WsxBq1fBcWnN8=";
   };
 
   nativeBuildInputs = [
