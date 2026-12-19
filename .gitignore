@@ -1,0 +1,45 @@
+# Nix build outputs
+/result
+/result-*
+*.drv
+*.qcow2
+.nixos-test-history/
+.direnv/
+.envrc
+
+# Python
+*.py[cod]
+__pycache__/
+.venv/
+
+# Sentry native cache
+.sentry-native/
+
+# Editor files
+*.swp
+*~
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+
+# Logs and temp files
+*.log
+*.orig
+*.rej
+*.bak
+
+# Freebuff local state
+.freebuff/
+
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100/
+.Trashes/
+
+# Windows
+Thumbs.db
+Desktop.ini

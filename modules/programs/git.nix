@@ -72,22 +72,5 @@ in
           };
         };
       };
-
-      environment.etc.gitignore.text = ''
-        .csvignore
-        .DS_Store
-        .vscode
-        .agent-shell
-        .sentry-native
-        *.drv
-        *.qcow2
-        result
-        result-*
-        .direnv
-        .envrc
-        *.py?
-        __pycache__/
-        .venv/
-      '';
     };
 }
