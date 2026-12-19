@@ -9,6 +9,10 @@
     {
       environment.systemPackages = with pkgs; [
         bowel
+        (makeAutostartItem {
+          name = "bowel";
+          package = bowel;
+        })
         mihomo
         # sing-box
         zashboard

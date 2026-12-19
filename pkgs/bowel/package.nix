@@ -53,11 +53,9 @@ buildGoModule (finalAttrs: {
   '';
 
   # MOHO_CORE: use system mihomo instead of the bundled core
-  # APPIMAGE: keep the autostart entry a bare command, not a /nix/store path
   postFixup = ''
     makeWrapper $out/libexec/bowel $out/bin/bowel \
       --set MOHO_CORE "${mihomo}/bin/mihomo" \
-      --set APPIMAGE "bowel" \
       --prefix LD_LIBRARY_PATH : "${
         lib.makeLibraryPath [
           gtk4
