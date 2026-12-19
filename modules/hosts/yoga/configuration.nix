@@ -31,7 +31,7 @@ in
         # docker
         # incus
         # nix-ld
-        qemu
+        # qemu
         # oci-papyra
 
         # [ desktop ]
