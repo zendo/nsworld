@@ -97,7 +97,8 @@ buildGoModule (finalAttrs: {
     mkdir -p $out/libexec/motty
     mv $out/bin/motty $out/libexec/motty/motty
 
-    install -Dm644 assets/icon.png $out/share/icons/hicolor/1024x1024/apps/motty.png
+    # 1024x1024 is not part of the hicolor spec, so icon themes never look there.
+    install -Dm644 assets/icon.svg $out/share/icons/hicolor/scalable/apps/motty.svg
   '';
 
   postFixup = ''
