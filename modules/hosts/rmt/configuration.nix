@@ -12,7 +12,6 @@ in
       # host-rmt-disko-btrfs
       host-rmt-disko-bcachefs
       hjemModule
-      # hm-imports
 
       # [ profiles ]
       workstation

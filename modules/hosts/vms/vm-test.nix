@@ -12,7 +12,6 @@ in
       [
         host-vm-test
         # hjemModule
-        # hm-imports
         # workstation
 
         myvars

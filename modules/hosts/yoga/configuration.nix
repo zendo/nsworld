@@ -11,7 +11,6 @@ in
       [
         host-yoga
         hjemModule
-        # hm-imports
 
         # [ profiles ]
         gpu-amd
