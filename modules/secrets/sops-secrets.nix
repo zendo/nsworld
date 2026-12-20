@@ -3,15 +3,6 @@ let
   sopsSecrets = {
     dae_sub = { };
   };
-
-  secret-apps =
-    pkgs: with pkgs; [
-      age
-      # rage # age RIIR
-      ssh-to-age
-      # ragenix # agenix
-      sops
-    ];
 in
 {
   flake.modules.nixos.secrets =
@@ -31,26 +22,27 @@ in
         lib.filter (e: e.type == "rsa" || e.type == "ed25519") config.services.openssh.hostKeys
       );
 
-      environment.systemPackages = secret-apps pkgs;
-    };
-
-  flake.modules.homeManager.secrets =
-    { config, pkgs, ... }:
-    {
-      imports = [ inputs.omniflake.flakes.sops-nix.homeManagerModules.sops ];
-
-      sops.secrets = sopsSecrets;
-      sops.defaultSopsFile = ./sopsnix.yaml;
-      sops.age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
-
-      home.packages = secret-apps pkgs;
+      environment.systemPackages = with pkgs; [
+        age
+        # rage # age RIIR
+        ssh-to-age
+        # ragenix # agenix
+        sops
+      ];
     };
 
   perSystem =
     { pkgs, ... }:
     {
       devshells.nsw-secrets = {
-        packages = secret-apps pkgs;
+        packages = with pkgs; [
+          age
+          # rage # age RIIR
+          ssh-to-age
+          # ragenix # agenix
+          sops
+        ];
+
         commands = [
           {
             name = "secrets-hostkey-to-age";
