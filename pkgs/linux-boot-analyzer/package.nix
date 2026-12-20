@@ -7,17 +7,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "linux-boot-analyzer";
-  version = "1.3.0";
+  version = "1.4.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "06ergin06";
     repo = "linux_boot_analyzer_tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PQm9WRE2XiDa/04k+4ey7tPx1sSybrRGNuyIfxCI4CI=";
+    hash = "sha256-1jOZ8/ZxUKZip8kdRo954q+eO275X8e3rhG8I2ExkxQ=";
   };
 
-  cargoHash = "sha256-rrxrG6AGl4z0Ylcx9vWonWmGUoLoSkSkX6E7HXbH81Q=";
+  cargoHash = "sha256-bIp11+kzgRt0xlcGn94MVBMBktC9RVc3lcBxavL5o+o=";
 
   # Nothing is read from the machine at build time; the tests are the crate's
   # own and pass without systemd.
