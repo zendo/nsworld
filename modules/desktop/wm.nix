@@ -13,8 +13,6 @@ in
         # fm.nixos.ly
       ];
 
-      # home-manager.sharedModules = [ fm.homeManager.wm ];
-
       security = {
         soteria.enable = true; # Polkit agent
         pam.services.hyprlock = { };
@@ -95,28 +93,6 @@ in
         # kdePackages.gwenview
         gparted
       ];
-    };
-
-  # ╭─────────────────────────────────────────────────────╮
-  # │  Home-manager                                       │
-  # ╰─────────────────────────────────────────────────────╯
-  flake.modules.homeManager.wm =
-    { pkgs, ... }:
-    {
-      # qt = {
-      #   enable = true;
-      #   platformTheme.name = "adwaita";
-      #   style.name = "adwaita";
-      #   style.package = pkgs.adwaita-qt;
-      # };
-
-      xdg.dataFile = {
-        # Fix tiny cursor on qt apps
-        "icons/default/index.theme".text = ''
-          [icon theme]
-          Inherits=Adwaita
-        '';
-      };
     };
 
   # ╭──────────────────────────────────────────╮

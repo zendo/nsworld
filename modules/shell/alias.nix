@@ -105,8 +105,11 @@ let
 in
 {
   flake.modules.nixos.alias = { config, ... }: {
+
     environment.shellAliases = commonAlias;
+
     programs.bash.shellAliases = commonBashAlias;
+
     programs.zsh.shellAliases = config.programs.bash.shellAliases;
 
     programs.fish = {
@@ -116,19 +119,6 @@ in
       };
       # shellAliases = { };
     };
-  };
 
-  flake.modules.homeManager.alias = { config, ... }: {
-    home.shellAliases = commonAlias;
-    programs.bash.shellAliases = commonBashAlias;
-    programs.zsh.shellAliases = config.programs.bash.shellAliases;
-
-    programs.fish = {
-      functions = commonFishFunctions;
-      shellAbbrs = {
-        gst = "git status";
-      };
-      # shellAliases = { };
-    };
   };
 }

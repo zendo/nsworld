@@ -82,8 +82,7 @@
         satty # annotation
 
         # remmina # :webkitgtk
-        # https://github.com/nix-community/home-manager/issues/5173
-        # (lib.hiPrio localsend)
+        # localsend
         # qbittorrent
         qbittorrent-enhanced
         # deja-dup
