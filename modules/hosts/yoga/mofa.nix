@@ -14,7 +14,7 @@
           package = bowel;
         })
         mihomo
-        # sing-box
+        sing-box
         zashboard
         # gui-for-singbox
         # gui-for-clash
