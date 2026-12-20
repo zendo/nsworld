@@ -21,15 +21,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
   strictDeps = true;
 
-  # Cargo.toml is already 1.1.0, but the latest tag is v1.0.1.
   src = fetchFromGitHub {
     owner = "kem-a";
     repo = "kiwi-weather";
-    rev = "f0682654e077e2d523158ee4bf3f6223ffadbeb8";
-    hash = "sha256-iduTjpNSuF1wwxYWsTnF0qLwftQAuX0HL9P7I4Wen9w=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-284REvdXkHm5LntQGr/rS4TxixuZkxR1PedYTd4GMLU=";
   };
 
-  cargoHash = "sha256-Ltx67QQ945mqCYXgKiS8WRepEIjcCvvs4zVZot7GGR4=";
+  cargoHash = "sha256-6WkV0uY4vfb3U6QJC+DPHhXdHjJHQR8AiacdLfc/0ws=";
 
   nativeBuildInputs = [
     pkg-config
