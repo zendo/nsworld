@@ -4,8 +4,7 @@
     let
       extensions = with pkgs.gnomeExtensions; [
         # aurora-shell
-        # appindicator
-        better-tray-icons
+        appindicator
         # dockng
         dash-to-dock
         # dash-to-panel
@@ -76,11 +75,6 @@
               hot-keys = false;
               show-trash = false;
               click-action = "focus-minimize-or-previews";
-            };
-
-            "org/gnome/shell/extensions/bettertrayicons" = {
-              minimize-when-focused = true;
-              visible-icon-limit = lib.gvariant.mkUint32 4;
             };
 
             "org/gnome/shell/extensions/caffeine" = {
