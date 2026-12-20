@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  gettext,
   pkg-config,
   wayland-scanner,
   wrapGAppsHook4,
@@ -31,6 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoHash = "sha256-6WkV0uY4vfb3U6QJC+DPHhXdHjJHQR8AiacdLfc/0ws=";
 
   nativeBuildInputs = [
+    gettext # build.rs and postInstall run msgfmt on po/*.po
     pkg-config
     # build.rs runs wayland-scanner to generate the KWin decoration protocol.
     wayland-scanner
@@ -56,6 +58,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
       $out/share/metainfo/com.github.KiwiWeather.metainfo.xml
     install -d $out/share/icons
     cp -r data/icons/hicolor $out/share/icons/
+
+    for lang in $(grep -v '^#' po/LINGUAS); do
+      install -d $out/share/locale/$lang/LC_MESSAGES
+      msgfmt -o $out/share/locale/$lang/LC_MESSAGES/kiwi-weather.mo po/$lang.po
+    done
 
     install -Dm644 LICENSE assets/icons/LICENSE-meteocons \
       -t $out/share/licenses/kiwi-weather
