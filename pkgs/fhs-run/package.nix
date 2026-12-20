@@ -87,6 +87,8 @@ buildFHSEnv {
       # --- GTK / GLib stack ------------------------------------------------
       gtk4 # 30.7 MiB
       libadwaita
+      # gtk-layer-shel # gtk3
+      # gtk4-layer-shell
       graphene
       # poppler # optional: PDF rendering, only document apps
       # gtksourceview5 # optional: source editor widget, rare outside GNOME editor apps
