@@ -30,6 +30,10 @@
     llm-agents = inputs.omniflake.flakes.llm-agents-nix.overlays.shared-nixpkgs;
     # emacs-overlay = inputs.omniflake.flakes.emacs-overlay.overlays.default;
 
+    nix-wrapper-modules = _: _: {
+      nix-wrapper-modules = inputs.omniflake.flakes.nix-wrapper-modules;
+    };
+
     # borrow deploy-rs' lib only, keep nixpkgs' deploy-rs package (no extra build)
     # nix eval .#nixosConfigurations.svp.pkgs.deploy-rs.deploy-rs.drvPath
     # nix eval nixpkgs#deploy-rs.drvPath

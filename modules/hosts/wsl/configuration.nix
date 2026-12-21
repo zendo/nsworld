@@ -69,16 +69,13 @@ in
   # ╰─────────────────────────────────────────────────────╯
   flake.modules.nixos.host-wsl =
     { lib, pkgs, ... }:
-    let
-      sp = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
-    in
     {
       environment = {
         systemPackages = with pkgs; [
-          sp.wrapper-cava
-          sp.wrapper-foot
-          sp.wrapper-ghostty
-          sp.wrapper-emacs
+          wrapper-cava
+          wrapper-foot
+          wrapper-ghostty
+          wrapper-emacs
 
           # [ WSL ]
           dos2unix

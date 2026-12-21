@@ -1,10 +1,6 @@
-{ inputs, ... }:
 {
   flake.modules.nixos.gui =
     { pkgs, ... }:
-    let
-      sp = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
-    in
     {
       environment.systemPackages = with pkgs; [
         regenschirm
@@ -34,14 +30,14 @@
         # pixora-icons
 
         # [ wrapper ]
-        sp.wrapper-emacs
-        # sp.wrapper-alacritty
-        sp.wrapper-cava
-        sp.wrapper-foot
-        sp.wrapper-ghostty
-        # sp.wrapper-helix
-        sp.wrapper-kitty
-        sp.wrapper-mpv
+        wrapper-emacs
+        # wrapper-alacritty
+        wrapper-cava
+        wrapper-foot
+        wrapper-ghostty
+        # wrapper-helix
+        wrapper-kitty
+        wrapper-mpv
 
         # [ Social ]
         telegram-desktop # :webkitgtk
