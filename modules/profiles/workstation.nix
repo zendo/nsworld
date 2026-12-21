@@ -24,6 +24,7 @@
       dns
       # avahi
       firewall
+      networkmanager
       # samba
       # tailscale
 
