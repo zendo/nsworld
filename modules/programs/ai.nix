@@ -11,7 +11,6 @@
         # omp
         # opencode
         # opencode-desktop-bin
-        pi-gui
 
         freebuff
         free-pi-cli
