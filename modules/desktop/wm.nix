@@ -96,22 +96,6 @@ in
     };
 
   # ╭──────────────────────────────────────────╮
-  # │ SWAY                                     │
-  # ╰──────────────────────────────────────────╯
-  flake.modules.nixos.sway =
-    { pkgs, ... }:
-    {
-      imports = [ fm.nixos.wm ];
-      programs.sway = {
-        enable = true;
-        wrapperFeatures.gtk = true;
-        extraPackages = [
-          pkgs.autotiling-rs
-        ];
-      };
-    };
-
-  # ╭──────────────────────────────────────────╮
   # │ NIRI                                     │
   # ╰──────────────────────────────────────────╯
   flake.modules.nixos.niri = {
