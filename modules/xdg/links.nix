@@ -28,10 +28,8 @@
         "doom/config.org".source = linkDot "org/doom-emacs.org";
         "emacs/all-emacs.org".source = linkDot "org/all-emacs.org";
 
-        "sway/config".source = linkDot "sway/config";
         "niri/configs".source = linkDot "niri/configs";
         "niri/config.kdl".source = linkDot "niri/config.kdl";
-        "hypr/hyprland.lua".source = linkDot "hypr/hyprland.lua";
         "umbriel/config.toml".source = linkDot "umbriel/config.toml";
 
         "micro/settings.json" = {

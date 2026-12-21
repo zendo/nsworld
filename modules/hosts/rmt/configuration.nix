@@ -29,8 +29,6 @@ in
       kde
       # cosmic
       # niri
-      # sway
-      # hyprland
     ];
   };
 

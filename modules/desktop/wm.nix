@@ -112,17 +112,6 @@ in
     };
 
   # ╭──────────────────────────────────────────╮
-  # │ HYPRLAND                                 │
-  # ╰──────────────────────────────────────────╯
-  flake.modules.nixos.hyprland = {
-    imports = [ fm.nixos.wm ];
-    programs.hyprland = {
-      enable = true;
-      withUWSM = true;
-    };
-  };
-
-  # ╭──────────────────────────────────────────╮
   # │ NIRI                                     │
   # ╰──────────────────────────────────────────╯
   flake.modules.nixos.niri = {
