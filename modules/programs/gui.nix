@@ -14,7 +14,6 @@
         piclite
         lighter
         portop
-        lsd-today
         motty
         winc
         # spor
