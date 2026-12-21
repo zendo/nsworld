@@ -213,7 +213,8 @@ buildFHSEnv {
       # SDL2_image
       # SDL2_mixer
       # SDL2_ttf
-      # jdk_headless
+      # libinput
+      # openjdk25_headless
       # icu
 
       # --- Windows Emulator -------------------------------------------------
