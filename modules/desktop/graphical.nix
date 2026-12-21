@@ -7,8 +7,14 @@
       ...
     }:
     {
+      # =====================================================
+      # Locale
+      # =====================================================
       i18n.defaultLocale = lib.mkDefault "zh_CN.UTF-8";
 
+      # =====================================================
+      # Network
+      # =====================================================
       networking.networkmanager = {
         enable = true; # conflict with `networking.wireless`
         wifi.backend = "iwd"; # replace "wpa_supplicant"
@@ -23,26 +29,27 @@
         options cfg80211 ieee80211_regdom=CN
       '';
 
-      services.keyd.enable = true;
-      # services.kanata.enable = true;
-
-      # FIXME: https://github.com/NixOS/nixpkgs/issues/149812
-      environment.extraInit = ''
-        export XDG_DATA_DIRS="$XDG_DATA_DIRS:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
-      '';
-
+      # =====================================================
       # Bluetooth
-      # services.blueman.enable = true;
+      # =====================================================
       hardware.bluetooth.enable = true;
+      # services.blueman.enable = true;
 
-      # setuid wrapper, 否则 pkexec 报 "pkexec must be setuid root"
-      security.polkit.enablePkexecWrapper = true;
-
-      # Sounds
+      # =====================================================
+      # Sound
+      # =====================================================
       security.rtkit.enable = config.services.pipewire.enable;
       services.pipewire = {
         # jack.enable = true;
       };
+
+      # =====================================================
+      # Desktop Integration
+      # =====================================================
+      # FIXME: https://github.com/NixOS/nixpkgs/issues/149812
+      environment.extraInit = ''
+        export XDG_DATA_DIRS="$XDG_DATA_DIRS:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+      '';
 
       # Make `xdg-open` works in FHS sandbox
       xdg.portal.xdgOpenUsePortal = true;
@@ -51,6 +58,21 @@
       # flatpak install flathub io.github.kolunmi.Bazaar
       # services.flatpak.enable = true;
 
+      # =====================================================
+      # Security
+      # =====================================================
+      # setuid wrapper, 否则 pkexec 报 "pkexec must be setuid root"
+      security.polkit.enablePkexecWrapper = true;
+
+      # =====================================================
+      # Input Devices
+      # =====================================================
+      services.keyd.enable = true;
+      # services.kanata.enable = true;
+
+      # =====================================================
+      # Input Method
+      # =====================================================
       mods.fcitx = {
         enable = true;
         # withWow = true;
@@ -70,6 +92,5 @@
       #     })
       #   ];
       # };
-
     };
 }

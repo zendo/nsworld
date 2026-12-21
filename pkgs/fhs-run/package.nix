@@ -92,6 +92,7 @@ buildFHSEnv {
       graphene
       # poppler # optional: PDF rendering, only document apps
       # gtksourceview5 # optional: source editor widget, rare outside GNOME editor apps
+      libshumate
       gtk3 # 42.0 MiB
       gdk-pixbuf # loaders dlopen the image libs below
       atk
