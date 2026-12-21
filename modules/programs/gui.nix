@@ -7,6 +7,7 @@
     in
     {
       environment.systemPackages = with pkgs; [
+        regenschirm
         kiwi-weather
         nsh
         geetree
