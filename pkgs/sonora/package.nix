@@ -19,12 +19,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sonora";
-  version = "0.53.0";
+  version = "0.55.1";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/sonorahq/sonora/releases/download/v${finalAttrs.version}/sonora-v${finalAttrs.version}-x86_64.flatpak";
-    hash = "sha256-tWWRMfl/04qkzOcDbng5cfd0QfCMVImpiA/Du2KUA4g=";
+    hash = "sha256-SXK+L37ekyPZxTKCCpu+TjszhzaiZIWwa/hdCpKqLnA=";
   };
 
   nativeBuildInputs = [
@@ -49,7 +49,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ];
 
   unpackPhase = ''
-    flatpak-extract "$src" --outdir extracted
+    flatpak-extract "$src" extracted
     cd extracted/files
   '';
 
