@@ -15,12 +15,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "cc-switch";
-  version = "4.0.56";
+  version = "4.0.60";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/farion1231/cc-switch/releases/download/v${finalAttrs.version}/CC-Switch-v${finalAttrs.version}-Linux-x86_64.deb";
-    hash = "sha256-DYLwVD0I2ieUpuZTjQGoHjyYdgH+a/glZVYKDESqtP8=";
+    hash = "sha256-0/79argH5VuhvhE209nTVjCfKMobZTtGAEbiOsDRnwI=";
   };
 
   nativeBuildInputs = [
