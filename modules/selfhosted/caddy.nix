@@ -99,10 +99,6 @@
             reverse_proxy 127.0.0.1:${toString p.vaultwarden}
           '';
 
-          "http://suwayomi.home.arpa".extraConfig = ''
-            reverse_proxy 127.0.0.1:${toString p.suwayomi}
-          '';
-
           "http://dufs.home.arpa".extraConfig = ''
             reverse_proxy 127.0.0.1:${toString p.dufs}
           '';

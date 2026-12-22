@@ -38,7 +38,6 @@
           # 40xx 媒体 / 阅读
           navidrome = 4001;
           kavita = 4002;
-          suwayomi = 4003;
           comigo = 4004;
           immich = 4005;
 

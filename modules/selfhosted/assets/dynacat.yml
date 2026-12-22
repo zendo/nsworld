@@ -44,9 +44,6 @@ pages:
               - title: comigo
                 url: http://comigo.home.arpa
                 icon: sh:getcomics
-              - title: suwayomi
-                url: http://suwayomi.home.arpa
-                icon: sh:suwayomi
               - title: goshs
                 url: http://goshs.home.arpa
                 icon: sh:gossa
