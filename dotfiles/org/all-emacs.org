@@ -1299,6 +1299,39 @@ This should be called after changing `auto-save-list-file-prefix'."
   (setq load-path-filter-function
         #'load-path-filter-cache-directory-files))
 
+;;; GC 与重绘性能
+;; minimal-emacs.d 启动后把 `gc-cons-threshold' 降回 32MB；这里抬到 128MB，
+;; 并在 minibuffer 内提到 800MB、退出后延迟 1.5s 再恢复，避免退出 minibuffer
+;; 的瞬间触发 GC。参考 evgandr/dotfiles d040d856。
+(setq minimal-emacs-gc-cons-threshold (* 128 1024 1024))
+
+(defvar my/gc-cons-threshold (* 128 1024 1024)
+  "`gc-cons-threshold' to restore after leaving the minibuffer.")
+
+(defun my/gc-minibuffer-setup ()
+  "Raise `gc-cons-threshold' while in the minibuffer."
+  (setq gc-cons-threshold (* 800 1024 1024)))
+
+(defun my/gc-minibuffer-exit ()
+  "Restore `gc-cons-threshold' 1.5s after leaving the minibuffer."
+  (run-with-idle-timer 1.5 nil
+                       (lambda ()
+                         (setq gc-cons-threshold my/gc-cons-threshold))))
+
+(add-hook 'minibuffer-setup-hook #'my/gc-minibuffer-setup)
+(add-hook 'minibuffer-exit-hook #'my/gc-minibuffer-exit)
+
+;; 失焦时主动 GC，避免敲键盘/滚动时被打断
+(defun my/gc-when-unfocused ()
+  "Collect garbage when Emacs has no focused frame."
+  (unless (frame-focus-state)
+    (garbage-collect)))
+(add-hook 'after-focus-change-hook #'my/gc-when-unfocused)
+
+;; 打字时延后 fontification，大 buffer 里不卡顿
+(setq jit-lock-defer-time 0.05
+      redisplay-skip-fontification-on-input t)
+
 ;;; 启动优化：启用 package-quickstart（autoload 合并成一个文件），
 ;;; 并跳过 `package-initialize' 里的 `package-read-all-archive-contents'
 ;;; （读 4 个 archive 缓存约 25ms）。
@@ -2213,8 +2246,9 @@ https://www.jamescherti.com/buffer-guardian-el-automatically-save-emacs-buffers/
 (setq auto-revert-interval 3)
 (setq auto-revert-remote-files nil)
 (setq auto-revert-use-notify t)
-(setq auto-revert-avoid-polling nil)
-(global-auto-revert-mode 1)
+;; 有文件通知时不再轮询，省空闲 CPU；启动完成后再开，不拖慢启动
+(setq auto-revert-avoid-polling t)
+(add-hook 'after-init-hook (lambda () (global-auto-revert-mode 1)))
 #+end_src
 
 ** Recent Files (recentf)
@@ -2230,7 +2264,7 @@ https://www.jamescherti.com/buffer-guardian-el-automatically-save-emacs-buffers/
             "persp-auto-save" "\\.cache" "\\`~/\\.config/emacs/"
             "\\.\\(?:gz\\|gif\\|svg\\|png\\|jpe?g\\|bmp\\|xpm\\)$"
             "-autoloads\\.el$" "autoload\\.el$"))
-(recentf-mode 1)
+(add-hook 'after-init-hook (lambda () (recentf-mode 1)))
 
 ;; A cleanup depth of -90 ensures that `recentf-cleanup' runs before
 ;; `recentf-save-list', allowing stale entries to be removed before the list
@@ -2251,7 +2285,7 @@ https://www.jamescherti.com/buffer-guardian-el-automatically-save-emacs-buffers/
 ;; other prompts, to a file. This allows users to retain their minibuffer
 ;; history across Emacs restarts.
 (setq savehist-autosave-interval 600)
-(savehist-mode 1)
+(add-hook 'after-init-hook (lambda () (savehist-mode 1)))
 #+end_src
 
 ** Saved Places (saveplace)
@@ -2932,7 +2966,12 @@ https://github.com/thierryvolpiatto/isearch-light
 
 (use-package dired
   :ensure nil
-  :custom ((dired-listing-switches "-lha --group-directories-first"))
+  :custom ((dired-listing-switches "-lha --group-directories-first")
+           (dired-kill-when-opening-new-dired-buffer t)
+           (dired-dwim-target t)
+           (dired-create-destination-dirs 'always)
+           (dired-mouse-drag-files t))
+  :hook (dired-mode . dired-omit-mode)
   :bind (("s-d" . dired-jump)
          ("C-x C-d" . dired-jump)
          :map dired-mode-map
@@ -2986,6 +3025,9 @@ https://github.com/thierryvolpiatto/isearch-light
 
 ** Magit
 #+begin_src emacs-lisp
+;; 覆盖 init.el 的 `vc-handled-backends'：只留 Git，TRAMP 下打开文件更快
+(setq vc-handled-backends '(Git))
+
 (use-package magit
   :bind
   (("C-c g" . magit-status)
@@ -3780,6 +3822,8 @@ https://www.jamescherti.com/emacs-eglot-performance/
   ;; 缓存一次 completion 请求的结果，后续输入只在本地过滤（VSCode 的做法），
   ;; 避免每次按键都向 LSP 服务器发请求。
   (eglot-cache-session-completions t)
+  ;; 改动后 0.5s 再发送，减少与补全的往返
+  (eglot-send-changes-idle-time 0.5)
   ;; 不要挂到 `prog-mode'：eglot 自己的 docstring 建议只在你确认每个 buffer 都能
   ;; 启动 server 时用 `eglot-ensure'，否则每个没配 server 的文件都会产生警告。
   :hook ((c-mode . eglot-ensure)
