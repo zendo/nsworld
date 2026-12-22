@@ -5,22 +5,14 @@
   fetchurl,
   go,
   makeWrapper,
-  wrapGAppsHook3,
-  gtk3,
-  glib,
-  gdk-pixbuf,
   cairo,
-  pango,
-  harfbuzz,
-  at-spi2-core,
   fontconfig,
-  libepoxy,
-  libglvnd,
-  libx11,
+  glib,
+  harfbuzz,
+  libxkbcommon,
+  pango,
+  vulkan-loader,
   wayland,
-  gsettings-desktop-schemas,
-  hicolor-icon-theme,
-  librsvg,
   xdg-utils,
   nix-update-script,
 }:
@@ -40,54 +32,38 @@ let
     hash = "sha256-5z/XIEiYHQzBPp3ENqfqugf/tu/1jIpZ3HXB33RmY6A=";
   };
 
-  # MyGo links nothing: it loads GTK and the rest through purego at run
-  # time, and these are looked up by bare soname, so the wrapper supplies
-  # their directories. Same set as upstream's nix/desktop-libraries.nix.
+  # Etch loads these through purego at run time, looked up by bare soname,
+  # so the wrapper supplies their directories. Same set as upstream's
+  # nix/desktop-libraries.nix.
   desktopLibraries = [
-    at-spi2-core
     cairo
     fontconfig
-    gdk-pixbuf
     glib
-    gtk3
     harfbuzz
-    libepoxy
-    libglvnd
-    libx11
+    libxkbcommon
     pango
+    vulkan-loader
     wayland
   ];
 in
 buildGo127Module (finalAttrs: {
   pname = "incipit";
-  version = "1.0.0-alpha.12";
+  version = "1.0.0-alpha.19";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "caelyreth";
     repo = "incipit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7xOMkL6ea5QpxV+46Qr33ahUbg9HTM5/pIUiu2jKR7k=";
+    hash = "sha256-M7HWudXduX8d1Qbe0d5Sk/K0TpHs/W8H70DHg852R94=";
   };
 
-  vendorHash = "sha256-wzUcmNilY3+mjtDttrZNa1HnP6FbF5rfSgFz2p0FWaE=";
+  vendorHash = "sha256-10pNOH7pc/DHW7MB8ztnChOcdxAa3WjMOhnifT8cGzI=";
   proxyVendor = true;
   env.CGO_ENABLED = 0;
 
-  nativeBuildInputs = [
-    makeWrapper
-    wrapGAppsHook3
-  ];
-  buildInputs = [
-    gtk3
-    gsettings-desktop-schemas
-    hicolor-icon-theme
-    librsvg
-  ];
-
-  # wrapGAppsHook3 would wrap the binary in libexec and that path would
-  # become the app id; wrap by hand in postFixup instead, as upstream does.
-  dontWrapGApps = true;
+  nativeBuildInputs = [ makeWrapper ];
+  buildInputs = desktopLibraries;
 
   buildPhase = ''
     runHook preBuild
@@ -102,7 +78,7 @@ buildGo127Module (finalAttrs: {
     LD_LIBRARY_PATH="${lib.makeLibraryPath desktopLibraries}" \
       go tool icon assets/profile.icon assets/icon.png
 
-    go tool mygo build -platform linux/${go.GOARCH} -skip-notarize
+    go run ekesti.dev/etch/cmd/etch build --bundle --platform linux/${go.GOARCH}
 
     runHook postBuild
   '';
@@ -116,12 +92,8 @@ buildGo127Module (finalAttrs: {
 
     install -Dm644 "$stage/incipit.desktop" \
       "$out/share/applications/incipit.desktop"
-    install -Dm644 "$stage/incipit-256x256.png" \
-      "$out/share/icons/hicolor/256x256/apps/incipit.png"
-    install -Dm644 "$stage/incipit-512x512.png" \
-      "$out/share/icons/hicolor/512x512/apps/incipit.png"
     install -Dm644 "$stage/incipit.png" \
-      "$out/share/icons/hicolor/512x512@2/apps/incipit.png"
+      "$out/share/icons/hicolor/1024x1024/apps/incipit.png"
 
     install -Dm644 LICENSE -t "$out/share/licenses/incipit"
     install -Dm644 internal/ui/theme/fonts/OFL.txt \
@@ -136,8 +108,7 @@ buildGo127Module (finalAttrs: {
 
   postFixup = ''
     makeWrapper "$out/libexec/incipit/incipit" "$out/bin/incipit" \
-      "''${gappsWrapperArgs[@]}" \
-      --prefix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
+      --prefix PATH : "${lib.makeBinPath [ fontconfig.bin xdg-utils ]}" \
       --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib:${lib.makeLibraryPath desktopLibraries}"
   '';
 
