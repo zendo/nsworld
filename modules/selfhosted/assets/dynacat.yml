@@ -32,9 +32,6 @@ pages:
               - title: Navidrome
                 url: http://navidrome.home.arpa
                 icon: sh:navidrome
-              - title: radio
-                url: http://radio.home.arpa
-                icon: mdi:radio
               - title: miniflux
                 url: http://miniflux.home.arpa
                 icon: si:rss

@@ -32,13 +32,6 @@
             redir * http://dynacat.home.arpa{uri} 302
           '';
 
-          "http://radio.home.arpa".extraConfig = ''
-            root * ${webRoot}
-            encode zstd gzip
-            try_files {path} /iradio.html
-            file_server
-          '';
-
           "http://navidrome.home.arpa".extraConfig = ''
             reverse_proxy 127.0.0.1:${toString p.navidrome}
           '';
