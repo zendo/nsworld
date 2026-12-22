@@ -86,7 +86,7 @@ in
       services.rqbit.enable = true;
       # services.suwayomi-server.enable = true;
       systemd.services.comigo.enable = true;
-      systemd.services.fusion.enable = true;
+      # systemd.services.fusion.enable = true;
       # services.syncthing.enable = true;
       systemd.services.dynacat.enable = true;
       services.scrutiny.enable = true;
