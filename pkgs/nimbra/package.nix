@@ -5,32 +5,46 @@
   dpkg,
   autoPatchelfHook,
   wrapGAppsHook3,
-  cairo,
+  at-spi2-core,
+  atk,
+  expat,
   fontconfig,
   freetype,
-  gdk-pixbuf,
   glib,
-  gtk3,
+  glib-networking,
+  harfbuzz,
+  lcms2,
+  libdrm,
+  libepoxy,
+  libgbm,
+  libgcrypt,
   libglvnd,
+  libpng,
+  libseccomp,
   libsoup_3,
+  libtasn1,
+  libwebp,
   libx11,
+  libxcb,
   libxfixes,
   libxkbcommon,
-  libxcb,
   openssl,
+  sqlite,
   vulkan-loader,
-  webkitgtk_4_1,
+  wayland,
+  xz,
+  zlib,
   nix-update-script,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "nimbra";
-  version = "0.1.64";
+  version = "0.1.82";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/nimbra-mail/desktop/releases/download/v${finalAttrs.version}/nimbra_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-m5oWLqYVW0Z0yYSpenghvWHmZTMsv7Q6dw1SuqltF3s=";
+    hash = "sha256-oJGMzBeVxDHGoGmKmNmx4v1vrCki0+Y8osjMyErnTqU=";
   };
 
   nativeBuildInputs = [
@@ -39,35 +53,52 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     wrapGAppsHook3
   ];
 
+  # WPE WebKit ships inside the .deb (usr/lib/nimbra) with the wide libraries it needs
+  # bundled too; these are what it still takes from the system.
   buildInputs = [
-    cairo
+    atk
+    at-spi2-core
+    expat
     fontconfig
     freetype
-    gdk-pixbuf
     glib
-    gtk3
+    glib-networking
+    harfbuzz
+    lcms2
+    libdrm
+    libepoxy
+    libgbm
+    libgcrypt
+    libpng
+    libseccomp
     libsoup_3
+    libtasn1
+    libwebp
     libxcb
     libxkbcommon
     openssl
-    webkitgtk_4_1
+    sqlite
+    xz
+    zlib
   ];
 
-  # GPUI takes libvulkan for drawing and libEGL for its software fallback, and the
-  # email editor's X11 bindings take libX11 and libXfixes; all five are dlopened.
+  # GPUI takes libvulkan for drawing and libEGL for its software fallback, connects to
+  # libwayland-client in a Wayland session, its X11 bindings take libX11 and libXfixes,
+  # and WebKit's GPU process takes libGLESv2; all of them are dlopened.
   runtimeDependencies = [
     libglvnd
     libx11
     libxfixes
     vulkan-loader
+    wayland
   ];
 
-  # The .deb's /etc entry is an apt source for Nimbra's own repository, which only
-  # apt would read; updates here come with the flake.
+  # The .deb's /etc entries (an apt source for Nimbra's own repository, an AppArmor
+  # profile) only mean something on Ubuntu; updates here come with the flake.
   installPhase = ''
     runHook preInstall
     mkdir -p $out
-    cp -a usr/bin usr/share $out/
+    cp -a usr/. $out/
     runHook postInstall
   '';
 
@@ -83,11 +114,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       Nimbra is an email client written in Rust and drawn on the GPU with GPUI. It
       keeps mail in an encrypted local store, offers Gmail's split inbox, snooze and
       reminders, and binds every action to one key.
+
+      Its WebKit (WPE) sandbox runs /usr/bin/bwrap and /usr/bin/xdg-dbus-proxy, which
+      only exist on FHS systems or with envfs; without them Nimbra falls back to its
+      own reader and plain composer.
     '';
     homepage = "https://nimbra.me";
     downloadPage = "https://github.com/nimbra-mail/desktop/releases";
     changelog = "https://github.com/nimbra-mail/desktop/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.mit;
+    license = lib.licenses.gpl3Plus;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "nimbra";
