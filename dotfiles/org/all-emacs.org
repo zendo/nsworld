@@ -1328,10 +1328,6 @@ This should be called after changing `auto-save-list-file-prefix'."
     (garbage-collect)))
 (add-hook 'after-focus-change-hook #'my/gc-when-unfocused)
 
-;; 打字时延后 fontification，大 buffer 里不卡顿
-(setq jit-lock-defer-time 0.05
-      redisplay-skip-fontification-on-input t)
-
 ;;; 启动优化：启用 package-quickstart（autoload 合并成一个文件），
 ;;; 并跳过 `package-initialize' 里的 `package-read-all-archive-contents'
 ;;; （读 4 个 archive 缓存约 25ms）。
