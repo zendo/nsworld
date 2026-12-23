@@ -9,7 +9,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rclone-explorer";
-  version = "5.5.1";
+  version = "5.7.1";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Jackpison";
     repo = "RcloneExplorer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1CM4mRcnz6/eQeIC85ezfpPpn4uLIE8I0CTTh0NzxSw=";
+    hash = "sha256-IMpdkMegpI5QtAaOhB/sewvTZp1CsyDzkMIjjOTEYCw=";
   };
 
   nativeBuildInputs = [
