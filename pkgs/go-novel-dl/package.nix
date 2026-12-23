@@ -7,18 +7,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-novel-dl";
-  version = "1.0.23";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "guohuiyuan";
     repo = "go-novel-dl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-n4ib6bqbPluSBPIpZRIWwpFKkHicOI4SbTA1+1rN2u8=";
+    hash = "sha256-1G/JNW6I/1zyG+HftxAUHFqqOp6Bb/v+VVXGAcMTrJI=";
   };
 
   subPackages = [ "cmd/novel-dl" ];
 
-  vendorHash = "sha256-Kq7KOLpx1b2zPT9XuZ9wv2PiLZ79p5m9QjjUEy5tHMM=";
+  vendorHash = "sha256-dGJG+jMk84O/6xwHuHe8JQ6ODB3t6OjpGfZZSRE9rT4=";
 
   ldflags = [ "-s" ];
 
