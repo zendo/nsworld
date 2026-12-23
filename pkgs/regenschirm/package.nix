@@ -14,7 +14,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "regenschirm";
-  version = "1.8.4";
+  version = "1.9.2";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -22,10 +22,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "bartkrauler";
     repo = "Regenschirm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HRhpHiPHckd+BFgKS6UDdGgSlYKfbe87sosnMi5Pqo0=";
+    hash = "sha256-drPQF8RsYMVCZY24CxHU571w/yOEbGfX0BuBjKNNeP0=";
   };
 
-  cargoHash = "sha256-nMuzZ3J/1vjtYdvCumoh6KdY5sxHabTmvwC5mrNFSto=";
+  cargoHash = "sha256-fuxnGCSjljIRS8/efhYE2XowqN/wnicm5BkxBFIzwrA=";
 
   nativeBuildInputs = [
     # build.rs calls glib-compile-schemas for the development schema dir.
