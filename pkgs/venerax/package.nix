@@ -13,12 +13,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "venerax";
-  version = "3.0.5";
+  version = "3.0.6";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/Kyosee/VeneraX/releases/download/v${finalAttrs.version}/VeneraX-${finalAttrs.version}-amd64.deb";
-    hash = "sha256-BSmqfJEZo0l0eKxw0FME6wG5dSdKS25aKygDMd69A8g=";
+    hash = "sha256-fAq0M0xko99Mawfa2WrxZq2RuBgyEdOQB9JXHKemM4o=";
   };
 
   nativeBuildInputs = [
