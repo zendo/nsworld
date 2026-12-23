@@ -31,6 +31,7 @@ in
         # incus
         # nix-ld
         # qemu
+        # guesthouse
         # oci-papyra
 
         # [ desktop ]

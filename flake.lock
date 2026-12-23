@@ -51,32 +51,13 @@
         "type": "github"
       }
     },
-    "mandara": {
-      "inputs": {
-        "nixpkgs": "nixpkgs",
-        "rust-overlay": "rust-overlay"
-      },
-      "locked": {
-        "lastModified": 1798003834,
-        "narHash": "sha256-DBiJsM/3vFoZepLE/SGrw507Lgu0D7q5NSgbOBzv3qs=",
-        "owner": "theHamdiz",
-        "repo": "mandara",
-        "rev": "53fd962965b6c060cd48039ca0f062b584008026",
-        "type": "github"
-      },
-      "original": {
-        "owner": "theHamdiz",
-        "repo": "mandara",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1794386569,
-        "narHash": "sha256-W60urNAgQVS8bhNWH0bQsYoiagds8m38oTDUjEOM9FE=",
-        "rev": "d4f25a3e562008648d45bcf2d70bcc7422cad84e",
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1117658.d4f25a3e5620/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -98,19 +79,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
-      }
-    },
     "omniflake": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -122,11 +90,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1797951602,
-        "narHash": "sha256-bFljJZ5MxOT/HcLC6IJBP+Y/USUssr+FnSn5Npfgi7c=",
+        "lastModified": 1798037069,
+        "narHash": "sha256-fdU1dM8AOoT7IBNjgvTRaNcMOkPBNZaXZbRw+Zlcpzs=",
         "owner": "fzakaria",
         "repo": "omniflake",
-        "rev": "4afd1d07f333c2b2ab391c64f44967fc1668f7c2",
+        "rev": "552e93a98206c3dc3b0f997da1eb0234e93949bd",
         "type": "github"
       },
       "original": {
@@ -137,30 +105,8 @@
     },
     "root": {
       "inputs": {
-        "mandara": "mandara",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs",
         "omniflake": "omniflake"
-      }
-    },
-    "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "mandara",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794040562,
-        "narHash": "sha256-7eEiezSku3lbZPUOXW8we1a7+xd5axkCQdyI3rzOKjo=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "d3fe74269f2a6652437e21e78eb7e83be81f6982",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
       }
     },
     "systems": {

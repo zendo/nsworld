@@ -16,7 +16,10 @@
     omniflake.url = "github:fzakaria/omniflake";
     omniflake.inputs.nixpkgs.follows = "nixpkgs";
 
-    mandara.url = "github:theHamdiz/mandara";
+    # mandara.url = "github:theHamdiz/mandara";
+
+    # guesthouse.url = "github:ruxnlabs/guesthouse";
+    # guesthouse.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   nixConfig = {
