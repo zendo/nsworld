@@ -86,7 +86,7 @@ in
       services.rqbit.enable = true;
       # services.suwayomi-server.enable = true;
       services'.comigo.enable = true;
-      services'.fusion.enable = true;
+      # services'.fusion.enable = true;
       services'.krss.enable = true;
       services'.dynacat.enable = true;
       # services.syncthing.enable = true;

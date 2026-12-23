@@ -37,7 +37,7 @@ pages:
                 icon: si:rss
               - title: fusion
                 url: http://fusion.home.arpa
-                icon: http://fusion.home.arpa/icon-192.png
+                icon: http://fusion.home.arpa/icon-96.png
               - title: krss
                 url: http://krss.home.arpa
                 icon: http://krss.home.arpa/logo.svg
