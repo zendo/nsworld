@@ -10,11 +10,13 @@
 }:
 
 let
+  version = "1.4.6";
+
   # 前端依赖单独拉一次：bun install 要联网，固定输出哈希的派生里做，
   # 主派生构建时直接用这份 node_modules，离线也能跑 vite build。
   frontendDeps = stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "krss-frontend-deps";
-    version = "1.4.3";
+    inherit version;
 
     src = fetchFromGitHub {
       owner = "kue02";
@@ -53,7 +55,7 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "krss";
-  version = "1.4.6";
+  inherit version;
 
   src = fetchFromGitHub {
     owner = "kue02";
