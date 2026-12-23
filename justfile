@@ -47,30 +47,30 @@ commit-dix:
 
 is-pkgs-update:
     #!/usr/bin/env bash
-    unknown() { printf '%-30s %-20s ?\n' "$1" "$2"; }
-    fetch_tag() {
-      local tag
-      tag=$(gh api --cache 1h repos/$1/$2/releases/latest --jq .tag_name 2>/dev/null) || tag=''
-      [[ -z $tag || $tag == *'"message"'* ]] && tag=$(gh api --cache 1h repos/$1/$2/tags --jq '.[0].name' 2>/dev/null) || true
-      [[ -z $tag || $tag == *'"message"'* ]] || echo "$tag"
-    }
+    set -euo pipefail
     check() {
-      file=pkgs/$1/package.nix
-      ver=$(sed -n 's/.*version = "\([^"]*\)".*/\1/p' "$file" | head -1)
-      ver=${ver:--}
-      owner=$(grep -oE 'owner = "[^"]+"' "$file" | cut -d'"' -f2 | head -1)
-      repo=$(grep -oE 'repo = "[^"]+"' "$file" | cut -d'"' -f2 | head -1)
-      [[ -z $owner ]] && read -r owner repo < <(grep -oE 'github\.com/[^/"]+/[^/"]+' "$file" | cut -d/ -f2,3 | head -1 | tr / ' ') || true
-      [[ -z $repo ]] && { unknown "$1" "$ver"; return; }
-      tag=$(fetch_tag "$owner" "$repo")
-      [[ -z $tag ]] && { unknown "$1" "$ver"; return; }
-      tag=$(sed 's/^[^0-9]*//' <<<"$tag")
-      [[ $ver == "$tag" ]] && return
-      [[ $(printf '%s\n%s\n' "$ver" "$tag" | sort -V | tail -1) == "$tag" ]] && status='⬆️' || status='?'
-      printf '%-30s %-20s %-18s %s\n' "$1" "$ver" "$tag" "$status"
+      local name=${1#pkgs/} ver owner repo tag
+      name=${name%/package.nix}
+      ver=$(grep -m1 -oP 'version = "\K[^"]+' "$1" || true); ver=${ver:--}
+      owner=$(grep -m1 -oP 'owner = "\K[^"]+' "$1" || true)
+      repo=$(grep -m1 -oP 'repo = "\K[^"]+' "$1" || true)
+      [[ -n $owner && -n $repo ]] || read -r owner repo < <(grep -m1 -oP 'github\.com/\K[^/"]+/[^/"]+' "$1" | tr / ' ') || true
+
+      if [[ -n $owner && -n $repo ]]; then
+        tag=$(gh api --cache 1h "repos/$owner/$repo/releases/latest" --jq .tag_name 2>/dev/null) || tag=''
+        [[ -n $tag ]] || tag=$(gh api --cache 1h "repos/$owner/$repo/tags" --jq '.[0].name' 2>/dev/null) || tag=''
+        tag=$(sed 's/^[^0-9]*//' <<<"$tag")
+      fi
+
+      if [[ -z $tag ]]; then
+        printf '%-30s %-20s ?\n' "$name" "$ver"; return
+      fi
+      [[ $tag != "$ver" ]] || return 0
+      [[ $(printf '%s\n%s\n' "$ver" "$tag" | sort -V | tail -1) == "$tag" ]] && s='⬆️' || s='?'
+      printf '%-30s %-20s %-18s %s\n' "$name" "$ver" "$tag" "$s"
     }
-    export -f unknown fetch_tag check
-    ls -d pkgs/*/package.nix | sed 's|pkgs/||; s|/package.nix||' | xargs -P8 -I{} bash -c 'check "$@"' _ {}
+    export -f check
+    ls -d pkgs/*/package.nix | xargs -P8 -I{} bash -c 'check "$@"' _ {} | sort
 
 [group('emacs')]
 emacs-ob-tangle:
