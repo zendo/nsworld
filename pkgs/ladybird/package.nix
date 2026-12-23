@@ -20,12 +20,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "ladybird";
-  version = "2026.50.1";
+  version = "2026.52.0";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://apt.ladybird.org/pool/main/l/ladybird/ladybird_${finalAttrs.version}-1~ubuntu26.04_amd64.deb";
-    hash = "sha256-6WaaSMEy7lN4ezB1Vn1TaMqqUT98NOO2VeFs+lwyyRY=";
+    hash = "sha256-G/Gz0OguUMfqNComRpRubR6FJ8UNymVvWEsO+xChVKg=";
   };
 
   nativeBuildInputs = [
