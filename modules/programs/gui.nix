@@ -2,6 +2,13 @@
   flake.modules.nixos.gui =
     { pkgs, ... }:
     {
+      # Nimbra's bundled WPE WebKit starts its sandbox at the absolute paths it was built
+      # with; without them it falls back to its own reader and a plain-text editor.
+      # systemd.tmpfiles.rules = [
+      #   "L+ /usr/bin/bwrap - - - - ${pkgs.bubblewrap}/bin/bwrap"
+      #   "L+ /usr/bin/xdg-dbus-proxy - - - - ${pkgs.xdg-dbus-proxy}/bin/xdg-dbus-proxy"
+      # ];
+
       environment.systemPackages = with pkgs; [
         regenschirm
         kiwi-weather
