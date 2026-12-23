@@ -109,13 +109,6 @@ importModule' =
 #+end_src
 
 * Links
-** vm
-https://kilo.bytesize.xyz/gpu-passthrough-on-nixos
-https://astrid.tech/2022/09/22/0/nixos-gpu-vfio/
-https://gist.github.com/CRTified/43b7ce84cd238673f7f24652c85980b3
-https://publish.obsidian.md/muka/tech/PCI+Passthrough
-https://discourse.nixos.org/t/windows-11-vm-on-nixos/30631/3?u=zendo
-
 ** preservation
 https://github.com/nix-community/preservation
 https://elis.nu/blog/2020/05/nixos-tmpfs-as-root/
@@ -124,4 +117,3 @@ https://lantian.pub/article/modify-computer/nixos-impermanence.lantian/
 ** filesystem
 https://haseebmajid.dev/posts/2024-07-30-how-i-setup-btrfs-and-luks-on-nixos-using-disko/
 
-https://linux-hardware.org/?probe=8e84498214   @opensuse
