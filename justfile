@@ -49,22 +49,20 @@ is-pkgs-update:
     #!/usr/bin/env bash
     set -euo pipefail
     check() {
-      local name=${1#pkgs/} ver owner repo tag
+      local name=${1#pkgs/} ver owner repo tag body
       name=${name%/package.nix}
-      ver=$(grep -m1 -oP 'version = "\K[^"]+' "$1" || true); ver=${ver:--}
-      owner=$(grep -m1 -oP 'owner = "\K[^"]+' "$1" || true)
-      repo=$(grep -m1 -oP 'repo = "\K[^"]+' "$1" || true)
-      [[ -n $owner && -n $repo ]] || read -r owner repo < <(grep -m1 -oP 'github\.com/\K[^/"]+/[^/"]+' "$1" | tr / ' ') || true
+      body=$(grep -v '^[[:space:]]*#' "$1")
+      ver=$(grep -m1 -oP 'version = "\K[^"]+' <<<"$body" || true); ver=${ver:--}
+      owner=$(grep -m1 -oP 'owner = "\K[^"]+' <<<"$body" || true)
+      repo=$(grep -m1 -oP 'repo = "\K[^"]+' <<<"$body" || true)
+      [[ -n $owner && -n $repo ]] || read -r owner repo < <(grep -m1 -oP 'github\.com/\K[^/"]+/[^/"]+' <<<"$body" | tr / ' ') || true
+      [[ -n $owner && -n $repo ]] || return 0
 
-      if [[ -n $owner && -n $repo ]]; then
-        tag=$(gh api --cache 1h "repos/$owner/$repo/releases/latest" --jq .tag_name 2>/dev/null) || tag=''
-        [[ -n $tag ]] || tag=$(gh api --cache 1h "repos/$owner/$repo/tags" --jq '.[0].name' 2>/dev/null) || tag=''
-        tag=$(sed 's/^[^0-9]*//' <<<"$tag")
-      fi
+      tag=$(gh api --cache 1h "repos/$owner/$repo/releases/latest" --jq .tag_name 2>/dev/null) || tag=''
+      [[ -n $tag ]] || tag=$(gh api --cache 1h "repos/$owner/$repo/tags" --jq '.[0].name' 2>/dev/null) || tag=''
+      tag=$(sed 's/^[^0-9]*//' <<<"$tag")
 
-      if [[ -z $tag ]]; then
-        printf '%-30s %-20s ?\n' "$name" "$ver"; return
-      fi
+      [[ -n $tag ]] || { printf '%-30s %-20s ?\n' "$name" "$ver"; return; }
       [[ $tag != "$ver" ]] || return 0
       [[ $(printf '%s\n%s\n' "$ver" "$tag" | sort -V | tail -1) == "$tag" ]] && s='⬆️' || s='?'
       printf '%-30s %-20s %-18s %s\n' "$name" "$ver" "$tag" "$s"
