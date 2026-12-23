@@ -20,7 +20,7 @@ let
       owner = "kue02";
       repo = "Krss";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-AI/b8+bn/GTiybvt+yVEEcTuWz4A+dNk4jcBeNMbATI=";
+      hash = "sha256-CeuSCIDd6HHoHu2rr9LexgQFesI/4DD0yJIfaiAQwAc=";
     };
 
     nativeBuildInputs = [ bun ];
@@ -53,18 +53,18 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "krss";
-  version = "1.4.3";
+  version = "1.4.6";
 
   src = fetchFromGitHub {
     owner = "kue02";
     repo = "Krss";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AI/b8+bn/GTiybvt+yVEEcTuWz4A+dNk4jcBeNMbATI=";
+    hash = "sha256-CeuSCIDd6HHoHu2rr9LexgQFesI/4DD0yJIfaiAQwAc=";
   };
 
   modRoot = "backend";
 
-  vendorHash = "sha256-Z8Uy04eLFMzizTiBYhHkuWRkqhaMid9JOQuWLBN/7UU=";
+  vendorHash = "sha256-OSK2F8l0GYgLCRqNavFAZy28zyeRKwJaqZj9hDocy58=";
 
   subPackages = [ "cmd/server" ];
 
