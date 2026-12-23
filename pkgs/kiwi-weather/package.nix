@@ -18,7 +18,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kiwi-weather";
-  version = "1.1.0";
+  version = "1.1.1";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -26,10 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "kem-a";
     repo = "kiwi-weather";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-284REvdXkHm5LntQGr/rS4TxixuZkxR1PedYTd4GMLU=";
+    hash = "sha256-7ycAe1M27oZR+IndADBi+W3VfU4vRtsJumA2YiAm+vw=";
   };
 
-  cargoHash = "sha256-6WkV0uY4vfb3U6QJC+DPHhXdHjJHQR8AiacdLfc/0ws=";
+  cargoHash = "sha256-Ih2mjMDr4hykhVcXAnMcJA0dNWllSbguBcUlVkhZ3Gk=";
 
   nativeBuildInputs = [
     gettext # build.rs and postInstall run msgfmt on po/*.po
