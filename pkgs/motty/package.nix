@@ -31,17 +31,17 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "motty";
-  version = "0.4.93";
+  version = "0.5.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "t8y2";
     repo = "motty";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NjigFTD4e1Mvz/tGQrENBuykpTVQSduguvKGAOUi5/A=";
+    hash = "sha256-0tdhIvI66nar7OA72AbK4QgmcyO5UXRTIYCt1kmqoPo=";
   };
 
-  vendorHash = "sha256-iLb16EIC1viJx54ixxIBn2yF0MzYHJshcNmHCASh/NI=";
+  vendorHash = "sha256-V50fVy4zlztl2NkjTH7OvEhF0GlsLQGUCEaYqar2K9w=";
 
   subPackages = [ "cmd/motty" ];
 
@@ -55,43 +55,18 @@ buildGoModule (finalAttrs: {
 
   postPatch = ''
     # go.mod expects vivaui/viva beside the checkout; point it at the commit
-    # release v0.4.93 was built against.
+    # release v0.5.2 was built against.
     substituteInPlace go.mod \
-      --replace-fail 'github.com/vivaui/viva v0.0.0' 'github.com/vivaui/viva v0.7.2-0.20261219014726-e46c6ecf8dc7' \
+      --replace-fail 'github.com/vivaui/viva v0.0.0' 'github.com/vivaui/viva v0.7.2-0.20261222154052-a6c64266bb2b' \
       --replace-fail 'replace github.com/vivaui/viva => ../viva' ""
     cat >> go.sum <<'EOF'
-    github.com/vivaui/viva v0.7.2-0.20261219014726-e46c6ecf8dc7 h1:BTIeCzoj6cQPAc/TOSJMjOflMBnhC1Exmd5gzaYUoak=
-    github.com/vivaui/viva v0.7.2-0.20261219014726-e46c6ecf8dc7/go.mod h1:e9In6+J77G7B9ow4enZ2FSOFh7U3q4cQ5iJr3Qn/Olk=
+    github.com/vivaui/viva v0.7.2-0.20261222154052-a6c64266bb2b h1:LwU+TxUwWnLqpt41ttEpIFESBnUGShuyJzhYk6F58Ic=
+    github.com/vivaui/viva v0.7.2-0.20261222154052-a6c64266bb2b/go.mod h1:e9In6+J77G7B9ow4enZ2FSOFh7U3q4cQ5iJr3Qn/Olk=
     EOF
   '';
 
   # The tests need network, displays and hardware; the release build does not run them.
   doCheck = false;
-
-  # Kept outside bin/ so the executable keeps its name for WM_CLASS and the
-  # desktop entry, which a wrapper named .motty-wrapped would change.
-  desktopItems = [
-    (makeDesktopItem {
-      name = "dev.motty.app";
-      desktopName = "Motty";
-      comment = "SSH client with terminal, SFTP, port forwarding and an AI assistant";
-      exec = "motty %U";
-      icon = "motty";
-      terminal = false;
-      categories = [ "System" ];
-      keywords = [ "ssh" "terminal" "sftp" "remote" ];
-      startupWMClass = "motty";
-      mimeTypes = [
-        "text/markdown"
-        "x-scheme-handler/ssh"
-        "x-scheme-handler/telnet"
-        "x-scheme-handler/sftp"
-        "x-scheme-handler/xshell"
-        "x-scheme-handler/xftp"
-        "x-scheme-handler/jms"
-      ];
-    })
-  ];
 
   postInstall = ''
     mkdir -p $out/libexec/motty
@@ -106,6 +81,34 @@ buildGoModule (finalAttrs: {
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
       --suffix VK_ADD_DRIVER_FILES : "${addDriverRunpath.driverLink}/share/vulkan/icd.d"
   '';
+
+  desktopItems = [
+    (makeDesktopItem {
+      name = "dev.motty.app";
+      desktopName = "Motty";
+      comment = "SSH client with terminal, SFTP, port forwarding and an AI assistant";
+      exec = "motty %U";
+      icon = "motty";
+      terminal = false;
+      categories = [ "System" ];
+      keywords = [
+        "ssh"
+        "terminal"
+        "sftp"
+        "remote"
+      ];
+      startupWMClass = "motty";
+      mimeTypes = [
+        "text/markdown"
+        "x-scheme-handler/ssh"
+        "x-scheme-handler/telnet"
+        "x-scheme-handler/sftp"
+        "x-scheme-handler/xshell"
+        "x-scheme-handler/xftp"
+        "x-scheme-handler/jms"
+      ];
+    })
+  ];
 
   passthru.updateScript = nix-update-script { };
 
