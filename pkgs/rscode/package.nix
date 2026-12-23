@@ -4,9 +4,7 @@
   fetchurl,
   jq,
   autoPatchelfHook,
-  wrapGAppsHook3,
   cairo,
-  curl,
   glib,
   glib-networking,
   gtk3,
@@ -22,19 +20,16 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rscode";
-  version = "1.148.0.4";
+  version = "1.151.0.5";
 
-  # Releases before the RSCode rename ship as VSRustium-<version>-linux-x64.tar.gz,
-  # which is also the name inside product.json (applicationName vsrustium).
   src = fetchurl {
-    url = "https://github.com/rokartur/rscode/releases/download/v${finalAttrs.version}/VSRustium-${finalAttrs.version}-linux-x64.tar.gz";
-    hash = "sha256-H+sdcFTsdiXVsN5O8q7zSm4TUTahmZmMdCN5vS/qA2c=";
+    url = "https://github.com/rokartur/rscode/releases/download/v${finalAttrs.version}/RSCode-${finalAttrs.version}-linux-x64.tar.gz";
+    hash = "sha256-+OLbg0r/c0Nv2nEWpTtcMIuAMQAE/lPcomkkTOGHOkM=";
   };
 
   nativeBuildInputs = [
     autoPatchelfHook
     jq
-    wrapGAppsHook3
   ];
 
   buildInputs = [
@@ -58,29 +53,22 @@ stdenv.mkDerivation (finalAttrs: {
 
   # Symbols in the release binary carry the backtraces the port relies on.
   dontStrip = true;
-  dontWrapGApps = true;
-
-  postPatch = ''
-    # The Linux preview has no self-update; drop the feed anyway.
-    jq 'del(.updateUrl)' resources/app/product.json > product.json
-    mv product.json resources/app/product.json
-  '';
 
   installPhase = ''
     runHook preInstall
 
+    # The Linux preview has no self-update; drop the feed anyway.
+    jq 'del(.updateUrl)' resources/app/product.json > product.json
+    mv product.json resources/app/product.json
+
     mkdir -p $out/bin $out/lib
     cp -r . $out/lib/rscode
-    ln -s $out/lib/rscode/bin/vsrustium $out/bin/vsrustium
+    ln -s $out/lib/rscode/rscode $out/bin/rscode
 
-    install -Dm644 com.rokartur.vsrustium.desktop -t $out/share/applications
-    install -Dm644 vsrustium.png $out/share/icons/hicolor/512x512/apps/vsrustium.png
+    install -Dm644 com.rokartur.rscode.desktop -t $out/share/applications
+    install -Dm644 rscode.png $out/share/icons/hicolor/512x512/apps/rscode.png
 
     runHook postInstall
-  '';
-
-  postFixup = ''
-    wrapGApp $out/lib/rscode/vsrustium --suffix PATH : ${lib.makeBinPath [ curl ]}
   '';
 
   meta = {
@@ -90,6 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.asl20;
     platforms = [ "x86_64-linux" ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    mainProgram = "vsrustium";
+    mainProgram = "rscode";
   };
 })
