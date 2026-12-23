@@ -38,6 +38,10 @@ pages:
               - title: fusion
                 url: http://fusion.home.arpa
                 icon: si:rss
+              # 图标用 krss 自己的 logo,不在 selfh.st / dashboard-icons 里
+              - title: krss
+                url: http://krss.home.arpa
+                icon: http://krss.home.arpa/logo.svg
               - title: memos
                 url: http://memos.home.arpa
                 icon: sh:memos

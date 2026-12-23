@@ -82,6 +82,10 @@
             reverse_proxy 127.0.0.1:${toString p.karakeep}
           '';
 
+          "http://krss.home.arpa".extraConfig = ''
+            reverse_proxy 127.0.0.1:${toString p.krss}
+          '';
+
           "http://dynacat.home.arpa".extraConfig = ''
             reverse_proxy 127.0.0.1:${toString p.dynacat}
           '';

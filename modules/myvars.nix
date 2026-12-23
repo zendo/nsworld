@@ -54,6 +54,7 @@
           miniflux = 4202;
           fusion = 4204; # RSS 阅读器
           karakeep = 4205; # 书签/网页存档
+          krss = 4206; # RSS 阅读器
 
           # 43xx 运维 / 面板
           dynacat = 4301;
