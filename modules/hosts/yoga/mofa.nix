@@ -27,6 +27,11 @@
       #   autoStart = true;
       # };
 
+      # programs.throne = {
+      #   enable = true;
+      #   tunMode.enable = true;
+      # };
+
       services.sing-box = {
         # enable = true;
         settings = {
