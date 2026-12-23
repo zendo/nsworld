@@ -36,6 +36,7 @@
         # venerax
         # ghost-downloader
         # pixora-icons
+        (helium.override { withWidevine = true; })
 
         # [ wrapper ]
         wrapper-emacs
