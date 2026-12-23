@@ -8,25 +8,16 @@
   fontconfig,
   libX11,
   libXcursor,
-  libXext,
-  libXfixes,
   libXi,
-  libXrandr,
-  libXrender,
   libxcb,
   libxkbcommon,
   wayland,
-  git,
-  openssh,
-  curl,
-  poppler-utils,
-  xdg-utils,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "winc";
-  version = "0.3.601";
+  version = "0.3.1030";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -34,10 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "DEEIX-AI";
     repo = "Winc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-D54hgVL22eArERt66PvXL76i5ladPMy7A5DaxeEesEM=";
+    hash = "sha256-o79kwvV1AQsC6d3EvWu2+h1Jjhi8KT5YXFRiXqZlLOk=";
   };
 
-  cargoHash = "sha256-47GPZAwCz+hRz0paTOA84CNkQ4zcjugnomPBwh8fYDs=";
+  cargoHash = "sha256-ih4XxP1MWDukAUbzbE5Dgxx9OZpGiPt0p4UN7pUA7go=";
 
   # The editor and the terminal helper it launches beside itself. The server is
   # built for this host only: it is uploaded to a remote host and needs a
@@ -81,10 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   # Winit and CPUI load their X11, Wayland, xkbcommon and fontconfig libraries
-  # at run time, so they are not in the ELF and need a search path. The
-  # programs are what the editor shells out to: git for history and diffs, ssh
-  # for remote workspaces, poppler for PDF previews, curl for remote images and
-  # xdg-open for links and folders.
+  # at run time, so they are not in the ELF and need a search path.
   postFixup = ''
     wrapProgram $out/bin/winc \
       --prefix LD_LIBRARY_PATH : ${
@@ -92,31 +80,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
           fontconfig
           libX11
           libXcursor
-          libXext
-          libXfixes
           libXi
-          libXrandr
-          libXrender
           libxcb
           libxkbcommon
           wayland
         ]
-      } \
-      --suffix PATH : ${
-        lib.makeBinPath [
-          git
-          openssh
-          curl
-          poppler-utils
-          xdg-utils
-        ]
       }
   '';
 
-  passthru.updateScript = nix-update-script {
-    # Releases are published by hand from a tag, so only follow published ones.
-    extraArgs = [ "--use-github-releases" ];
-  };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Fast, lightweight desktop code editor with its own rendering engine";
