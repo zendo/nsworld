@@ -8,7 +8,7 @@ in
     {
       imports = [
         # fm.nixos.dux
-        fm.nixos.noctalia
+        # fm.nixos.noctalia
         # fm.nixos.greetd
         # fm.nixos.ly
       ];
@@ -104,9 +104,24 @@ in
     services.displayManager.dux-greeter.compositor.name = "niri";
   };
 
+  # ╭──────────────────────────────────────────╮
+  # │ Umbriel                                  │
+  # ╰──────────────────────────────────────────╯
   flake.modules.nixos.umbriel = {
     imports = [ fm.nixos.wm ];
     programs.umbriel.enable = true;
+  };
+
+  # ╭──────────────────────────────────────────╮
+  # │ Mandara                                  │
+  # ╰──────────────────────────────────────────╯
+  flake.modules.nixos.mandara = {
+    imports = [
+      fm.nixos.wm
+      inputs.mandara.nixosModules.default
+    ];
+    programs.mandara.enable = true;
+    programs.mandara.greeter.enable = true; # Mandara Login
   };
 
   # ╭──────────────────────────────────────────╮

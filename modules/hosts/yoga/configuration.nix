@@ -41,6 +41,7 @@ in
         # cosmic
         # niri
         # umbriel
+        # mandara
       ]
       ++ [
         # inputs.omniflake.flakes.lanzaboote.nixosModules.lanzaboote
