@@ -13,12 +13,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "breeze";
-  version = "3.1.4";
+  version = "3.1.5";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/deretame/Breeze/releases/download/v${finalAttrs.version}/breeze-v${finalAttrs.version}.flatpak";
-    hash = "sha256-e+8WUFxCndcUbu2GPqpq6+SsNq4bhkvcE06tvI4rsvA=";
+    hash = "sha256-NHzjoDcQ2aPJxwNjqQywBTBcDD5jCDVcOP7tkerLOYk=";
   };
 
   nativeBuildInputs = [
