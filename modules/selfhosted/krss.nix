@@ -5,7 +5,7 @@
     - 数据库、插件、代理缓存全在 KRSS_DATA_DIR 下,所以只给它一个 StateDirectory。
 
   模块里不启用任何服务,host 侧一行:
-      services.krss.enable = true;
+      services'.krss.enable = true;
 */
 {
   flake.modules.nixos.selfhosted =
@@ -15,12 +15,15 @@
       pkgs,
       ...
     }:
+    let
+      cfg = config.services'.krss;
+    in
     {
-      options.services.krss = {
+      options.services'.krss = {
         enable = lib.mkEnableOption "Krss RSS reader";
       };
 
-      config = lib.mkIf config.services.krss.enable {
+      config = lib.mkIf cfg.enable {
         systemd.services.krss = {
           description = "Krss RSS reader";
           after = [ "network.target" ];
