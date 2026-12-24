@@ -37,11 +37,11 @@ in
         # [ desktop ]
         # musnix
         graphical
-        # gnome
+        gnome
         # kde
         # cosmic
         # niri
-        umbriel
+        # umbriel
       ]
       ++ [
         # inputs.omniflake.flakes.lanzaboote.nixosModules.lanzaboote
