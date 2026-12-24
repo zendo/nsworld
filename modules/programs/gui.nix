@@ -12,7 +12,7 @@
       environment.systemPackages = with pkgs; [
         regenschirm
         kiwi-weather
-        nsh
+        # nsh
         geetree
         piclite
         lighter
