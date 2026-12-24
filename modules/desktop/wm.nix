@@ -9,6 +9,7 @@ in
       imports = [
         # fm.nixos.dux
         # fm.nixos.noctalia
+        fm.nixos.mandara
         # fm.nixos.greetd
         # fm.nixos.ly
       ];
@@ -115,14 +116,32 @@ in
   # ╭──────────────────────────────────────────╮
   # │ Mandara                                  │
   # ╰──────────────────────────────────────────╯
-  flake.modules.nixos.mandara = {
-    imports = [
-      fm.nixos.wm
-      inputs.mandara.nixosModules.default
-    ];
-    programs.mandara.enable = true;
-    programs.mandara.greeter.enable = true; # Mandara Login
-  };
+  flake.modules.nixos.mandara =
+    {
+      config,
+      lib,
+      ...
+    }:
+    {
+      imports = [ inputs.mandara.nixosModules.default ];
+      programs.mandara.enable = true;
+      programs.mandara.greeter.enable = true; # Mandara Login
+
+      # 对应 HM 的 programs.mandara.systemd.enable，niri 会拉起 graphical-session.target
+      systemd.user.services.mandara = {
+        description = "Mandara Shell";
+        documentation = [ "https://github.com/theHamdiz/mandara" ];
+        partOf = [ "graphical-session.target" ];
+        after = [ "graphical-session.target" ];
+        wantedBy = [ "graphical-session.target" ];
+        unitConfig.ConditionEnvironment = "WAYLAND_DISPLAY";
+        serviceConfig = {
+          ExecStart = lib.getExe config.programs.mandara.package;
+          Restart = "on-failure";
+          KillMode = "mixed";
+        };
+      };
+    };
 
   # ╭──────────────────────────────────────────╮
   # │ GREETD                                   │
