@@ -19,7 +19,7 @@
       final: prev:
       prev.lib.packagesFromDirectoryRecursive {
         inherit (prev) callPackage;
-        directory = (inputs.self + /pkgs);
+        directory = ../../pkgs;
       };
 
     # =====================================================
@@ -113,7 +113,7 @@
         (
           python-final: python-prev:
           prev.lib.packagesFromDirectoryRecursive {
-            inherit (prev.python3Packages) callPackage;
+            callPackage = python-final.callPackage;
             directory = ./_custom/python-modules;
           }
         )
@@ -128,18 +128,18 @@
       # ---------------------------------------------------
       # Gnome Extensions
       # ---------------------------------------------------
-      gnomeExtensions = prev.gnomeExtensions // {
-        # night-theme-switcher = prev.callPackage ./night-theme-switcher { };
-
-        # aurora-shell = prev.gnomeExtensions.aurora-shell.overrideAttrs (oldAttrs: rec {
-        #   version = "36";
-        #   src = prev.fetchzip {
-        #     url = "https://extensions.gnome.org/extension-data/aurora-shellluminusos.github.io.v${version}.shell-extension.zip";
-        #     hash = "sha256-vmp+oAbnlou4Jh6fSl8D5aKGqK1DxP/Ne1UjepXL5Bo=";
-        #     stripRoot = false;
-        #   };
-        # });
-      };
+      # gnomeExtensions = prev.gnomeExtensions // {
+      #   night-theme-switcher = prev.callPackage ./night-theme-switcher { };
+      #
+      #   aurora-shell = prev.gnomeExtensions.aurora-shell.overrideAttrs (oldAttrs: rec {
+      #     version = "36";
+      #     src = prev.fetchzip {
+      #       url = "https://extensions.gnome.org/extension-data/aurora-shellluminusos.github.io.v${version}.shell-extension.zip";
+      #       hash = "sha256-vmp+oAbnlou4Jh6fSl8D5aKGqK1DxP/Ne1UjepXL5Bo=";
+      #       stripRoot = false;
+      #     };
+      #   });
+      # };
 
       # ---------------------------------------------------
       # qt6Packages overrideScope
@@ -151,10 +151,10 @@
 
           # remove qtwebengine: 427 MiB
           fcitx5-chinese-addons =
-            (qt6prev.fcitx5-chinese-addons.overrideAttrs (oldAttrs: {
-              cmakeFlags = (oldAttrs.cmakeFlags or [ ]) ++ [ "-DENABLE_BROWSER=Off" ];
-            })).override
-              { qtwebengine = null; };
+            (qt6prev.fcitx5-chinese-addons.override { qtwebengine = null; }).overrideAttrs
+              (oldAttrs: {
+                cmakeFlags = (oldAttrs.cmakeFlags or [ ]) ++ [ "-DENABLE_BROWSER=Off" ];
+              });
         }
       );
 
