@@ -1,16 +1,5 @@
 { inputs, ... }:
 {
-  # flake.overlays.default
-  # imports = [ inputs.omniflake.flakes.flake-parts.flakeModules.easyOverlay ];
-
-  # May cause nix-wrapper-modules gnused rebuild from source
-  # perSystem =
-  #   { config, ... }:
-  #   {
-  #     # Export flake.packages to flake.overlays.default
-  #     overlayAttrs = config.packages;
-  #   };
-
   flake.overlays = {
     # =====================================================
     # Adding Packages
