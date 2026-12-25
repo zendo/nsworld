@@ -15,40 +15,33 @@ nix-wrapper-modules.wrappers.mpv.wrap {
     }
   );
   "mpv.conf".content = ''
-    # press: i
-
     # 预设一套高质量渲染设置，性能不够时注释
     profile=gpu-hq
 
-    # 更现代的渲染后端
-    # vo=gpu-next 默认设置
-    hwdec=vulkan
-    gpu-api=vulkan
+    # hwdec=vulkan 要求 vo=gpu-next；AMD 上 auto-safe 走 vaapi，兼容编码更多
+    vo=gpu-next
+    hwdec=auto-safe
+
+    keep-open=yes
+    force-window=yes
+    save-position-on-quit=yes
+    autocreate-playlist=filter
+    sub-auto=fuzzy
 
     # 快进时左上角显示进度消息
     osd-on-seek=msg
-
-    # save-position-on-quit=yes
-
-    # 禁用系统缩放，让 mpv 自己处理
-    hidpi-window-scale=no
-
-    # [pyradio]
-    # volume=80
+    screenshot-directory=~/Pictures
+    screenshot-format=png
   '';
   "mpv.input".content = ''
-    UP   add volume 1 # 提高音量
-    DOWN add volume -1 # 降低音量
-
-    # MBTN_LEFT  cycle pause # 左键-单击 切换 暂停状态
-    # MBTN_RIGHT ignore # 右键-单击 无操作
-
-    > playlist-next  # skip to the next file
-    < playlist-prev  # skip to the previous file
-    #F8 show_text ''${playlist}
+    UP   add volume 2
+    DOWN add volume -2
+    Shift+UP   seek 60
+    Shift+DOWN seek -60
 
     h     cycle fullscreen
     ENTER cycle fullscreen
-    ESC   quit
+    ESC   set fullscreen no
+    q     quit
   '';
 }
