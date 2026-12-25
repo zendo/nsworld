@@ -53,11 +53,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "lastModified": 1798133650,
+        "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -90,11 +90,11 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1798037069,
-        "narHash": "sha256-fdU1dM8AOoT7IBNjgvTRaNcMOkPBNZaXZbRw+Zlcpzs=",
+        "lastModified": 1798123251,
+        "narHash": "sha256-7dngoe8PBWj8Nln5ovk0G+7elNFkZxf5l78jwxC13QE=",
         "owner": "fzakaria",
         "repo": "omniflake",
-        "rev": "552e93a98206c3dc3b0f997da1eb0234e93949bd",
+        "rev": "2297cb2b7b8dd56606fe811d6838fe168332da9b",
         "type": "github"
       },
       "original": {
