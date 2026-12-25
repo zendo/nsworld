@@ -22,17 +22,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kuana";
-  version = "0.3.2";
+  version = "0.4.3";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "berkayakin";
     repo = "kuana-editor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xK3UCacxAyL8g0okS8sfdtw+VC+tSO1fmpvgo6zzv+A=";
+    hash = "sha256-K0MTWu88wnZt8rkV/HuDkE3DTKGipYFjtetznXMcWUE=";
   };
 
-  cargoHash = "sha256-v8hNJaa1nw2S2mOIxmw8DHMUDRNZGlyrZqInYWB8mss=";
+  cargoHash = "sha256-BJ3k9f6682M7Evuq82yMi3xlbcLDkLwQdaepVFTNUGM=";
 
   # The editor, plus the headless server it copies to machines it reaches over SSH.
   cargoBuildFlags = [
