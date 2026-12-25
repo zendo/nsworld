@@ -64,13 +64,22 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     ln -s ${lib.getExe' ffmpeg-headless "ffprobe"} $tools/ffprobe
     ln -s ${lib.getExe' qpdf "qpdf"} $tools/qpdf
 
-    # The CLI and its workers only need libgcc; the GUI needs the rest.
+    # The CLI and its workers only need libgcc; the GUI needs the rest. The CLI
+    # starts lighter-app from beside its own binary, so that path must be wrapped
+    # too or the app launches without the library path.
+    #
+    # winit's Wayland backend has no drag-and-drop drops, so on a session with
+    # XWayland use X11 where winit implements XDND; stay on Wayland without X11.
+    mv $out/lib/lighter/lighter-app $out/lib/lighter/lighter-app-bin
     makeWrapper $out/lib/lighter/lighter $out/bin/lighter \
       --set-default LIGHTER_TOOLS_DIR $tools
 
-    makeWrapper $out/lib/lighter/lighter-app $out/bin/lighter-app \
-      --set-default LIGHTER_TOOLS_DIR $tools \
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath guiLibraries}
+    for app in $out/bin/lighter-app $out/lib/lighter/lighter-app; do
+      makeWrapper $out/lib/lighter/lighter-app-bin $app \
+        --set-default LIGHTER_TOOLS_DIR $tools \
+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath guiLibraries} \
+        --run 'if [ -n "$DISPLAY" ]; then unset WAYLAND_DISPLAY WAYLAND_SOCKET; fi'
+    done
 
     # Nautilus loads extensions-4 on GNOME 43 and later, extensions-3.0 before
     # that; both point at the one copy the .deb carries in lib/lighter.
