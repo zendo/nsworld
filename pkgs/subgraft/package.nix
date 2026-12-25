@@ -13,22 +13,22 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "subgraft";
-  version = "unstable-2026-12-13";
+  version = "0-unstable-2026-12-18";
   __structuredAttrs = true;
 
   # Upstream publishes no tags, so pin a commit.
   src = fetchFromGitHub {
     owner = "Fallensakura715";
     repo = "Sub-Graft";
-    rev = "902cbc9a685c09ab80d4ea70fb34d5b42d3ac95b";
-    hash = "sha256-qZ8y+rj5jEWudEUGuAP0w5l0zVN+R00fycClsPo0cpI=";
+    rev = "b17a94a888f520b653f67ced5f7c4b436aeea8a5";
+    hash = "sha256-eZR4T7GqnsYd+0zJ8bbbSbxWYcK25jcLdzZoqqEO3E4=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_11;
     fetcherVersion = 5;
-    hash = "sha256-Vb0Ll81z6c9qSkXvWIPNhqTwSeoxSgnJfmK7CMT8qsw=";
+    hash = "sha256-yCwz2tLTvgLJs8wn2II6VJBqWEH5siorHfkbzk7EMak=";
   };
 
   nativeBuildInputs = [
