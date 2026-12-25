@@ -11,7 +11,7 @@
 
       environment.systemPackages = with pkgs; [
         regenschirm
-        kiwi-weather
+        # kiwi-weather
         # nsh
         geetree
         piclite
@@ -27,17 +27,14 @@
         rox
         # sonora
         # neiro
-        # yesplaymusic
-        # pigma
         milkfrog-music
         # zen-notes
-        mareader
+        # mareader
         # breeze
         # venerax
-        # ghost-downloader
         # pixora-icons
-        # (helium.override { withWidevine = true; })
         krss
+        # (helium.override { withWidevine = true; })
 
         # [ wrapper ]
         wrapper-emacs
@@ -83,7 +80,7 @@
         # [ Image Manipulation ]
         # shutter
         # pinta
-        contrast
+        # contrast
         # gradia # huge size
         satty # annotation
 
@@ -136,7 +133,7 @@
         inxi
         lm_sensors
         lshw
-        kmon # kernel modules
+        # kmon # kernel modules
         hwinfo
         # multiverse.versions.hwinfo."22.0"
         cpufetch

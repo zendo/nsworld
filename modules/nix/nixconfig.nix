@@ -24,6 +24,7 @@
           use-cgroups = true;
           # max-jobs = 8; # limit the number of parallel jobs
           flake-registry = ""; # disable global registry
+          keep-going = true; # continue building derivations if one failed
 
           # for direnv GC roots
           # keep-outputs = true;
