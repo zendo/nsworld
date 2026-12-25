@@ -40,6 +40,7 @@
 
       # http://127.0.0.1:30141
       systemd.user.services.pi-web = {
+        # enable = false;
         description = "Pi Web UI for the pi coding agent";
         wantedBy = [ "default.target" ];
         # The user manager has no system profile in PATH; pi's bash tool runs
@@ -55,25 +56,6 @@
         };
         serviceConfig = {
           ExecStart = "${pkgs.pi-web}/bin/pi-web --no-open -p 30141";
-          Restart = "on-failure";
-          RestartSec = 2;
-        };
-      };
-
-      systemd.user.services.pi-ui = {
-        enable = false;
-        description = "pi-ui";
-        wantedBy = [ "default.target" ];
-        # Systemd user services get a minimal PATH (coreutils, grep, ...) with no
-        # shell and no system profile. pi spawns every bash tool command as a
-        # child of this service, so without the profile it cannot resolve
-        # `bash`/`sh` and the tool fails with "Executable not found in $PATH".
-        path = [
-          "/run/current-system/sw"
-          pkgs.bash
-        ];
-        serviceConfig = {
-          ExecStart = "${pkgs.pi-ui}/bin/pi-ui";
           Restart = "on-failure";
           RestartSec = 2;
         };
