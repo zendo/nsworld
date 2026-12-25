@@ -119,12 +119,12 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "ardia";
-  version = "0.2.50";
+  version = "0.2.53";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/ardia-browser/ardia/releases/download/v${finalAttrs.version}/Ardia-${finalAttrs.version}-linux-x64.tar.xz";
-    hash = "sha256-5EJE0V28sL66nktWx2EpZMersTHIv8hc2+YkJQui8oM=";
+    hash = "sha256-1944bdIwe3tQ7J9yBwx21yuGcF1dnwBlFDqJ8e+y69k=";
   };
 
   nativeBuildInputs = [
@@ -157,12 +157,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     rm -f $out/lib/ardia/libvulkan.so.1
     ln -s ${lib.getLib vulkan-loader}/lib/libvulkan.so.1 $out/lib/ardia/libvulkan.so.1
 
-    for elf in $out/lib/ardia/chrome \
+    # The browser binary is `ardia`; upstream ships `chrome` as a shim script.
+    for elf in $out/lib/ardia/ardia \
       $out/lib/ardia/chrome-sandbox \
       $out/lib/ardia/chrome_crashpad_handler \
+      $out/lib/ardia/libardia_app.so \
       $out/lib/ardia/libEGL.so \
       $out/lib/ardia/libGLESv2.so \
-      $out/lib/ardia/libvk_swiftshader.so; do
+      $out/lib/ardia/libvk_swiftshader.so \
+      $out/lib/ardia/libwayland-client.so.0; do
       patchelf --set-rpath ${rpath} $elf
       # chrome-sandbox is static and has no interpreter to point at.
       if patchelf --print-interpreter $elf >/dev/null 2>&1; then
@@ -183,8 +186,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     makeWrapper $out/lib/ardia/ardia-launch $out/bin/ardia \
       --prefix LD_LIBRARY_PATH : "${rpath}" \
       --prefix PATH : "${binpath}" \
-      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addDriverRunpath.driverLink}/share" \
-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto}}"
+      --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH:${addDriverRunpath.driverLink}/share"
 
     install -Dm644 ardia/share/icons/hicolor/256x256/apps/ardia.png \
       $out/share/icons/hicolor/256x256/apps/ardia.png
