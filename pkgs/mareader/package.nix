@@ -44,7 +44,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mareader";
-  version = "0.0.8";
+  version = "0.0.9";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -52,10 +52,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "codewiththiha";
     repo = "mareader";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MR/Vl4VrujTXhOdm5VrIzxOCoHZqULuJ2C6RQ8d7CJg=";
+    hash = "sha256-gjUJLuRGUYdOHqoqhjoB8OJ7p0F7tcjgvUmOFhH8dfY=";
   };
 
-  cargoHash = "sha256-D4MfPWUelCBigrylrHsCbphlT2lJGq24HcpQ7HORxFw=";
+  cargoHash = "sha256-AsQA+KUpXXO4i18u4/HbPDuJ9EQFDCDbbWTpbXc5vIw=";
 
   cargoBuildFlags = [
     "-p"
