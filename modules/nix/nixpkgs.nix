@@ -23,6 +23,7 @@
               "memtest86-efi"
               "geetree"
               "bowel"
+              "lody"
               # ------
               "vivaldi"
               "chromium"
