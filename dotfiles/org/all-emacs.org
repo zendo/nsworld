@@ -2359,7 +2359,9 @@ https://www.jamescherti.com/buffer-guardian-el-automatically-save-emacs-buffers/
   (setq completion-styles '(orderless basic))
   (setq completion-category-overrides '((file (styles partial-completion))))
   ;; Emacs 31: partial-completion behaves like substring
-  (setq completion-pcm-leading-wildcard t))
+  (setq completion-pcm-leading-wildcard t)
+  ;; `project-find-file' 把此变量拷给 `completion-ignore-case'，Linux 默认 nil 即区分大小写
+  (setq read-file-name-completion-ignore-case t))
 
 ;; Marginalia allows Embark to offer you preconfigured actions in more contexts.
 ;; In addition to that, Marginalia also enhances Vertico by adding rich
