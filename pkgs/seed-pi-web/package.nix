@@ -1,11 +1,10 @@
 {
   lib,
   buildNpmPackage,
-  fetchFromGitHub,
+  fetchurl,
   fetchNpmDeps,
-  makeWrapper,
+  jq,
   nodejs,
-  python3,
   pi-coding-agent,
 }:
 
@@ -14,42 +13,39 @@ buildNpmPackage (finalAttrs: {
   version = "1.1.3";
   __structuredAttrs = true;
 
-  src = fetchFromGitHub {
-    owner = "rango886";
-    repo = "seed-pi-web";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-vkOn9kjiHEFjgnHWoEeydJnMVkkX9NvfIUzSdIrq7v4=";
+  lockfile = fetchurl {
+    url = "https://raw.githubusercontent.com/rango886/seed-pi-web/v${finalAttrs.version}/package-lock.json";
+    hash = "sha256-zQr2FY4MmxCE0hmgUwfyctKXXAdNg3ocOFIdaaM/9Q0=";
   };
+
+  src = fetchurl {
+    url = "https://registry.npmjs.org/seed-pi-web/-/seed-pi-web-${finalAttrs.version}.tgz";
+    hash = "sha256-9aktXHCocrZobJqA5DHvCnOytOvzROmGg7rWSS4uNCY=";
+  };
+
+  # The npm tarball ships the prebuilt dist but no lockfile.
+  postPatch = ''
+    cp ${finalAttrs.lockfile} package-lock.json
+    # devDependencies only build the prebuilt dist; keep them out of npmDeps.
+    ${jq}/bin/jq 'del(.devDependencies)' package.json > p.tmp && mv p.tmp package.json
+    ${jq}/bin/jq 'del(.packages[""].devDependencies) | .packages |= with_entries(select(.value.dev != true))' package-lock.json > l.tmp && mv l.tmp package-lock.json
+  '';
 
   npmDeps = fetchNpmDeps {
-    inherit (finalAttrs) src;
-    hash = "sha256-zNSnHpPVodttUaPyujwXTuasS+OQtbN4eKcLRLAolZk=";
+    inherit (finalAttrs) src postPatch;
+    hash = "sha256-/Y81ZiclxP4p1fgJpNnQXrgG+ZJLgQlaNWQoiZtsWuw=";
   };
-
-  nativeBuildInputs = [
-    makeWrapper
-    python3
-  ];
+  dontNpmBuild = true;
+  makeWrapperArgs = [ "--prefix" "PATH" ":" (lib.makeBinPath [ nodejs pi-coding-agent ]) ];
 
   postInstall = ''
     nm="$out/lib/node_modules/seed-pi-web/node_modules"
-
-    # Prebuilt node-pty binaries for other platforms and ag-psd's V8 bytecode
-    # cache are dead weight in the store.
-    rm -rf "$nm/node-pty/prebuilds" "$nm/ag-psd/.v8-cache"
-    find "$nm" -type f \( -name '*.map' -o -name '*.d.ts' \) -delete
-    find "$nm" -type d -empty -delete
-
-    # nixpkgs' pi-coding-agent installs the SDK as lib/node_modules/pi-monorepo
-    # instead of node_modules/@earendil-works/pi-coding-agent, so expose it at
-    # the package name seed-pi-web resolves through NODE_PATH.
-    mkdir -p $out/share/pi-sdk/node_modules/@earendil-works
-    ln -s ${pi-coding-agent}/lib/node_modules/pi-monorepo \
-      $out/share/pi-sdk/node_modules/@earendil-works/pi-coding-agent
-
-    wrapProgram $out/bin/seed-pi-web \
-      --prefix PATH : ${lib.makeBinPath [ nodejs pi-coding-agent ]} \
-      --prefix NODE_PATH : $out/share/pi-sdk/node_modules
+    rm -rf "$nm"/node-pty/{prebuilds,deps,third_party,src,scripts,binding.gyp,typings,node-addon-api,build/{config.gypi,Makefile,*.mk,binding.Makefile}} \
+      "$nm"/{node-addon-api,ag-psd/.v8-cache}
+    find "$nm" -type f \( -name '*.map' -o -name '*.d.ts' -o -name '*.ts' -o -name '*.md' \) ! -name 'LICENSE*' -delete
+    # nixpkgs installs the pi SDK as pi-monorepo; expose it under its package name.
+    mkdir -p "$nm/@earendil-works"
+    ln -s ${pi-coding-agent}/lib/node_modules/pi-monorepo "$nm/@earendil-works/pi-coding-agent"
   '';
 
   meta = {
@@ -57,6 +53,7 @@ buildNpmPackage (finalAttrs: {
     homepage = "https://github.com/rango886/seed-pi-web";
     license = lib.licenses.isc;
     platforms = lib.platforms.unix;
+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
     mainProgram = "seed-pi-web";
   };
 })
