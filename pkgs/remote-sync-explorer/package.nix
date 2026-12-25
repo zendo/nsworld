@@ -1,10 +1,9 @@
 {
   lib,
-  stdenv,
   rustPlatform,
   buildGoModule,
   fetchFromGitHub,
-  makeWrapper,
+  makeBinaryWrapper,
   openssh,
   rsync,
   nix-update-script,
@@ -37,8 +36,8 @@ let
 
     buildPhase = ''
       runHook preBuild
-      go build -buildmode=c-archive -trimpath \
-        -ldflags='-X github.com/rclone/rclone/fs.VersionSuffix=' \
+      go build -buildmode=c-archive -trimpath -p "$NIX_BUILD_CORES" \
+        -ldflags='-buildid= -X github.com/rclone/rclone/fs.VersionSuffix=' \
         -o librclone.a .
       runHook postBuild
     '';
@@ -49,7 +48,8 @@ let
       runHook postInstall
     '';
 
-    # Upstream tests are covered by the rse package's check phase.
+    # Upstream's Go tests need a shell and its own fake ssh, and the Rust
+    # integration tests need sshd and real remotes; neither runs in the sandbox.
     doCheck = false;
   };
 in
@@ -69,7 +69,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env.RSE_LIBRCLONE_DIR = librclone;
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [ makeBinaryWrapper ];
 
   # The integration tests need a running sshd and real remotes.
   doCheck = false;
@@ -86,7 +86,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --prefix PATH : ${lib.makeBinPath [ openssh rsync ]}
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    # nix-update looks at goModules to refresh librclone's vendorHash.
+    goModules = librclone.goModules;
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Dual-pane terminal file manager that transfers with rsync and rclone";
