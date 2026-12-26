@@ -29,7 +29,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "spotish";
-  version = "0.1.7";
+  version = "0.1.10";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -37,7 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   # builds the app's Cargo workspace as it goes.
   src = fetchurl {
     url = "https://github.com/huacnlee/spotish/releases/download/v${finalAttrs.version}/spotish-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-2L/PeOhJ2iFbTyTmw1iNnzmBEY91oZM90M1+ijscaFY=";
+    hash = "sha256-8IzFS5tTvgtFiy0TISFxmkZX+9jn5PE9K/hoskoGupI=";
   };
 
   nativeBuildInputs = [
