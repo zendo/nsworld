@@ -19,8 +19,8 @@
     # guesthouse.url = "github:ruxnlabs/guesthouse";
     # guesthouse.inputs.nixpkgs.follows = "nixpkgs";
 
-    hyperbox.url = "github:daedlock/hyperbox";
-    hyperbox.inputs.nixpkgs.follows = "nixpkgs";
+    # hyperbox.url = "github:daedlock/hyperbox";
+    # hyperbox.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   nixConfig = {

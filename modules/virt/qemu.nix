@@ -31,6 +31,7 @@
       };
 
       environment.systemPackages = with pkgs; [
+        vm-curator
         # gnome-boxes
         # quickemu
         # virt-viewer # 远程查看程序
