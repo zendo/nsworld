@@ -5,7 +5,6 @@
       environment.systemPackages = with pkgs; [
         nodejs
         # cc-switch
-        cc-switch-bin
 
         pi-coding-agent
         # omp
