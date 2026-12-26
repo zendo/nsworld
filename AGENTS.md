@@ -1,15 +1,18 @@
 ## What This Is
 
-One flake at the root. `modules/` is imported wholesale by `import-tree`, so every `modules/**/*.nix` is a flake-parts module — new files need no registration anywhere.
+One flake at the root. `import-tree` pulls in `modules/` wholesale: drop a `.nix` file anywhere under it and it becomes a flake-parts module, no registration needed.
 
-- **Machines** — `modules/hosts/<name>/configuration.nix` sets `flake.nixosConfigurations.<name>` (`svp`, `yoga`, `rmt`, `livecd`, `wsl`, `vms`). Rebuild with `just os switch`; it picks the host from the hostname.
-- **Packages** — one dir per package in `pkgs/<name>/` holding a `package.nix`. `modules/flake/packages.nix` collects the whole dir with `packagesFromDirectoryRecursive`, so a new package shows up as `flake.packages.<system>.<name>`.
-- **Overlays** — `modules/flake/overlays.nix`: `additions` exports that same `pkgs/` dir, so packages are also in every `nixosConfigurations.*.pkgs`; input overlays are `bun2nix`, `llm-agents`, `deploy-rs` (lib only) and `multiverse`; `modifications` holds overrides (rclone-browser patch, `pythonPackagesExtensions`, `gnomeExtensions`, `qt6Packages`).
-- **Entry points** — `flake.legacyPackages.<system>` is that same pkgs instance (`nix eval .#python3Packages.foo`),`flake.lib` is nixpkgs lib plus `lib.custom`.
+- **Machines** — `modules/hosts/<name>/configuration.nix` sets `flake.nixosConfigurations.<name>`. Rebuild with `just os switch`; it picks the host from the hostname.
+- **Overlays** — `modules/flake/overlays.nix`: `additions` is the `pkgs/` dir above, plus input overlays and `modifications` for patching upstream packages. `deploy-rs` borrows only its lib and keeps the nixpkgs package, to avoid an extra build.
+- **Packages** — one dir per package in `pkgs/<name>/package.nix`. `modules/flake/packages.nix` collects the whole dir with `packagesFromDirectoryRecursive` and the `additions` overlay exports the same dir, so a new package shows up as `flake.packages.<system>.<name>` and in every `nixosConfigurations.*.pkgs`.
+- **Entry points** — `flake.legacyPackages.<system>` is that same pkgs instance (`nix eval .#python3Packages.foo`); `flake.lib` is nixpkgs lib plus `lib.custom`.
 
 ## Working rules
 
 - Don't run `nix flake show`, and never `nixos-rebuild switch/test` without being asked.
+- Validate cheaply before asking for a build: `nix eval --raw .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath` runs the whole module graph and every assert without building; `nix-instantiate --parse <file>.nix` checks one file's syntax.
+- Change `flake.lock` only per input (`nix flake update <input>`); never hand-edit it or update all inputs at once.
+- Run `nix fmt` before committing; only commit or push when asked.
 - No home-manager: never ask whether to add something to home-manager. Always write plain NixOS modules.
 - Keep it minimal: no dependencies nobody needs, no duplicated config. Reuse what the repo, nixpkgs or upstream already provides instead of re-declaring or re-implementing it.
 - Expensive builds (Rust, Chromium-sized C++, full-system rebuilds): settle the whole change and estimate the time first, then ask before building; never change-then-build in a loop. Anything that may run past ~20 minutes goes in the background with a log — check its progress and report back instead of waiting silently.
@@ -38,16 +41,9 @@ Code comments are not a changelog: explain why the code exists, not what was edi
 
 ## Selfhosted services
 
-One file per service in `modules/selfhosted/<name>.nix`; import-tree picks it up automatically.
+One file per service in `modules/selfhosted/<name>.nix`; `import-tree` picks it up automatically. Every module is imported on every machine, so nothing may be enabled unconditionally.
 
-- 模块里不启用任何东西：全部包进 `config = lib.mkIf config.services.<name>.enable { ... };`
-  这个模块也会被不跑该服务的机器导入，注意别漏配置。
-- 端口加在 `modules/myvars.nix`（`4CXX` 规则，序号顺延不复用），服务绑 `127.0.0.1:<port>`，
-  在 `caddy.nix` 加 `reverse_proxy`，不开防火墙。上游没有监听地址的在注释里写明它固定 `0.0.0.0`。
-- 先读上游模块：会删 UI 状态的选项（syncthing `overrideDevices/Folders`）、反代 Host 校验
-  （`insecureSkipHostcheck`）、回调地址（`NEXTAUTH_URL`）、只在全新 state 目录跑的一次性
-  初始化（influxdb2 `provision.initialSetup`，旧的未初始化库要 wipe）。`dataDir` 只是状态
-  目录，不是同步路径白名单。
-
-验证：未 `git add` 的文件用 `builtins.getFlake "path:/home/${id -un}/nsworld"` 评估（`.#` 读 git
-快照会忽略它），用 `extendModules` + `mkForce false` 确认禁用时不漏配置；远程部署前先 `git add`。
+- **Enable gating** — wrap all config in `config = lib.mkIf config.services.<name>.enable { ... };` so hosts that don't run the service get no config leaked into them.
+- **Ports** — add the port to `modules/myvars.nix` (`4CXX` scheme: continue the sequence, never reuse a number). Services bind `127.0.0.1:<port>` and get a `reverse_proxy` in `caddy.nix`; no firewall openings. If upstream can't be told its listen address, note in a comment that it is fixed to `0.0.0.0`.
+- **Read the upstream module first** — watch for options that wipe UI state (syncthing `overrideDevices/Folders`), reverse-proxy Host checks (`insecureSkipHostcheck`), callback URLs (`NEXTAUTH_URL`), and one-shot init that only runs on a fresh state dir (influxdb2 `provision.initialSetup`; an old uninitialized DB has to be wiped). `dataDir` is only the state directory, not a sync-path allowlist.
+- **Verification** — evaluate files not yet `git add`ed with `builtins.getFlake "path:/home/${id -un}/nsworld"` (`.#` reads the git snapshot and ignores them); use `extendModules` + `mkForce false` to confirm nothing leaks when the service is disabled; `git add` before deploying remotely.
