@@ -3,9 +3,9 @@
 One flake at the root. `modules/` is imported wholesale by `import-tree`, so every `modules/**/*.nix` is a flake-parts module — new files need no registration anywhere.
 
 - **Machines** — `modules/hosts/<name>/configuration.nix` sets `flake.nixosConfigurations.<name>` (`svp`, `yoga`, `rmt`, `livecd`, `wsl`, `vms`). Rebuild with `just os switch`; it picks the host from the hostname.
-- **Packages** — one dir per package in `pkgs/<name>/` holding a `package.nix` (plus per-package helpers or `update.sh` when the package needs them). `modules/flake/packages.nix` collects the whole dir with `packagesFromDirectoryRecursive`, so a new package shows up as `flake.packages.<system>.<name>` and needs no edit there.
-- **Overlays** — `modules/flake/overlays.nix`: `additions` exports that same `pkgs/` dir, so packages are also in every `nixosConfigurations.*.pkgs`; input overlays are `bun2nix`, `llm-agents`, deploy-rs (lib only) and `multiverse`; `modifications` holds overrides (rclone-browser patch, `pythonPackagesExtensions`, `gnomeExtensions`, `qt6Packages`).
-- **Entry points** — `flake.legacyPackages.<system>` is that same pkgs instance (`nix eval .#python3Packages.foo`), `flake.packages.default` is `fhs-run`, `flake.lib` is nixpkgs lib plus `lib.custom` (`recursiveMergeAttrs`, `rootPath`, `scanPaths`).
+- **Packages** — one dir per package in `pkgs/<name>/` holding a `package.nix`. `modules/flake/packages.nix` collects the whole dir with `packagesFromDirectoryRecursive`, so a new package shows up as `flake.packages.<system>.<name>`.
+- **Overlays** — `modules/flake/overlays.nix`: `additions` exports that same `pkgs/` dir, so packages are also in every `nixosConfigurations.*.pkgs`; input overlays are `bun2nix`, `llm-agents`, `deploy-rs` (lib only) and `multiverse`; `modifications` holds overrides (rclone-browser patch, `pythonPackagesExtensions`, `gnomeExtensions`, `qt6Packages`).
+- **Entry points** — `flake.legacyPackages.<system>` is that same pkgs instance (`nix eval .#python3Packages.foo`),`flake.lib` is nixpkgs lib plus `lib.custom`.
 
 ## Working rules
 
