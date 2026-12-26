@@ -18,6 +18,15 @@
       enableFishIntegration = true;
     };
 
+    # env | rg POSH
+    programs.oh-my-posh = {
+      # enable = true;
+      useTheme = "pure";
+      enableBashIntegration = true;
+      enableZshIntegration = false;
+      enableFishIntegration = false;
+    };
+
     # env | rg STARSHIP
     programs.starship = {
       enable = true;
