@@ -39,12 +39,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "nimbra";
-  version = "0.1.82";
+  version = "0.1.87";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/nimbra-mail/desktop/releases/download/v${finalAttrs.version}/nimbra_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-oJGMzBeVxDHGoGmKmNmx4v1vrCki0+Y8osjMyErnTqU=";
+    hash = "sha256-qQuzPyO+Qdk4Meo7mhElyTIX+P1D5rf13flC7djuHVA=";
   };
 
   nativeBuildInputs = [
