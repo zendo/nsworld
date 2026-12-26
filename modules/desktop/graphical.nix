@@ -6,6 +6,19 @@
       lib,
       ...
     }:
+    let
+      # tesseract looks for its data in one directory, named by TESSDATA_PREFIX,
+      # and the tesseract Spectacle links has none at all (its OCR otherwise
+      # complains on every start and reads nothing). Gathering the languages here
+      # avoids building a second tesseract with them compiled in.
+      tessdata = pkgs.runCommand "tessdata-eng-chi-jpn" { } ''
+        mkdir -p $out
+        ln -s ${pkgs.tesseract.languages.eng} $out/eng.traineddata
+        ln -s ${pkgs.tesseract.languages.chi_sim} $out/chi_sim.traineddata
+        # ln -s ${pkgs.tesseract.languages.chi_tra} $out/chi_tra.traineddata
+        ln -s ${pkgs.tesseract.languages.jpn} $out/jpn.traineddata
+      '';
+    in
     {
       # =====================================================
       # Locale
@@ -33,6 +46,10 @@
       environment.extraInit = ''
         export XDG_DATA_DIRS="$XDG_DATA_DIRS:${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
       '';
+
+      # environment.sessionVariables = {
+      #   TESSDATA_PREFIX = tessdata;
+      # };
 
       # Make `xdg-open` works in FHS sandbox
       xdg.portal.xdgOpenUsePortal = true;
