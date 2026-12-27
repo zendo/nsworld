@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "furl";
-  version = "1.5.0";
+  version = "1.5.5";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "rockenrooster";
     repo = "Furl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qayC+nmImTl718FM7U8CBzGbZSmGHMV/dBZvefFnZro=";
+    hash = "sha256-U2bjAbkhLAEKONq/jvCgN0nNh7qSzY/BaO6jZlI1Y04=";
   };
 
-  cargoHash = "sha256-9QhpOfELEyf2kp+fPEfzbgMcNy1nWZIU3bH2gQe7AAg=";
+  cargoHash = "sha256-WuhBBbPT2zmwBPFWJFw5WL6uqRgZkrIXZT2DORNrtyg=";
 
   nativeBuildInputs = [ makeWrapper ];
 
