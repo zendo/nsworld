@@ -47,7 +47,7 @@
           noto-fonts-cjk-serif
           # 用「有 hint」版本，配合下面的 hinting = slight；
           # 原 -unhinted 无 hint 指令，开启 hinting 也无效果，小字号会发虚
-          maple-mono.NL-NF-CN
+          maple-mono.NL-NF-CN # 320MB
           # https://zhuanlan.zhihu.com/p/627059922
           # sarasa-gothic
           # lxgw-wenkai
