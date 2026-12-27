@@ -21,7 +21,6 @@
         winc
         # spor
         # zfiletimemachine
-        remote-sync-explorer
         ratclone
         rwx
         rox
