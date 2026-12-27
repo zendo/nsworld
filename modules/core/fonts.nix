@@ -22,6 +22,7 @@
           hack-font # 1.21 MiB
           source-code-pro # 1.60 MiB
           commit-mono # 2.53 MiB
+          # martian-mono # 3.48 MiB
           jetbrains-mono # 10.2 MiB
           # recursive # 57.5 MiB
           # cascadia-code # 165 MiB
@@ -30,8 +31,10 @@
           # comic-relief
           # alegreya # for comfortable reading
           lexend # 8.59 MiB improve reading fluency
+
+          nordwand-mono # 5.67 MiB
+          # vibes-mono # 15.8 MiB
           # goeist-font # 19.1 MiB rounded
-          # nordwand-mono
         ];
       }
 
