@@ -25,6 +25,7 @@
         ratclone
         rwx
         rox
+        furl
         # sonora
         # neiro
         milkfrog-music
