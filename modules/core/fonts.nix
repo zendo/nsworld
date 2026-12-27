@@ -12,7 +12,7 @@
           # [ Essential ]
           adwaita-fonts
           noto-fonts-color-emoji
-          nerd-fonts.symbols-only
+          nerd-fonts.symbols-only # 4.83 MiB
 
           # [ Programming ]
           fira-code # 280 KiB
@@ -28,10 +28,11 @@
           # cascadia-code # 165 MiB
 
           # [ MISC ]
-          # comic-relief
-          # alegreya # for comfortable reading
-          lexend # 8.59 MiB improve reading fluency
+          comic-relief # 151 KiB
+          # alegreya # 13.5 MiB for comfortable reading
+          # lexend # 8.59 MiB improve reading fluency
 
+          paper-mono # 1.79 MiB
           nordwand-mono # 5.67 MiB
           # vibes-mono # 15.8 MiB
           # goeist-font # 19.1 MiB rounded
