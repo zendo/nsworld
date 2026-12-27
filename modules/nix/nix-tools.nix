@@ -3,19 +3,15 @@
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
-        # alejandra
-        # nixfmt
         nixfmt-rs
         # lorri
         # cachix
-        # comma # ,
         # nix-tree
         nurl
         # nix-prefetch
         # nix-template
         dix # diff
         rom
-        # nix-output-monitor
         nix-auth
         # hydra-check
 
