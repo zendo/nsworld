@@ -15,22 +15,22 @@
           nerd-fonts.symbols-only
 
           # [ Programming ]
-          maple-mono.variable
-          jetbrains-mono
-          source-code-pro
-          hack-font
-          fira-code
-          mononoki
-          # ibm-plex
-          # geist-font
-          # recursive
-          # cascadia-code # Microsoft
+          fira-code # 280 KiB
+          ibm-plex.mono-variable # 425 KiB
+          mononoki # 797 KiB
+          maple-mono.variable # 881 KiB
+          hack-font # 1.21 MiB
+          source-code-pro # 1.60 MiB
+          commit-mono # 2.53 MiB
+          jetbrains-mono # 10.2 MiB
+          # recursive # 57.5 MiB
+          # cascadia-code # 165 MiB
 
           # [ MISC ]
           # comic-relief
           # alegreya # for comfortable reading
-          lexend # improve reading fluency
-          # goeist-font
+          lexend # 8.59 MiB improve reading fluency
+          # goeist-font # 19.1 MiB rounded
           # nordwand-mono
         ];
       }
