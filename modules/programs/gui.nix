@@ -31,7 +31,7 @@
         milkfrog-music
         # zen-notes
         # mareader
-        # breeze
+        breeze
         # venerax
         # pixora-icons
         krss
