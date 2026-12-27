@@ -1,6 +1,6 @@
 {
   # https://github.com/AndreGeng/FelixDict
-  flake.modules.nixos.services =
+  flake.modules.nixos.mods =
     {
       lib,
       pkgs,

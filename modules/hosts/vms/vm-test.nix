@@ -16,7 +16,7 @@ in
 
         myvars
         # secrets
-        programs
+        mods
         services
         selfhosted
 

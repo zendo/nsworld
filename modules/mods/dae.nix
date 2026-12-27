@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.services =
+  flake.modules.nixos.mods =
     {
       lib,
       config,

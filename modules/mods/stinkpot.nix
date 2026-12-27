@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.programs =
+  flake.modules.nixos.mods =
     {
       lib,
       pkgs,
