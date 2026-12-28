@@ -17,7 +17,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "winc";
-  version = "0.3.1030";
+  version = "0.4.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -25,10 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "DEEIX-AI";
     repo = "Winc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-o79kwvV1AQsC6d3EvWu2+h1Jjhi8KT5YXFRiXqZlLOk=";
+    hash = "sha256-g7kQSxwxo2/lwhtwMPrcPN6Uii1RFtTN8nsxevZcaEQ=";
   };
 
-  cargoHash = "sha256-ih4XxP1MWDukAUbzbE5Dgxx9OZpGiPt0p4UN7pUA7go=";
+  cargoHash = "sha256-Eal0iMIriIaRwnosZFB9OmPf2dy3eSiCvDaMnOD8grU=";
 
   # The editor and the terminal helper it launches beside itself. The server is
   # built for this host only: it is uploaded to a remote host and needs a
