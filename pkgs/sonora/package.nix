@@ -19,12 +19,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sonora";
-  version = "0.55.1";
+  version = "0.55.2";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/sonorahq/sonora/releases/download/v${finalAttrs.version}/sonora-v${finalAttrs.version}-x86_64.flatpak";
-    hash = "sha256-SXK+L37ekyPZxTKCCpu+TjszhzaiZIWwa/hdCpKqLnA=";
+    hash = "sha256-V8D5uzOluK/bfbfa3un2UdYj7S1TjegaEAIrySyPoI0=";
   };
 
   nativeBuildInputs = [
