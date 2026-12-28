@@ -44,14 +44,14 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "motty";
-  version = "0.5.13";
+  version = "0.5.14";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "t8y2";
     repo = "motty";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-py6L8Me+aQSZGcbgdkDzODUFU09ICpTMNFVptGKm8cY=";
+    hash = "sha256-9h05b9eNdZnMWecRU5tOM+7Uu4/8NQrZ+7YOENSEWpg=";
   };
 
   vendorHash = "sha256-JCLn+uBvTxyZBNbYzzdwh86zsKrIhgvPloyuewpXTp8=";
