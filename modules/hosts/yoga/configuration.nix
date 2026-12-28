@@ -124,9 +124,6 @@ in
         # inputs.nixpkgs-pr.legacyPackages.${stdenv.hostPlatform.system}.apps
       ];
 
-      # nix.package = pkgs.lixPackageSets.stable.lix;
-      # nix.package = inputs.determinate.packages.${pkgs.stdenv.hostPlatform.system}.default;
-
       # Fix on this machine
       # programs.dconf.profiles.user.databases = [
       #   {
