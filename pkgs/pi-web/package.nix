@@ -11,7 +11,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "pi-web";
-  version = "0.26.0";
+  version = "0.26.1";
   __structuredAttrs = true;
 
   # Upstream source: provides the lockfile (the npm tarball has none) and the
@@ -20,12 +20,12 @@ buildNpmPackage (finalAttrs: {
     owner = "agegr";
     repo = "pi-web";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jFDFH/L5jVzPKIdaDxbOvXQV5Ga7qm1V4FI+HtIj8K0=";
+    hash = "sha256-v5gf3BRUng/NyvLyEyVtudn4YlMRM2P7SWkfqIeKUjY=";
   };
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@agegr/pi-web/-/pi-web-${finalAttrs.version}.tgz";
-    hash = "sha256-rUKoweMuMETvUpLV3NpXaQSLXsohonFmmKSvgP2KGoM=";
+    hash = "sha256-ZvIx2CLt89DPMCU2RI+mtt/+xjBBYY5AHF3LG40mABw=";
   };
 
   postPatch = ''
@@ -35,7 +35,7 @@ buildNpmPackage (finalAttrs: {
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
     inherit (finalAttrs) postPatch;
-    hash = "sha256-tFWrpdN9FUvSulp1yAFNzWSB381W0hPGTPX0/k3dUTs=";
+    hash = "sha256-sYPUCFdGzqg5i2mZxRXqUrm3j+zDvZ+oSLz8GcbyWZ4=";
   };
 
   # .next is shipped prebuilt and the devDependencies needed for the build are
