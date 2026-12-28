@@ -17,6 +17,7 @@
         ratclone
         rwx
         rox
+        fsend
         # sonora
         # neiro
         milkfrog-music

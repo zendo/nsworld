@@ -49,7 +49,8 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/polius/fsend";
     changelog = "https://github.com/polius/fsend/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    mainProgram = "fsend";
     platforms = lib.platforms.unix;
+    maintainers = with lib.maintainers; [ zendo ];
+    mainProgram = "fsend";
   };
 })
