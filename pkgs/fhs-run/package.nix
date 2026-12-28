@@ -88,7 +88,7 @@ buildFHSEnv {
       gtk4 # 30.7 MiB
       libadwaita
       # gtk-layer-shel # gtk3
-      # gtk4-layer-shell
+      gtk4-layer-shell
       graphene
       # poppler # optional: PDF rendering, only document apps
       # gtksourceview5 # optional: source editor widget, rare outside GNOME editor apps
@@ -110,6 +110,7 @@ buildFHSEnv {
       libtiff # libtiff.so.6
       libwebp # libwebp.so.7 + libwebpdemux (gdk-pixbuf, Electron)
       librsvg # 15.7 MiB; librsvg-2.so.2 (gdk-pixbuf svg loader)
+      # libpeas2
       gsettings-desktop-schemas # GTK apps abort on missing schemas
       hicolor-icon-theme
       adwaita-icon-theme
