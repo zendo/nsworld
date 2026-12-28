@@ -6,6 +6,7 @@
   makeWrapper,
   copyDesktopItems,
   makeDesktopItem,
+  alsa-lib,
   cairo,
   fontconfig,
   glib,
@@ -14,11 +15,23 @@
   pango,
   vulkan-loader,
   xcb-util-cursor,
+  xdg-utils,
+  zenity,
   nix-update-script,
 }:
 
 let
+  # Upstream replaces github.com/vivaui/viva with ../viva, so the commit is
+  # not recorded in motty's go.mod. Pin it here next to the motty version.
+  vivaSrc = fetchFromGitHub {
+    owner = "vivaui";
+    repo = "viva";
+    rev = "bdfae3fc3f449a66b7ea52e862c9fd520fec75f7";
+    hash = "sha256-IjOPIjQHmMDJFNrJwXw42l6s4+U5ecH9iW+XDWIFt3k=";
+  };
+
   runtimeLibs = [
+    alsa-lib
     cairo
     fontconfig
     glib
@@ -31,21 +44,21 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "motty";
-  version = "0.5.7";
+  version = "0.5.13";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "t8y2";
     repo = "motty";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Je7AbtsrdS23DI7/vUPkwdPPe176UvMK4qpBsAJxzy0=";
+    hash = "sha256-py6L8Me+aQSZGcbgdkDzODUFU09ICpTMNFVptGKm8cY=";
   };
 
-  vendorHash = "sha256-8+Evkm6M5k6qv8k7EhbKMQQjbgzkmuogw4w+aXuVb1Y=";
+  vendorHash = "sha256-JCLn+uBvTxyZBNbYzzdwh86zsKrIhgvPloyuewpXTp8=";
 
   subPackages = [ "cmd/motty" ];
 
-  # Viva reaches the system through purego, never cgo, as the release build does.
+  # Upstream Linux builds disable cgo and load system libraries via purego.
   env.CGO_ENABLED = 0;
 
   nativeBuildInputs = [
@@ -54,15 +67,7 @@ buildGoModule (finalAttrs: {
   ];
 
   postPatch = ''
-    # go.mod expects vivaui/viva beside the checkout; point it at the commit
-    # release v0.5.7 was built against.
-    substituteInPlace go.mod \
-      --replace-fail 'github.com/vivaui/viva v0.0.0' 'github.com/vivaui/viva v0.7.2-0.20261222154052-a6c64266bb2b' \
-      --replace-fail 'replace github.com/vivaui/viva => ../viva' ""
-    cat >> go.sum <<'EOF'
-    github.com/vivaui/viva v0.7.2-0.20261222154052-a6c64266bb2b h1:LwU+TxUwWnLqpt41ttEpIFESBnUGShuyJzhYk6F58Ic=
-    github.com/vivaui/viva v0.7.2-0.20261222154052-a6c64266bb2b/go.mod h1:e9In6+J77G7B9ow4enZ2FSOFh7U3q4cQ5iJr3Qn/Olk=
-    EOF
+    cp -r --no-preserve=mode ${vivaSrc} ../viva
   '';
 
   # The tests need network, displays and hardware; the release build does not run them.
@@ -79,6 +84,12 @@ buildGoModule (finalAttrs: {
   postFixup = ''
     makeWrapper $out/libexec/motty/motty $out/bin/motty \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibs} \
+      --suffix PATH : ${
+        lib.makeBinPath [
+          xdg-utils
+          zenity
+        ]
+      } \
       --suffix VK_ADD_DRIVER_FILES : "${addDriverRunpath.driverLink}/share/vulkan/icd.d"
   '';
 
@@ -86,7 +97,7 @@ buildGoModule (finalAttrs: {
     (makeDesktopItem {
       name = "dev.motty.app";
       desktopName = "Motty";
-      comment = "SSH client with terminal, SFTP, port forwarding and an AI assistant";
+      comment = finalAttrs.meta.description;
       exec = "motty %U";
       icon = "motty";
       terminal = false;
@@ -110,13 +121,17 @@ buildGoModule (finalAttrs: {
     })
   ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    inherit vivaSrc;
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Desktop SSH client with terminal, SFTP, port forwarding and an AI assistant";
-    homepage = "https://github.com/t8y2/motty";
+    homepage = "https://motty.page";
+    downloadPage = "https://github.com/t8y2/motty/releases";
     changelog = "https://github.com/t8y2/motty/blob/${finalAttrs.src.tag}/docs/releases/${finalAttrs.version}.md";
-    license = lib.licenses.mit;
+    license = lib.licenses.asl20;
     mainProgram = "motty";
     platforms = lib.platforms.linux;
   };
