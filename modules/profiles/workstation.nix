@@ -43,7 +43,8 @@
 
       # [ services ]
       # kanata
-      keyd
+      # keyd
+      xremap
 
       # [ profiles ]
 
