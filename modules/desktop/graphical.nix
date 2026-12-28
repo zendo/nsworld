@@ -65,12 +65,6 @@
       security.polkit.enablePkexecWrapper = true;
 
       # =====================================================
-      # Input Devices
-      # =====================================================
-      services.keyd.enable = true;
-      # services.kanata.enable = true;
-
-      # =====================================================
       # Input Method
       # =====================================================
       mods.fcitx = {

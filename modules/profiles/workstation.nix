@@ -41,6 +41,10 @@
       chrome
       firefox
 
+      # [ services ]
+      # kanata
+      keyd
+
       # [ profiles ]
 
       # [ shell ]
