@@ -17,12 +17,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "xrose";
-  version = "0.6.1";
+  version = "0.6.2";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/zuoxinyu/xrose/releases/download/v${finalAttrs.version}/Xrose-${finalAttrs.version}-linux-amd64-lite.deb";
-    hash = "sha256-WI6JAS77Wz5W2/F/U4G2nmnm6Vp+6FgK5TYU91kBHow=";
+    hash = "sha256-HFlCvEQMn5MTyHhoPYjwSdi8H3EZjJOstbHkIAOT6Ls=";
   };
 
   nativeBuildInputs = [
