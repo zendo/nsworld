@@ -24,13 +24,12 @@
         ratclone
         rwx
         rox
-        furl
         # sonora
         # neiro
         milkfrog-music
         # zen-notes
         # mareader
-        breeze
+        # breeze
         # venerax
         # pixora-icons
         krss
