@@ -201,6 +201,8 @@ buildFHSEnv {
       # libva
       # libxv
       # libvdpau
+      # libbluray
+      # ffmpeg_8
       # ffmpeg-headless
       mpv-unwrapped # optional: libmpv, heavy; only media apps
       gst_all_1.gstreamer # webkit/Electron media backend
@@ -209,6 +211,7 @@ buildFHSEnv {
       # gst_all_1.gst-plugins-ugly
       # gst_all_1.gst-plugins-bad
       # gst_all_1.gst-plugins-rs
+      # gst_all_1.gst-libav
 
       # --- SDL (games) -----------------------------------------------------
       # SDL2
