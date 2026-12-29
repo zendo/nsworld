@@ -52,7 +52,7 @@
     in
     {
       programs.bash.interactiveShellInit = ''
-        ${bashAutosuggestionsCfg}
+        ${inklingCfg}
         ${completeAliasCfg}
 
         # Functions
