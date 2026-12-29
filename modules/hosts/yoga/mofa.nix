@@ -21,13 +21,6 @@
         # gui-for-clash
       ];
 
-      # programs.flclash = {
-      #   enable = true;
-      #   tunMode = true;
-      #   user = config.myVars.user;
-      #   autoStart = true;
-      # };
-
       # programs.throne = {
       #   enable = true;
       #   tunMode.enable = true;
