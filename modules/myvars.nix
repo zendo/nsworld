@@ -52,7 +52,6 @@
           # 42xx 信息 / 订阅
           memos = 4201;
           miniflux = 4202;
-          fusion = 4204; # RSS 阅读器
           karakeep = 4205; # 书签/网页存档
           krss = 4206; # RSS 阅读器
 
