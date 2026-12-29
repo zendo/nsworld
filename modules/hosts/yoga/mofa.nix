@@ -12,6 +12,7 @@
         # (makeAutostartItem {
         #   name = "bowel";
         #   package = bowel;
+        #   prependExtraArgs = [ "--mygo-opened-at-login" ];
         # })
         mihomo
         sing-box

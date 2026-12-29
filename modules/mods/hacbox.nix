@@ -40,6 +40,7 @@
               pkgs.makeAutostartItem {
                 name = "hacbox";
                 package = cfg.package;
+                prependExtraArgs = [ "--silent" ];
               }
             ))
           ];
