@@ -10,6 +10,7 @@
   cairo,
   fontconfig,
   glib,
+  gtk3,
   libkrb5,
   libxcb,
   pango,
@@ -22,12 +23,13 @@
 
 let
   # Upstream replaces github.com/vivaui/viva with ../viva, so the commit is
-  # not recorded in motty's go.mod. Pin it here next to the motty version.
+  # not recorded in motty's go.mod. Pin it here to the VIVA_REF in upstream
+  # .github/workflows/tests.yml.
   vivaSrc = fetchFromGitHub {
     owner = "vivaui";
     repo = "viva";
-    rev = "bdfae3fc3f449a66b7ea52e862c9fd520fec75f7";
-    hash = "sha256-IjOPIjQHmMDJFNrJwXw42l6s4+U5ecH9iW+XDWIFt3k=";
+    rev = "bbfa26f8d3de6dc3fce96f461f3644c7bea0f73c";
+    hash = "sha256-Ier/rT4pZyGPEcHLI3QmADYxSi2WhDzeTvWapdwHWpg=";
   };
 
   runtimeLibs = [
@@ -35,6 +37,7 @@ let
     cairo
     fontconfig
     glib
+    gtk3
     libkrb5
     libxcb
     pango
@@ -44,17 +47,17 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "motty";
-  version = "0.5.14";
+  version = "0.5.18";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "t8y2";
     repo = "motty";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9h05b9eNdZnMWecRU5tOM+7Uu4/8NQrZ+7YOENSEWpg=";
+    hash = "sha256-1SnhULNr8QLszP/nyj9ikqGPC61mnXpsHES5KxlZJkQ=";
   };
 
-  vendorHash = "sha256-JCLn+uBvTxyZBNbYzzdwh86zsKrIhgvPloyuewpXTp8=";
+  vendorHash = "sha256-Psk0AjJVvbmCAL5HRbpNfo5kktJykUYyesOF8h3JNf0=";
 
   subPackages = [ "cmd/motty" ];
 
