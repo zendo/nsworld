@@ -18,17 +18,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ratspace";
-  version = "0.4.0";
+  version = "0.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "orhun";
     repo = "ratspace";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6NWhk9JxglQYklNG3Yu2n58euzbOZ5JQZL3LYa4H4Rg=";
+    hash = "sha256-UpzHzaRUKzqIjxKDkglbUcXQLkxNWRVphDujAYnKLnA=";
   };
 
-  cargoHash = "sha256-FOGeyWvxmJJZkuTEjOl/nQXdM8Z7szBYEahV3YMrd14=";
+  cargoHash = "sha256-q+++JzToVLl+1s3Fr4oCLmPQ0IzRzmSjiURb9VOcvas=";
 
   nativeBuildInputs = [ pkg-config ];
 
