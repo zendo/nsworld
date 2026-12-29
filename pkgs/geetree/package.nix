@@ -15,11 +15,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "geetree";
-  version = "0.11.3";
+  version = "0.12.0";
 
   src = fetchurl {
     url = "https://github.com/cmzy/geetree/releases/download/v${finalAttrs.version}/GeeTree_amd64.deb";
-    hash = "sha256-yKqDJMCyHWNDOXgUoau864SssPiK/Xqzem/PBJWvUcA=";
+    hash = "sha256-S3H28n7RPZAcuy3jEGNATSLFrZ3u/oVFs18t0iuz+9E=";
   };
 
   strictDeps = true;
