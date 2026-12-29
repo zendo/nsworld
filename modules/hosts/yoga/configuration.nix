@@ -113,13 +113,13 @@ in
         # inputs.omniflake.flakes."github:xddxdd/nur-packages".packages.x86_64-linux.baidunetdisk
         # inputs.hyperbox.packages.x86_64-linux.default
         # [ deploy ]
-        disko
-        nixos-anywhere
         colmena
         deploy-rs
+        disko
+        nixos-anywhere
         # [ nix ]
-        nix-init
         nix-update
+        # nix-init
         # inputs.omniflake.pinned.nix-alien.packages.${stdenv.hostPlatform.system}.nix-alien
         # inputs.nixpkgs-pr.legacyPackages.${stdenv.hostPlatform.system}.apps
       ];
