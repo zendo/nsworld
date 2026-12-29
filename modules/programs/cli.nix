@@ -40,7 +40,6 @@
         gh # ~43 MiB
         delta
         # difftastic # too big
-        lazygit # ~22 MiB
         tokei # count code
 
         # [ Compressor/Archiver ]
