@@ -37,7 +37,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "misterdownloadmanager";
-  version = "0.6.0";
+  version = "0.6.1";
   __structuredAttrs = true;
 
   # Upstream ships the Linux release only as an AppImage, a .deb, a .rpm and
@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   # librqbit, and BoringSSL).
   src = fetchurl {
     url = "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v${finalAttrs.version}/MisterDownloadManager-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-RKSk10aegcult/e5c/DLYnkdJMwg3GYjC/VoxoW/KJc=";
+    hash = "sha256-srNbdX1XVpjpHLqPlAzYAE74Rhb51V1rSJbY/IxJ1eA=";
   };
 
   # The tarball carries only the one-colour tray icon; the desktop entry's
