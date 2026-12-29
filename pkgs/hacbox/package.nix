@@ -14,6 +14,17 @@
   nix-update-script,
 }:
 
+let
+  # Rune loads these at run time through dlopen, so they are not in the ELF.
+  runtimeLibs = [
+    fontconfig
+    vulkan-loader
+    wayland
+    libX11
+    libxcb
+    libxkbcommon
+  ];
+in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "hacbox";
   version = "0.3.2";
@@ -29,16 +40,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     makeWrapper
   ];
 
-  # Rune loads these at run time through dlopen, so they are not in the ELF.
-  buildInputs = [
-    stdenv.cc.cc.lib
-    fontconfig
-    vulkan-loader
-    wayland
-    libX11
-    libxcb
-    libxkbcommon
-  ];
+  # autoPatchelfHook needs libgcc_s from the ELF; dlopen libs go in the wrapper.
+  buildInputs = [ stdenv.cc.cc.lib ];
 
   installPhase = ''
     runHook preInstall
@@ -50,16 +53,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     for bin in hacbox-desktop hacbox-cli; do
       makeWrapper $out/libexec/hacbox/$bin $out/bin/$bin \
-        --prefix LD_LIBRARY_PATH : "${
-          lib.makeLibraryPath [
-            fontconfig
-            vulkan-loader
-            wayland
-            libX11
-            libxcb
-            libxkbcommon
-          ]
-        }"
+        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
     done
 
     install -Dm644 hacbox.desktop $out/share/applications/hacbox.desktop
