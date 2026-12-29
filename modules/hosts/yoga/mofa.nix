@@ -9,10 +9,10 @@
     {
       environment.systemPackages = with pkgs; [
         bowel
-        (makeAutostartItem {
-          name = "bowel";
-          package = bowel;
-        })
+        # (makeAutostartItem {
+        #   name = "bowel";
+        #   package = bowel;
+        # })
         mihomo
         sing-box
         zashboard
@@ -31,6 +31,13 @@
       #   enable = true;
       #   tunMode.enable = true;
       # };
+
+      programs.hacbox = {
+        enable = true;
+        autoStart = true;
+        tunMode.enable = true;
+        user = config.myVars.user;
+      };
 
       services.sing-box = {
         # enable = true;
