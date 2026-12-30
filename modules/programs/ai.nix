@@ -19,7 +19,7 @@
 
       # http://127.0.0.1:8787/?token=XXZ05TT5uk_CyHWFQVgSMjlZqLXoY0KY
       systemd.user.services.seed-pi-web = {
-        # enable = false;
+        enable = false;
         description = "seed-pi-web";
         wantedBy = [ "default.target" ];
         path = [ "/run/current-system/sw" ];
