@@ -19,7 +19,7 @@
 }:
 
 let
-  version = "0.20.0";
+  version = "0.21.0";
 
   espeakData = fetchurl {
     url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2";
@@ -54,14 +54,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "TimurCravtov";
     repo = "Readahead";
     tag = "v${version}";
-    hash = "sha256-ZVlxTJCTmrtZ8U2Z685DU4DU0epiJCTOdgXfRYdln40=";
+    hash = "sha256-sme3F8OUAlVJnayP5BMkXIoQwXaFGaspO2BIblg7Hlo=";
   };
 
-  cargoHash = "sha256-HYUC6WRGs54IXwiFnvPvCzy1DhEieRE/xeqaHURU1W4=";
+  cargoHash = "sha256-yjpu9q6pgvu5GcEEcivNtHUz81ePxtgLoQkELItS3Sc=";
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-KnLtaEhFjM16PaBfmqzLYF9qwNkTVSIbRRIvIVcfxxI=";
+    hash = "sha256-BaLcyj4AJCOjv+nO1WwcF6Pnzez3AA0B6Khc9eoGPjU=";
   };
 
   cargoRoot = "src-tauri";
