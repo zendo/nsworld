@@ -15,12 +15,12 @@
         # spor
         # zfiletimemachine
         ratclone
-        rwx
         rox
         fsend
         # sonora
         # neiro
         milkfrog-music
+        myplayergo
         # zen-notes
         # mareader
         # breeze
