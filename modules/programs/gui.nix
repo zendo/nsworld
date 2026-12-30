@@ -21,6 +21,7 @@
         # neiro
         milkfrog-music
         myplayergo
+        maia
         # zen-notes
         # mareader
         # breeze
