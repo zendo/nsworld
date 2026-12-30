@@ -48,6 +48,7 @@
         # newsflash
 
         # [ Multimedia ]
+        ffmpeg # 1.94 MiB
         # mpd
         # rmpc
         # qmmp
@@ -68,10 +69,10 @@
         # kazumi # anime
         # yt-dlp
         # vlc
-        # ffmpeg
         # ciano
 
         # [ Image Manipulation ]
+        imagemagick
         # shutter
         # pinta
         # contrast
@@ -93,6 +94,7 @@
         # yacreader
 
         # [ OFFICE ]
+        poppler-utils
         # (aerion.override { withOAuth = true; }) # :mail
         # bitwarden-desktop
         # keyguard
@@ -111,7 +113,6 @@
 
         # [ Terminal ]
         graphviz
-        # imagemagick
         exiftool
         ffmpegthumbnailer
         # unar # free but oversize

@@ -43,6 +43,7 @@
         tokei # count code
 
         # [ Compressor/Archiver ]
+        libarchive # 354 KiB
         p7zip # ~11 MiB
         unzip
         ouch
