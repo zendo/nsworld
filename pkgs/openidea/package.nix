@@ -17,12 +17,12 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "openidea";
-  version = "0.1.63";
+  version = "0.1.64";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/l0ng-ai/openidea/releases/download/v${finalAttrs.version}/OpenIDEA_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-hzySNtbw9Wlcy1d5W+CSvSaje+uu97sCQzY+sPiztjs=";
+    hash = "sha256-WokLWma10p0B4dMAwzr1kgpYv8mBhoqvcMRFRNWOh5w=";
   };
 
   nativeBuildInputs = [
