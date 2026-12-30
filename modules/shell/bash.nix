@@ -36,11 +36,6 @@
           --command 'pi --mode text'
       '';
 
-      figxitCfg = ''
-        export FIGXIT_ROOT=${pkgs.figxit}
-        source ${pkgs.figxit}/share/shell/bash/figxit.bash
-      '';
-
       bleshCfg = ''
         source ${pkgs.blesh}/share/blesh/ble.sh
         bleopt color_scheme=rosepine_moon
@@ -57,7 +52,8 @@
     in
     {
       programs.bash.interactiveShellInit = ''
-        ${figxitCfg}
+        ${inklingCfg}
+        ${completeAliasCfg}
 
         # Functions
         nix-build-ls() {
