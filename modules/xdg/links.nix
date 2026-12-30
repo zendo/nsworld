@@ -28,7 +28,6 @@
         "doom/config.org".source = linkDot "org/doom-emacs.org";
         "emacs/all-emacs.org".source = linkDot "org/all-emacs.org";
 
-        "niri/configs".source = linkDot "niri/configs";
         "niri/config.kdl".source = linkDot "niri/config.kdl";
         "umbriel/config.toml".source = linkDot "umbriel/config.toml";
 
