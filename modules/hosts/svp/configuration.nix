@@ -121,7 +121,28 @@ in
       boot.kernelParams = [ "consoleblank=600" ];
       boot.loader = {
         efi.efiSysMountPoint = "/efi";
-        systemd-boot.enable = true;
+        systemd-boot = {
+          enable = true;
+          configurationLimit = 5;
+        };
+      };
+
+      # 内核/initrd 更新只有重启才生效。
+      systemd = {
+        services.scheduled-reboot = {
+          description = "Scheduled reboot";
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = "${config.systemd.package}/bin/systemctl reboot";
+          };
+        };
+        timers.scheduled-reboot = {
+          wantedBy = [ "timers.target" ];
+          timerConfig = {
+            OnCalendar = "Sun 04:00";
+            Persistent = true;
+          };
+        };
       };
 
       zramSwap.enable = true;
