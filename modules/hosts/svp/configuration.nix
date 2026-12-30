@@ -74,6 +74,18 @@ in
         brightnessctl # brightnessctl set 50%
       ];
 
+      # iwctl -> station wlan0 connect SSID
+      networking.wireless.iwd.enable = true;
+
+      # [ firewall ]
+      # BT 对等端口必须对外,反代救不了。端口直接取服务选项,不和 ports.nix / 服务配置漂移。
+      networking.firewall = {
+        allowedTCPPorts = [ config.services.rqbit.peerPort ];
+        allowedUDPPorts = [ config.services.rqbit.peerPort ];
+        allowedTCPPortRanges = config.services.aria2.settings.listen-port;
+        allowedUDPPortRanges = config.services.aria2.settings.listen-port;
+      };
+
       # [ selfhosted ]
       services.caddy.enable = true;
       # services.homepage-dashboard.enable = true;
@@ -100,17 +112,13 @@ in
         };
       };
 
-      # [ firewall ]
-      # BT 对等端口必须对外,反代救不了。端口直接取服务选项,不和 ports.nix / 服务配置漂移。
-      networking.firewall = {
-        allowedTCPPorts = [ config.services.rqbit.peerPort ];
-        allowedUDPPorts = [ config.services.rqbit.peerPort ];
-        allowedTCPPortRanges = config.services.aria2.settings.listen-port;
-        allowedUDPPortRanges = config.services.aria2.settings.listen-port;
-      };
-
-      # iwctl -> station wlan0 connect SSID
-      networking.wireless.iwd.enable = true;
+      zramSwap.enable = true;
+      swapDevices = [
+        {
+          device = "/var/swapfile";
+          size = 1024 * 8;
+        }
+      ];
 
       services.logind.settings.Login = {
         HandleLidSwitch = "ignore";
@@ -144,14 +152,6 @@ in
           };
         };
       };
-
-      zramSwap.enable = true;
-      swapDevices = [
-        {
-          device = "/var/swapfile";
-          size = 1024 * 8;
-        }
-      ];
 
     };
 }
