@@ -10,7 +10,7 @@
 }:
 
 let
-  version = "1.4.8";
+  version = "1.4.9";
 
   # 前端依赖单独拉一次：bun install 要联网，固定输出哈希的派生里做，
   # 主派生构建时直接用这份 node_modules，离线也能跑 vite build。
@@ -22,7 +22,7 @@ let
       owner = "kue02";
       repo = "Krss";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-mu54k9hZJFYFiN2QLLkEl91qSYLV8KUA6fm8mfOAX7k=";
+      hash = "sha256-OQo0MZ5DmWq+gPXXnDTkxcDa6DNGZYIEJ+Ruoc76uSg=";
     };
 
     nativeBuildInputs = [ bun ];
@@ -30,7 +30,7 @@ let
     dontConfigure = true;
     dontFixup = true;
 
-    outputHash = "sha256-MlRLM9xPNhRK4JpoGBtwsu/wsr9R4TIlhH0L6NkNyIA=";
+    outputHash = "sha256-q7Z3zhVpJJ9byKjGIDgYSVDozP65dnVrz4n6ZQ2kld4=";
     outputHashMode = "recursive";
 
     buildPhase = ''
@@ -61,12 +61,12 @@ buildGoModule (finalAttrs: {
     owner = "kue02";
     repo = "Krss";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mu54k9hZJFYFiN2QLLkEl91qSYLV8KUA6fm8mfOAX7k=";
+    hash = "sha256-OQo0MZ5DmWq+gPXXnDTkxcDa6DNGZYIEJ+Ruoc76uSg=";
   };
 
   modRoot = "backend";
 
-  vendorHash = "sha256-pcGuPb2c9exn0Mm/b3IcJDDqcBAsR/D/2v1ZF39Tqzc=";
+  vendorHash = "sha256-lFWPa8OzU3BhpTYxayyDKu6oEUgw/AxTJV7g6Jmg6iA=";
 
   subPackages = [ "cmd/server" ];
 
