@@ -50,7 +50,7 @@
         ];
         environment = {
           PI_WEB_NO_OPEN = "1";
-          PI_WEB_HOSTNAME = "127.0.0.1";
+          PI_WEB_HOSTNAME = "0.0.0.0";
           PI_WEB_SKIP_VERSION_CHECK = "1";
         };
         serviceConfig = {

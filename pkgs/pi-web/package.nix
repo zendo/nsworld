@@ -6,12 +6,11 @@
   fetchNpmDeps,
   coreutils,
   nodejs,
-  nix-update-script,
 }:
 
 buildNpmPackage (finalAttrs: {
   pname = "pi-web";
-  version = "0.26.1";
+  version = "0.27.0";
   __structuredAttrs = true;
 
   # Upstream source: provides the lockfile (the npm tarball has none) and the
@@ -20,12 +19,12 @@ buildNpmPackage (finalAttrs: {
     owner = "agegr";
     repo = "pi-web";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-v5gf3BRUng/NyvLyEyVtudn4YlMRM2P7SWkfqIeKUjY=";
+    hash = "sha256-H0AcnEIqmSAteDRtFd9Q52jg0ofLjlgwW+wvpZvcGeQ=";
   };
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@agegr/pi-web/-/pi-web-${finalAttrs.version}.tgz";
-    hash = "sha256-ZvIx2CLt89DPMCU2RI+mtt/+xjBBYY5AHF3LG40mABw=";
+    hash = "sha256-1eBz/0zUFwvGf88PmRJ2+WpDnhcgAzH6ZCcj17Sa+no=";
   };
 
   postPatch = ''
@@ -35,7 +34,7 @@ buildNpmPackage (finalAttrs: {
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
     inherit (finalAttrs) postPatch;
-    hash = "sha256-sYPUCFdGzqg5i2mZxRXqUrm3j+zDvZ+oSLz8GcbyWZ4=";
+    hash = "sha256-6/jss8QmLStuB31hvZdlXAAohZhPGT4ssc9wtLM3A4Y=";
   };
 
   # .next is shipped prebuilt and the devDependencies needed for the build are
@@ -88,13 +87,6 @@ buildNpmPackage (finalAttrs: {
     EOF
     chmod +x "$out/bin/pi-web"
   '';
-
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--custom-dep"
-      "upstream"
-    ];
-  };
 
   meta = {
     description = "Web UI for the pi coding agent";
