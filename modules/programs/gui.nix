@@ -15,13 +15,15 @@
         # spor
         # zfiletimemachine
         ratclone
-        rox
         fsend
-        # sonora
         # neiro
+        maia
+        rox
+        # sonora
+        gravify
+        # rustify
         milkfrog-music
         myplayergo
-        maia
         # zen-notes
         # mareader
         # breeze
