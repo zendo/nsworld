@@ -8,12 +8,12 @@
 # npm view freebuff version
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "freebuff";
-  version = "0.2.39";
+  version = "0.2.40";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/CodebuffAI/codebuff-community/releases/download/freebuff-v${finalAttrs.version}/freebuff-linux-x64.tar.gz";
-    hash = "sha256-g4SIA1/Jrw/D8DIIjbQzS1oUk+NHYznmwKRF1IgPoW0=";
+    hash = "sha256-bkbwAahjTKI0Zi6SyrQHm1RaU4KQWWkA2hxlZ9urTOc=";
   };
 
   sourceRoot = ".";
