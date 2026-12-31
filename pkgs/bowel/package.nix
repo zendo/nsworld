@@ -12,17 +12,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "bowel";
-  version = "0.5.11";
+  version = "0.6.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "21stware";
     repo = "bowel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GOpt+/JswX+f0RIwn4m/RtV8aOaGTPcSnvDyljPjZQU=";
+    hash = "sha256-UXN7/tHXIHAtDVfbHcgFHJb3M9DV3Lr8wfSMvPJo62s=";
   };
 
-  vendorHash = "sha256-e1J1nFYC56Pf7fzgM+6jaeuzskd1qCUXQEaDbB4sM3Y=";
+  vendorHash = "sha256-31xWROcVPwZZ1hAy7AmL3npNhETqaB69aXtem+7rPaA=";
 
   nativeBuildInputs = [ makeWrapper ];
 
