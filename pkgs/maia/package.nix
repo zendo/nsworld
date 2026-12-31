@@ -44,7 +44,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "maia";
-  version = "0.8.3";
+  version = "0.8.4";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -52,10 +52,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "yappologistic";
     repo = "Maia";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-J540v0J8of/H7fVBJtpP3QM833jxCgPrUP1j53boFIg=";
+    hash = "sha256-kyT9NvTRSxtAL+3OR0WURExn3yTMkbXZgcrYTnvFEt0=";
   };
 
-  cargoHash = "sha256-nNsHPt2xp6tgx0VXwdcnCNCro70R+cn60sdRqWtiRS0=";
+  cargoHash = "sha256-CT1ritcLVB9OXXi0LjarJwH05i2ApUBGXGZUzgD4v5Y=";
 
   nativeBuildInputs = [ makeWrapper ];
 
