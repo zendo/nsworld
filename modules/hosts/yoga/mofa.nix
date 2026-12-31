@@ -9,11 +9,11 @@
     {
       environment.systemPackages = with pkgs; [
         bowel
-        # (makeAutostartItem {
-        #   name = "bowel";
-        #   package = bowel;
-        #   prependExtraArgs = [ "--mygo-opened-at-login" ];
-        # })
+        (makeAutostartItem {
+          name = "bowel";
+          package = bowel;
+          prependExtraArgs = [ "--mygo-opened-at-login" ];
+        })
         mihomo
         sing-box
         zashboard
@@ -26,33 +26,32 @@
       #   tunMode.enable = true;
       # };
 
-      programs.hacbox = {
-        enable = true;
-        autoStart = true;
-        tunMode.enable = true;
-        user = config.myVars.user;
-      };
+      # programs.hacbox = {
+      #   enable = true;
+      #   autoStart = true;
+      #   tunMode.enable = true;
+      #   user = config.myVars.user;
+      # };
 
-      services.sing-box = {
-        # enable = true;
-        settings = {
-          _secret = "/home/${config.myVars.user}/Projects/subs/config.jsonc";
-          quote = false;
-        };
-      };
+      # services.sing-box = {
+      #   enable = true;
+      #   settings = {
+      #     _secret = "/home/${config.myVars.user}/Projects/subs/config.jsonc";
+      #     quote = false;
+      #   };
+      # };
 
-      services.mihomo = {
-        # enable = true;
-        tunMode = true;
-        webui = pkgs.zashboard;
-        configFile = "/home/${config.myVars.user}/Projects/subs/config.yaml";
-      };
+      # services.mihomo = {
+      #   enable = true;
+      #   tunMode = true;
+      #   webui = pkgs.zashboard;
+      #   configFile = "/home/${config.myVars.user}/Projects/subs/config.yaml";
+      # };
 
       # services.daeWithConfig.enable = true;
-      # or
-      services.dae = {
-        # enable = true;
-        configFile = "/home/${config.myVars.user}/Projects/subs/dae-config.dae";
-      };
+      # services.dae = {
+      #   enable = true;
+      #   configFile = "/home/${config.myVars.user}/Projects/subs/dae-config.dae";
+      # };
     };
 }
