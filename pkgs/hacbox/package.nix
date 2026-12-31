@@ -27,12 +27,12 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "hacbox";
-  version = "0.3.2";
+  version = "0.3.3";
   __structuredAttrs = true;
 
   src = fetchurl {
     url = "https://github.com/hacrubin/HacBox/releases/download/v${finalAttrs.version}/HacBox-v${finalAttrs.version}-linux-x64.tar.gz";
-    hash = "sha256-QyFiz6AuZC9ylW4fC1iuBbPky6wcPDtYnprrm1ffVxc=";
+    hash = "sha256-5tAeCAupCtGgGLf3aHrj9oUOPX1GITncf+WCWE21EBo=";
   };
 
   nativeBuildInputs = [
