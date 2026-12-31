@@ -189,6 +189,7 @@ buildFHSEnv {
       # libcanberra
       # flac
       # libogg
+      # libopus
       # libvorbis
       # libvpx
       # libtheora
