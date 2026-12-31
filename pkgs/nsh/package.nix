@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nsh";
-  version = "0.11.1";
+  version = "0.12.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "longbridge";
     repo = "nsh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rCCVkjWF8jNwOqn7g+SSOx49EC4mjx9pppV0O/pBkMw=";
+    hash = "sha256-X2SsW4OnWZo08A7mw5zAN7DxWhz3GchDEBgB2fWAp8E=";
   };
 
-  cargoHash = "sha256-yYJvmN8dyxkqan2MdgFFswhHzGI0JPXJmkkcDQC9yUI=";
+  cargoHash = "sha256-rsM1CiRJboRXCLUocF3Q45//RTiQNGTcyBX0ztnYotg=";
 
   # The workspace's default member is `crates/xtask` (`cargo run` runs the
   # gallery); only the CLI is this package's.
