@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "fsend";
-  version = "1.24.1";
+  version = "1.25.0";
 
   src = fetchFromGitHub {
     owner = "polius";
     repo = "fsend";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LH3EOtoqP+G40ZyNK9mTkAzG9zarwTlOzEgPjTHA6t0=";
+    hash = "sha256-yZ10FdX7nNcAxZ/pE8mzgdKF5RKlEwbvk5aqDrw/xxI=";
   };
 
-  vendorHash = "sha256-ETOB3DtDbHBD+haa00AIhbyQUkONX/W7dcszGPWctok=";
+  vendorHash = "sha256-Hm77H43Y+SGbusuLROo1z35alPBcXx3Ef+pjASVulNA=";
 
   subPackages = [ "cmd/fsend" ];
 
