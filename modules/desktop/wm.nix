@@ -7,9 +7,9 @@ in
     { pkgs, ... }:
     {
       imports = [
-        fm.nixos.dux
         # fm.nixos.greetd
         fm.nixos.ly
+        fm.nixos.dux
       ];
 
       security = {
@@ -57,7 +57,7 @@ in
         # waypipe # proxy ?
         # wtype # xdotool
         nirimod
-        luciole
+        # luciole
 
         # Display
         avizo # lightctl / volumectl

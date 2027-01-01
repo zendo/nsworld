@@ -1,6 +1,6 @@
 // https://yalter.github.io/niri/Configuration%3A-Introduction.html
 
-include "dms-niri.kdl"
+include "dux-niri.kdl"
 
 prefer-no-csd
 
