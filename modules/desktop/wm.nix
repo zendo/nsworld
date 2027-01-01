@@ -17,18 +17,16 @@ in
         pam.services.hyprlock = { };
       };
 
-      services'.shikane.enable = true;
+      # services'.shikane.enable = true;
 
       services = {
         gvfs.enable = true; # (webkitgtk)
         upower.enable = true;
         geoclue2.enable = true;
-        tumbler.enable = true; # thumbnailer service
       };
 
       environment.pathsToLink = [
         "/share"
-        "/share/fcitx5" # for fxitx theme
       ];
 
       environment.sessionVariables = {
@@ -51,9 +49,9 @@ in
         # luciole
 
         # Display
-        avizo # lightctl / volumectl
-        brightnessctl
-        wlsunset
+        # avizo # lightctl / volumectl
+        # brightnessctl
+        # wlsunset
         wl-gammactl
         wlr-randr
         wdisplays
@@ -152,18 +150,23 @@ in
   # ╭──────────────────────────────────────────╮
   # │ DMS                                      │
   # ╰──────────────────────────────────────────╯
-  flake.modules.nixos.dux = {
-    programs.dux-shell = {
-      enable = true;
-    };
+  flake.modules.nixos.dux =
+    { pkgs, ... }:
+    {
+      # dms setup binds
+      programs.dux-shell = {
+        enable = true;
+        # gui.nix ships wrapper-cava, which provides the same bin/cava.
+        excludePackages = [ pkgs.cava ];
+      };
 
-    # include fonts:
-    # https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/display-managers/dux-greeter.nix#L300
-    services.displayManager.dux-greeter = {
-      # enable = true;
-    };
+      # include fonts:
+      # https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/display-managers/dux-greeter.nix#L300
+      services.displayManager.dux-greeter = {
+        # enable = true;
+      };
 
-    # programs.dsearch.enable = true;
-  };
+      # programs.dsearch.enable = true;
+    };
 
 }
