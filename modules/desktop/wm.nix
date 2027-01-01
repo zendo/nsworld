@@ -139,7 +139,8 @@ in
       settings = {
         animation = "matrix";
         bigclock = true;
-        session_log = null;
+        # session_log = null;
+        session_log = "/var/lib/ly/session-log";
         clear_password = true;
         hide_version_string = true;
       };
