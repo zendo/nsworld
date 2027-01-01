@@ -80,13 +80,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ]
   ++ dlopenedLibs;
 
-  postPatch = ''
-    # ai-pool splices the workspace README into its crate docs, but vendoring a
-    # git dependency copies only the crate directory, so that file is absent.
-    substituteInPlace $cargoDepsCopy/*/ai-pool-0.4.0/src/lib.rs \
-      --replace-fail '#![doc = include_str!("../../../README.md")]' ""
-  '';
-
   postInstall = ''
     install -Dm644 apps/mareader/icons/128x128.png \
       $out/share/icons/hicolor/128x128/apps/mareader.png
