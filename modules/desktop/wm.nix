@@ -14,7 +14,6 @@ in
 
       security = {
         soteria.enable = true; # Polkit agent
-        pam.services.hyprlock = { };
       };
 
       # services'.shikane.enable = true;
@@ -37,8 +36,6 @@ in
 
       environment.systemPackages = with pkgs; [
         libnotify # notify-send
-        wlogout
-        hyprlock
         wf-recorder
         uwsm
         xwayland-satellite
