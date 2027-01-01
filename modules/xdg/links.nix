@@ -29,6 +29,7 @@
         "emacs/all-emacs.org".source = linkDot "org/all-emacs.org";
 
         "niri/config.kdl".source = linkDot "niri/config.kdl";
+        "niri/dux-niri.kdl".source = linkDot "niri/dux-niri.kdl";
         "umbriel/config.toml".source = linkDot "umbriel/config.toml";
 
         "micro/settings.json" = {

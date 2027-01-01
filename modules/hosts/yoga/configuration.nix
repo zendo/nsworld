@@ -37,10 +37,10 @@ in
         # [ desktop ]
         # musnix
         graphical
-        gnome
+        # gnome
         # kde
         # cosmic
-        # niri
+        niri
         # umbriel
       ]
       ++ [
