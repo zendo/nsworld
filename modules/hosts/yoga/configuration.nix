@@ -40,7 +40,8 @@ in
         # gnome
         # kde
         # cosmic
-        niri
+        shojiwm
+        # niri
         # umbriel
       ]
       ++ [

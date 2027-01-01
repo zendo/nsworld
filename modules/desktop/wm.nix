@@ -9,7 +9,7 @@ in
       imports = [
         # fm.nixos.greetd
         fm.nixos.ly
-        fm.nixos.dux
+        # fm.nixos.dux
       ];
 
       security = {
@@ -23,6 +23,8 @@ in
         upower.enable = true;
         geoclue2.enable = true;
       };
+
+      location.provider = "geoclue2";
 
       environment.pathsToLink = [
         "/share"

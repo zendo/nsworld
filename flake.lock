@@ -106,7 +106,49 @@
     "root": {
       "inputs": {
         "nixpkgs": "nixpkgs",
-        "omniflake": "omniflake"
+        "omniflake": "omniflake",
+        "shoji-bar": "shoji-bar",
+        "shojiwm": "shojiwm"
+      }
+    },
+    "shoji-bar": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798448385,
+        "narHash": "sha256-n8XhJfVjsLoTsD5ZOAdGc22mW0ixmpipi8ll5V9LxjQ=",
+        "owner": "bea4dev",
+        "repo": "shoji-bar-4",
+        "rev": "158cb87fc8f5ef12eefe4b5fdb01489e36796d87",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bea4dev",
+        "repo": "shoji-bar-4",
+        "type": "github"
+      }
+    },
+    "shojiwm": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798795172,
+        "narHash": "sha256-eiQvNE+Z436H0jsaT3pvwL63MyrxPuM2m+6vTekNK1g=",
+        "owner": "bea4dev",
+        "repo": "ShojiWM",
+        "rev": "5080b447e87df8a9b2859deaa699c451872262af",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bea4dev",
+        "repo": "ShojiWM",
+        "type": "github"
       }
     },
     "systems": {

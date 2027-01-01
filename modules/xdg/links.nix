@@ -30,6 +30,7 @@
 
         "niri/config.kdl".source = linkDot "niri/config.kdl";
         "umbriel/config.toml".source = linkDot "umbriel/config.toml";
+        "shojiwm/src/local.tsx".source = linkDot "shojiwm/local.tsx";
 
         "micro/settings.json" = {
           generator = lib.generators.toJSON { };
