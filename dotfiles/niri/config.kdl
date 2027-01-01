@@ -1,7 +1,6 @@
 // https://yalter.github.io/niri/Configuration%3A-Introduction.html
 
-// include "noctalia-niri.kdl"
-// include "dms-niri.kdl"
+include "dms-niri.kdl"
 
 prefer-no-csd
 
