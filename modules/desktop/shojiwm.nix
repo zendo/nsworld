@@ -45,7 +45,7 @@ in
       # Chrome 等应用通过 libsecret / Secret portal 访问系统密钥环。
       services.gnome.gnome-keyring.enable = true;
       # 保持现有的 OpenSSH ssh-agent（会预加载 key），不用 gcr 的 ssh-agent。
-      services.gnome.gcr-ssh-agent.enable = lib.mkForce false;
+      # services.gnome.gcr-ssh-agent.enable = lib.mkForce false;
       xdg.portal.config.shojiwm."org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
 
       # geoclue 2.8 的 IP source 需要显式 method，nixpkgs 模块尚未写入。

@@ -23,7 +23,7 @@
         gravify
         # rustify
         milkfrog-music
-        myplayergo
+        # myplayergo
         # zen-notes
         mareader
         # breeze
