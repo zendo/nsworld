@@ -28,7 +28,6 @@
         # mareader
         # breeze
         # venerax
-        # pixora-icons
         krss
         # (helium.override { withWidevine = true; })
 

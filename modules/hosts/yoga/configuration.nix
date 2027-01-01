@@ -109,6 +109,8 @@ in
 
       environment.systemPackages = with pkgs; [
         inputs.omniflake.flakes.nix-tree-rs.packages.x86_64-linux.default
+        # inputs.nib.packages.${stdenv.hostPlatform.system}.default
+        # inputs.omniflake.flakes.nib-manic-systems.packages.x86_64-linux.default
         # inputs.omniflake.flakes.nix-packages-ccicnce113424.packages.x86_64-linux.open-orpheus
         # inputs.omniflake.flakes."github:xddxdd/nur-packages".packages.x86_64-linux.baidunetdisk
         # inputs.hyperbox.packages.x86_64-linux.default
