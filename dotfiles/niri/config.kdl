@@ -50,7 +50,7 @@ binds {
     // Mod+Comma  { spawn-sh "kitten quick-access-terminal"; }
     Mod+E      { spawn "emacs"; }
     Mod+W      { spawn "firefox"; }
-    Mod+F      { spawn "thunar"; }
+    Mod+F      { spawn "maia"; }
     Mod+L      { spawn "hyprlock"; } // Override by dms
     Mod+Escape { spawn "wlogout"; }
     Mod+X      { spawn-sh "vicinae toggle"; }

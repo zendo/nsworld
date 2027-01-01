@@ -27,14 +27,6 @@ in
         tumbler.enable = true; # thumbnailer service
       };
 
-      programs.thunar = {
-        enable = true;
-        plugins = with pkgs; [
-          thunar-archive-plugin
-          thunar-volman
-        ];
-      };
-
       environment.pathsToLink = [
         "/share"
         "/share/fcitx5" # for fxitx theme
