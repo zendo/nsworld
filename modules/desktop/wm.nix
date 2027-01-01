@@ -18,7 +18,6 @@ in
       };
 
       services'.shikane.enable = true;
-      services'.vicinae.enable = true;
 
       services = {
         gvfs.enable = true; # (webkitgtk)
