@@ -77,7 +77,7 @@ in
         loupe
         papers
         # file-roller
-        xarchiver
+        # xarchiver
         # gnome.gnome-power-manager
         # gnome.gnome-characters
         # gthumb

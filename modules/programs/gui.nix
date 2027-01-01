@@ -25,7 +25,7 @@
         milkfrog-music
         myplayergo
         # zen-notes
-        # mareader
+        mareader
         # breeze
         # venerax
         krss
