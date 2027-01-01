@@ -55,14 +55,14 @@ let
 in
 buildGo127Module (finalAttrs: {
   pname = "myplayergo";
-  version = "0.2.4";
+  version = "0.2.5";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "WhiteBr1ck";
     repo = "MyPlayerGO";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-h7ed7BB4+yOdrcnmS13Rj+p3a0h9tRKElj+wr1iRpVg=";
+    hash = "sha256-NkBFc1iTYvzmkknn44SKDE6yIhDz6MRqpSURsPnH3bA=";
   };
 
   vendorHash = "sha256-dcsufvf2W9iJF2ZMx8JXk5hjoI4QofROp1kII0W5FJ4=";
