@@ -16,11 +16,10 @@
     omniflake.url = "github:fzakaria/omniflake";
     omniflake.inputs.nixpkgs.follows = "nixpkgs";
 
-    shojiwm.url = "github:bea4dev/ShojiWM";
-    shojiwm.inputs.nixpkgs.follows = "nixpkgs";
-
-    shoji-bar.url = "github:bea4dev/shoji-bar-4";
-    shoji-bar.inputs.nixpkgs.follows = "nixpkgs";
+    # shojiwm.url = "github:bea4dev/ShojiWM";
+    # shojiwm.inputs.nixpkgs.follows = "nixpkgs";
+    # shoji-bar.url = "github:bea4dev/shoji-bar-4";
+    # shoji-bar.inputs.nixpkgs.follows = "nixpkgs";
 
     # guesthouse.url = "github:ruxnlabs/guesthouse";
     # guesthouse.inputs.nixpkgs.follows = "nixpkgs";
