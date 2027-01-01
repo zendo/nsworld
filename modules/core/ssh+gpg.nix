@@ -5,6 +5,9 @@
       settings = {
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
+        # 公网防扫描，连接限制和安全惩罚
+        PerSourceNetBlockSize = "24:64";
+        PerSourcePenalties = "authfail:10s invaliduser:1h noauth:30s grace-exceeded:30s";
       };
       hostKeys = [
         {
