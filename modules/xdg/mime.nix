@@ -16,9 +16,7 @@ let
     "text/html" = app-browser;
     "x-scheme-handler/http" = app-browser;
     "x-scheme-handler/https" = app-browser;
-  };
 
-  gnomeOverrides = {
     "text/plain" = gtk-editor;
     "text/markdown" = gtk-editor;
 
@@ -29,7 +27,7 @@ let
     "application/pdf" = "org.gnome.Papers.desktop";
   };
 
-  plasmaOverrides = {
+  qtOverrides = {
     "text/plain" = qt-editor;
     "text/markdown" = qt-editor;
 
@@ -49,8 +47,7 @@ in
         enable = true;
         defaultApplications = lib.mkMerge [
           commonDefaults
-          (lib.mkIf config.services.desktopManager.gnome.enable gnomeOverrides)
-          (lib.mkIf config.services.desktopManager.plasma6.enable plasmaOverrides)
+          (lib.mkIf config.services.desktopManager.plasma6.enable qtOverrides)
         ];
       };
     };
