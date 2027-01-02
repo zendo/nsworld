@@ -41,7 +41,6 @@ in
         # kde
         # cosmic
         # niri
-        # umbriel
         # shojiwm
       ]
       ++ [

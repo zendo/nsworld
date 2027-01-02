@@ -92,14 +92,6 @@ in
   };
 
   # ╭──────────────────────────────────────────╮
-  # │ Umbriel                                  │
-  # ╰──────────────────────────────────────────╯
-  flake.modules.nixos.umbriel = {
-    imports = [ fm.nixos.wm ];
-    programs.umbriel.enable = true;
-  };
-
-  # ╭──────────────────────────────────────────╮
   # │ GREETD                                   │
   # ╰──────────────────────────────────────────╯
   flake.modules.nixos.greetd =
