@@ -39,17 +39,17 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gravify";
-  version = "0.9.1";
+  version = "0.9.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "LoreanXavier";
     repo = "gravify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eMAYQjpQlU0HPLfFWbxwjf0ZdbdHpAZJ1XxN4xavpA4=";
+    hash = "sha256-KMOfitqSG51AOqQDorqvHVnOQ9RIGCTnK7ThOey/SOY=";
   };
 
-  cargoHash = "sha256-BE2Cr9kPdfhQ/NZe9YpCuO1dA69q1xvkR4aVP+R6hlE=";
+  cargoHash = "sha256-bTxr8k/A1492ki0OFrklLPw79jZhqCUqE35HUBbv+1M=";
 
   nativeBuildInputs = [
     pkg-config
