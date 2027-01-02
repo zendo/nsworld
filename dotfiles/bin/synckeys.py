@@ -229,7 +229,7 @@ def process_devices(config):
     # Sort the list of adapters and adapter\device pairs to make sequential grouping by adapter and parsing easier
     adapter_devices = sorted(config.sections())
     for device in adapter_devices:
-        if not "\\" in device:
+        if "\\" not in device:
             adapter_mac = format_mac_address(device)
             print_adapter_mac(adapter_mac)
             # Launch basic pairing extraction and update
