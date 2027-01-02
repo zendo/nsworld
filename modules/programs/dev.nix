@@ -15,8 +15,8 @@
 
         # [ python ]
         python3
-        pylyzer
-        # ruff
+        ruff
+        # pylyzer
         # uv
 
         # [ forntend ]
@@ -35,7 +35,7 @@
 
         # [ lsp ]
         bash-language-server
-        # typescript-language-server
+        typescript-language-server
         lua-language-server
         efm-langserver
         # nil
