@@ -7,14 +7,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "portop";
-  version = "0.4.1";
+  version = "0.4.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "padovanl";
     repo = "portop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-O/nsdJcbSGhO6rPAR8cBmvvZOSaQjvzMP/EvnNMqlXQ=";
+    hash = "sha256-MO5WY+uiq1AWLaSAgb1AqqMi0WW4sDEiyROU3PpslA4=";
   };
 
   vendorHash = "sha256-rx7CH/P9gm5fq+91sFs07qz+ElI06aUzNTptMfWRS4w=";
